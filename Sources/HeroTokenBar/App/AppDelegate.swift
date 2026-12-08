@@ -1,0 +1,165 @@
+import AppKit
+import Observation
+import SwiftUI
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let settings = AppSettings()
+    private lazy var store = GameStore(file: SaveFile())
+    private let meter = TokenMeter()
+    private let stage = StageModel()
+    private let navigator = Navigator()
+    private lazy var messenger = Messenger(settings: settings, store: store) { [weak self] in self?.follow($0) }
+    private var statusItem: StatusItem?
+    private var panel: Panel?
+
+    static func launch() {
+        let app = NSApplication.shared
+        FormerName.adopt()
+        let delegate = AppDelegate()
+        app.delegate = delegate
+        app.setActivationPolicy(.accessory)
+        withExtendedLifetime(delegate) { app.run() }
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        guard !SingleInstance.isSecond() else {
+            AppLog.writeAndFlush("another HeroTokenBar is running, leaving")
+            NSApp.terminate(nil)
+            return
+        }
+        AppLog.write("HeroTokenBar \(AppInfo.version) starts")
+        NSApp.mainMenu = EditMenu.make()
+        quitOnSignal()
+        let panel = Panel(content: PanelView(store: store, meter: meter, stage: stage, navigator: navigator, settings: settings))
+        self.panel = panel
+        let item = StatusItem(store: store, meter: meter, settings: settings)
+        statusItem = item
+        item.onClick = { [weak self] in self?.toggle() }
+        panel.onClose = { [weak self] in self?.store.watchOn(); self?.statusItem?.isLit = false }
+        store.onNotices = { [weak self] in self?.messenger.tell($0) }
+        meter.onRead = { [weak self] observed in self?.read(observed) }
+        messenger.start()
+        meter.start()
+        observe()
+        Tour.start(Tour.Guide(store: store, stage: stage, navigator: navigator, open: { [weak self] in self?.open() }, close: { panel.close() },
+                              window: { panel.isVisible ? panel.shown : nil }, button: { item.button }))
+        // A new player has nothing to look for in the menu bar yet.
+        if !store.isFounded { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.open() } }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        store.flush()
+        AppLog.writeAndFlush("HeroTokenBar quits")
+    }
+
+    /// Opened again from the Finder: show the panel.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        open()
+        return false
+    }
+
+    private var quitSignal: (any DispatchSourceSignal)?
+
+    /// An update asks the app to quit with a signal: it leaves as it does from its own button, the guild saved.
+    private func quitOnSignal() {
+        signal(SIGTERM, SIG_IGN)
+        let source = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+        source.setEventHandler { NSApp.terminate(nil) }
+        source.resume()
+        quitSignal = source
+    }
+
+    private var lastFuel = Date.distantPast
+
+    private func read(_ observed: [String: [String: Int]]) {
+        let before = store.guild.tally["tokens"] + Double(store.guild.delve.tokens)
+        store.take(observed)
+        if store.guild.tally["tokens"] + Double(store.guild.delve.tokens) != before { lastFuel = Date() }
+        refreshPace()
+    }
+
+    /// The company walks while the tools work, and waits a few minutes later.
+    private func refreshPace() {
+        let isMoving = Date().timeIntervalSince(lastFuel) < 240
+        stage.setMoving(isMoving)
+        statusItem?.isMoving = isMoving
+    }
+
+    // MARK: The panel
+
+    private func toggle() { if panel?.isVisible == true { panel?.close() } else { open() } }
+
+    private func open() {
+        guard let panel, let item = statusItem else { return }
+        store.arrive()
+        refreshPace()
+        stage.begin(store, replaying: store.recap != nil)
+        panel.open(under: item.frame)
+        item.isLit = true
+        Task { await meter.read() }
+    }
+
+    private func follow(_ destination: Messenger.Destination) {
+        switch destination {
+        case .tab(let tab, let page): navigator.go(tab, page)
+        }
+        if panel?.isVisible != true { open() }
+    }
+
+    /// Rooms crossed while the panel is open go to the stage.
+    private func observe() {
+        withObservationTracking { _ = store.save.guild.nextEntry } onChange: { [weak self] in
+            Task { @MainActor in
+                guard let self else { return }
+                if self.panel?.isVisible == true, self.store.isFounded {
+                    self.lastFuel = Date()
+                    self.refreshPace()
+                    self.stage.follow(self.store)
+                    self.store.watchOn()
+                }
+                self.observe()
+            }
+        }
+    }
+}
+
+/// One HeroTokenBar at a time: the one started last leaves.
+enum SingleInstance {
+    @MainActor
+    static func isSecond() -> Bool {
+        // A tour has its own data and may run beside the player's own game.
+        guard AppEnv.isBundledApp, Tour.folder == nil, let id = Bundle.main.bundleIdentifier else { return false }
+        let mine = ProcessInfo.processInfo.processIdentifier
+        return NSRunningApplication.runningApplications(withBundleIdentifier: id).contains { $0.processIdentifier != mine && started($0.processIdentifier, before: mine) }
+    }
+
+    /// From the kernel: an app started by launchd has no launch date of its own.
+    static func started(_ other: pid_t, before mine: pid_t) -> Bool {
+        guard let a = start(other), let b = start(mine) else { return false }
+        return a < b
+    }
+
+    static func start(_ pid: pid_t) -> Double? {
+        var info = kinfo_proc(), size = MemoryLayout<kinfo_proc>.stride
+        var query: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_PID, pid]
+        guard sysctl(&query, u_int(query.count), &info, &size, nil, 0) == 0, size > 0 else { return nil }
+        return Double(info.kp_proc.p_starttime.tv_sec) + Double(info.kp_proc.p_starttime.tv_usec) / 1_000_000
+    }
+}
+
+/// Copy, paste and the rest in the text fields: an app without a menu bar has no shortcuts of its own.
+enum EditMenu {
+    @MainActor
+    static func make() -> NSMenu {
+        let menu = NSMenu(), item = NSMenuItem(), edit = NSMenu(title: "Edit")
+        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        item.submenu = edit
+        menu.addItem(item)
+        return menu
+    }
+}

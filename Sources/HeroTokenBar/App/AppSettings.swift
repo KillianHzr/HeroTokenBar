@@ -1,0 +1,36 @@
+import Foundation
+import Observation
+
+/// What the player set about the app itself, kept apart from the guild.
+@MainActor @Observable
+final class AppSettings {
+    enum MenuText: String, CaseIterable { case depth, tokens, both, none }
+
+    @ObservationIgnored private let defaults: UserDefaults
+
+    var language: Language { didSet { defaults.set(language.rawValue, forKey: "language"); Lang.current = language } }
+    var menuText: MenuText { didSet { defaults.set(menuText.rawValue, forKey: "menuText") } }
+    var animatesMenu: Bool { didSet { defaults.set(animatesMenu, forKey: "animatesMenu") } }
+    var tellsChoices: Bool { didSet { defaults.set(tellsChoices, forKey: "tellsChoices") } }
+    var tellsFinds: Bool { didSet { defaults.set(tellsFinds, forKey: "tellsFinds") } }
+    var tellsFights: Bool { didSet { defaults.set(tellsFights, forKey: "tellsFights") } }
+
+    /// The first card was read.
+    var knowsTheRopes: Bool { didSet { defaults.set(knowsTheRopes, forKey: "readTheWelcome") } }
+    /// The last version whose news were read.
+    var newsRead: String { didSet { defaults.set(newsRead, forKey: "newsRead") } }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        func flag(_ key: String) -> Bool { defaults.object(forKey: key) == nil || defaults.bool(forKey: key) }
+        language = defaults.string(forKey: "language").flatMap(Language.init) ?? .preferred()
+        menuText = defaults.string(forKey: "menuText").flatMap(MenuText.init) ?? .depth
+        animatesMenu = flag("animatesMenu")
+        tellsChoices = flag("tellsChoices")
+        tellsFinds = flag("tellsFinds")
+        tellsFights = flag("tellsFights")
+        knowsTheRopes = defaults.bool(forKey: "readTheWelcome")
+        newsRead = defaults.string(forKey: "newsRead") ?? ""
+        Lang.current = language
+    }
+}

@@ -1,0 +1,23 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# The app once built
+build/
+
+# macOS and editors
+.DS_Store
+*.xcuserstate
+.idea/
+
+# Signing material
+*.p12
+*.pem
+*.key
+*.cer
+*.certSigningRequest
+
+# Local state
+.claude/
+*.profraw

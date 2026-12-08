@@ -1,0 +1,224 @@
+import SwiftUI
+
+/// Someone answers. The light takes its time: each color it goes through could be the last.
+struct Ceremony: View {
+    let called: Called
+    /// Others still waiting to be greeted.
+    let left: Int
+    /// For pictures: a fixed moment after the start.
+    var moment: Double?
+    var frozen: Date?
+    /// A picture to share: no button on it.
+    var isPicture = false
+    let next: () -> Void
+    let skip: () -> Void
+
+    @State private var start = Date()
+
+    private var figure: Figure { called.who }
+    /// Everyone has their own sparks, the same each time the scene is seen.
+    private var sparks: UInt64 { Dice.hash(called.figure) }
+    /// The ranks the light climbs through before it settles.
+    private var climb: [Rarity] { Cast.rarities.filter { $0 <= figure.rarity } }
+    private static let step = 0.72
+    /// The rarest do not just appear.
+    private var splendor: Splendor? { Splendor(called) }
+    /// When the light has shown how rare they are.
+    var summit: Double { 0.9 + Double(climb.count) * Ceremony.step }
+    /// When they are seen.
+    var reveal: Double { summit + (splendor?.length ?? 0) }
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: moment != nil)) { timeline in
+            let time = moment ?? max(0, timeline.date.timeIntervalSince(start))
+            ZStack {
+                Color.black
+                if let splendor, time >= summit, time < reveal { marvel(splendor, time) } else if time < reveal { gathering(time) } else { arrival(time - reveal) }
+                // The instant between the two.
+                Color.white.opacity(max(0, 1 - abs(time - reveal) / 0.22)).allowsHitTesting(false)
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { hurry(time) }
+        }
+        .frame(width: PanelView.size.width, height: PanelView.size.height)
+        .clipped()
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(tr("\(figure.name.en) answers, \(figure.rarity.name.en)", "\(figure.name.fr) répond, \(figure.rarity.name.fr)"))
+    }
+
+    /// A touch goes to the next moment worth seeing.
+    private func hurry(_ time: Double) {
+        if time < summit, splendor != nil { start = Date().addingTimeInterval(-summit) } else if time < reveal { start = Date().addingTimeInterval(-reveal + 0.05) } else if time > reveal + 0.8 { next() }
+    }
+
+    // MARK: The light
+
+    private func rank(_ time: Double) -> Rarity { climb[min(climb.count - 1, max(0, Int((time - 0.5) / Ceremony.step)))] }
+
+    private func gathering(_ time: Double) -> some View {
+        let rank = rank(time), since = (time - 0.5).truncatingRemainder(dividingBy: Ceremony.step), surge = time > 0.5 ? max(0, 1 - since / 0.3) : 0
+        return Canvas { context, size in paintLight(context, size, time, rank, surge) }
+            .offset(x: surge * 3 * sin(time * 90), y: surge * 3 * cos(time * 77))
+    }
+
+    private func paintLight(_ context: GraphicsContext, _ size: CGSize, _ time: Double, _ rank: Rarity, _ surge: Double) {
+        let middle = CGPoint(x: size.width / 2, y: size.height * Splendor.heart), grow: Double = min(1, time / summit)
+        let glow: Double = 120 + 150 * grow + 70 * surge
+        context.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(Gradient(colors: [rank.color.opacity(0.75), rank.color.opacity(0.22), .clear]), center: middle, startRadius: 0, endRadius: glow * 1.5))
+        // Rays, longer as it goes.
+        var rays = context
+        rays.blendMode = .plusLighter
+        rays.translateBy(x: middle.x, y: middle.y)
+        for i in 0..<18 {
+            let angle: Double = Double(i) * .pi / 9 + time * 0.35, wave: Double = 0.65 + 0.35 * sin(Double(i) * 2.4 + time * 3)
+            let reach: Double = (90 + 340 * grow * grow) * wave
+            rays.fill(Ceremony.ray(angle, 0.035 + 0.03 * surge, reach), with: .radialGradient(Gradient(colors: [rank.color.opacity(0.6), .clear]), center: .zero, startRadius: 10, endRadius: reach))
+        }
+        // Sparks drawn in.
+        for i in 0..<70 {
+            let seed = Dice.mix(UInt64(i) &* 131 &+ sparks), speed: Double = 0.55 + Double(seed % 50) / 100
+            let life: Double = (time * speed + Double(seed % 97) / 97).truncatingRemainder(dividingBy: 1)
+            let angle: Double = Double(seed % 628) / 100 + life, distance: Double = (1 - life) * (170 + Double(seed / 628 % 190)), side: Double = 1 + 2.6 * life
+            let color = i % 3 == 0 ? Color.white : rank.color
+            context.fill(Path(ellipseIn: CGRect(x: middle.x + cos(angle) * distance, y: middle.y + sin(angle) * distance, width: side, height: side)), with: .color(color.opacity(life)))
+        }
+        if let orb = Art.unit("fx/orb/" + name(rank)) {
+            // The orb turns whole; it only breaks at the end.
+            let frames = orb.frames(.play), whole = max(1, frames.count * 6 / 10)
+            context.effect(frames[Int(time / 0.07) % whole], of: orb, at: middle, scale: 1.3 + 0.9 * grow + 0.35 * surge)
+        }
+    }
+
+    private static func ray(_ angle: Double, _ width: Double, _ reach: Double) -> Path {
+        var ray = Path()
+        ray.move(to: .zero)
+        ray.addLine(to: CGPoint(x: cos(angle - width) * reach, y: sin(angle - width) * reach))
+        ray.addLine(to: CGPoint(x: cos(angle + width) * reach, y: sin(angle + width) * reach))
+        ray.closeSubpath()
+        return ray
+    }
+
+    private func name(_ rarity: Rarity) -> String { [.rare: "rare", .epic: "epic", .legendary: "legendary", .mythic: "mythic"][rarity] ?? "rare" }
+
+    // MARK: The marvel
+
+    /// The picture breaks or goes dark, then bursts; a black shape stands in the light before it is seen.
+    private func marvel(_ splendor: Splendor, _ time: Double) -> some View {
+        let age = time - summit, since = age - splendor.burst, jolt = splendor.shake(age)
+        // Shaken a little larger than the panel: no border shows.
+        return ZStack {
+            if since < 0 {
+                if splendor.kind == .glass { Canvas { context, size in paintLight(context, size, time, figure.rarity, 0) } }
+                Canvas { context, size in splendor.kind == .glass ? splendor.paintCracks(context, size, age) : splendor.paintHush(context, size, age) }
+            } else {
+                Canvas { context, size in splendor.paintLight(context, size, since) }
+                layout(-1) { body(-1, sheen: .shadow).scaleEffect(0.8 + 0.2 * min(1, since / (splendor.length - splendor.burst)), anchor: .bottom).opacity(min(1, since / 0.25)) }
+                Canvas { context, size in splendor.paintDebris(context, size, since) }
+            }
+        }
+        .scaleEffect(1 + hypot(jolt.width, jolt.height) / 170).offset(jolt)
+        .overlay { if since >= 0 { Color.white.opacity(max(0, 1 - since / 0.28)) } }
+    }
+
+    // MARK: The hero
+
+    private func paintAfterglow(_ context: GraphicsContext, _ size: CGSize, _ time: Double) {
+        if let splendor { return splendor.paintAfterglow(context, size, time) }
+        let middle = CGPoint(x: size.width / 2, y: size.height * 0.4), rarity = figure.rarity
+        var light = context
+        light.blendMode = .plusLighter
+        light.fill(Path(ellipseIn: CGRect(x: middle.x - 230, y: middle.y - 230, width: 460, height: 460)), with: .radialGradient(Gradient(colors: [rarity.color.opacity(0.8), rarity.color.opacity(0.18), .clear]), center: middle, startRadius: 0, endRadius: 230))
+        // What is left of the light comes down.
+        for i in 0..<26 {
+            let seed = Dice.mix(UInt64(i) &* 977 &+ sparks), speed: Double = 0.08 + Double(seed % 40) / 400
+            let fall: Double = (time * speed + Double(seed % 101) / 101).truncatingRemainder(dividingBy: 1), side: Double = 1.2 + Double(seed % 5) / 2
+            let x: Double = Double(seed / 101 % 440) + sin(time + Double(i)) * 12
+            context.fill(Path(ellipseIn: CGRect(x: x, y: fall * Double(size.height) * 0.85, width: side, height: side)), with: .color(rarity.color.opacity(0.85 * (1 - fall))))
+        }
+    }
+
+    /// They strike a pose once everything is in place.
+    private var posing: Date { (isPicture ? Ceremony.epoch : start).addingTimeInterval(reveal + 1.5) }
+
+    /// The hero, their feet always at the same height, with what is said of them underneath.
+    private func layout(_ time: Double, @ViewBuilder hero: () -> some View) -> some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            hero().frame(height: 400, alignment: .bottom)
+            words(time)
+            if isPicture { Text("HeroTokenBar").font(Letters.title(15)).foregroundStyle(Ink.bone.opacity(0.55)).frame(height: 96).opacity(time < 0 ? 0 : 1) } else { buttons.opacity(come(time, 1.3)) }
+        }
+    }
+
+    private func body(_ time: Double, sheen: Sheen) -> some View {
+        ZStack(alignment: .bottom) {
+            GroundShadow(width: 240)
+            Performer(name: figure.art, scale: 4, sheen: sheen, frozen: frozen, cuedAt: posing)
+                .brightness(time < 0 ? 0 : max(0, 1 - time / 0.45))
+                .scaleEffect(splendor == nil ? 1.25 - 0.25 * come(time, 0, 0.4) : 1 + 0.12 * (1 - come(time, 0, 0.5)), anchor: .bottom)
+        }
+    }
+
+    private func come(_ time: Double, _ after: Double, _ length: Double = 0.35) -> Double { let x = min(1, max(0, (time - after) / length)); return x * x * (3 - 2 * x) }
+
+    private func arrival(_ time: Double) -> some View {
+        ZStack(alignment: .bottom) {
+            Scene(figure.origin.scene).scaleEffect(1.12 - 0.12 * come(time, 0, 1.6))
+            LinearGradient(stops: [.init(color: Ink.pit.opacity(splendor == nil ? 0.3 : 0.6), location: 0), .init(color: Ink.pit.opacity(splendor == nil ? 0 : 0.2), location: 0.3), .init(color: Ink.pit.opacity(0.55), location: 0.62), .init(color: Ink.pit, location: 0.9)], startPoint: .top, endPoint: .bottom)
+            Canvas { context, size in paintAfterglow(context, size, time) }
+            layout(time) { body(time, sheen: called.isPrismatic ? .prismatic : .plain) }
+            if splendor != nil { banner(time).frame(maxHeight: .infinity, alignment: .top) }
+        }
+    }
+
+    /// What makes this one worth telling, in large letters over their head.
+    private func banner(_ time: Double) -> some View {
+        let pop = come(time, 0.25, 0.3)
+        return VStack(spacing: 2) {
+            if figure.rarity >= .legendary { SplendidText(text: figure.rarity.name.text, size: called.isPrismatic ? 24 : 38, rarity: figure.rarity, time: time) }
+            if called.isPrismatic {
+                SplendidText(text: tr("Prismatic", "Prismatique"), size: 42, time: time)
+                Text(tr("One hero in \(Int(1 / Calling.prismaticOdds)), and \(Hero.prismaticBonus)% stronger", "Un héros sur \(Int(1 / Calling.prismaticOdds)), et \(Hero.prismaticBonus) % plus fort")).font(Letters.display).foregroundStyle(Ink.bone)
+            }
+        }
+        .shadow(color: .black.opacity(0.8), radius: 8, y: 1)
+        .scaleEffect(1 + 1.1 * (1 - pop)).opacity(pop).padding(.top, 26).padding(.horizontal, 20)
+    }
+
+    private func words(_ time: Double) -> some View {
+        let rarity = figure.rarity
+        return VStack(spacing: 7) {
+            HStack(spacing: 4) {
+                ForEach(0..<rarity.pips, id: \.self) { i in
+                    let pop = come(time, 0.35 + Double(i) * 0.11, 0.2)
+                    Image(systemName: "star.fill").font(.system(size: 19)).foregroundStyle(rarity.color).scaleEffect(0.2 + 0.8 * pop + 0.5 * sin(pop * .pi)).opacity(pop).shadow(color: rarity.color, radius: 8 * pop)
+                }
+            }
+            Text(figure.name.text).font(Letters.title(48)).lineLimit(1).minimumScaleFactor(0.6).opacity(come(time, 0.5)).offset(y: 16 * (1 - come(time, 0.5)))
+            Text(figure.title.text.prefix(1).uppercased() + figure.title.text.dropFirst()).font(Letters.title(18)).foregroundStyle(Ink.bone.opacity(0.85)).opacity(come(time, 0.7))
+            HStack(spacing: 7) {
+                Chip { Glyph(figure.heroClass.rawValue, size: 14); Text(figure.heroClass.name.text) }
+                Chip { Image(systemName: figure.origin.symbol).font(.system(size: 10)).foregroundStyle(figure.origin.color); Text(figure.origin.name.text) }
+            }
+            .opacity(come(time, 0.85))
+            Text("\"\(figure.line.text)\"").font(.system(size: 13).italic()).foregroundStyle(Ink.ash).multilineTextAlignment(.center).padding(.top, 4).opacity(come(time, 1.05))
+            Text(called.isNew ? tr("A new hero joins you", "Un nouveau héros te rejoint") : (called.crests > 0 ? tr("Fully awakened: \(called.crests) crests instead", "Éveil complet : \(called.crests) écussons à la place") : tr("Awakening \(called.stars): stronger than before", "Éveil \(called.stars) : plus fort qu'avant")))
+                .font(Letters.heading).foregroundStyle(called.isNew ? Ink.tide : Ink.lantern).padding(.top, 5).opacity(come(time, 1.2))
+        }
+        .shadow(color: .black.opacity(0.7), radius: 6, y: 1)
+    }
+
+    /// The clock of the pictures starts here.
+    static let epoch = Date(timeIntervalSinceReferenceDate: 800_000_000)
+
+    private var buttons: some View {
+        VStack(spacing: 9) {
+            HStack(spacing: 10) {
+                Button(left > 0 ? tr("Next (\(left))", "Suivant (\(left))") : tr("Welcome", "Bienvenue"), action: next).buttonStyle(.stone(.main, wide: true)).keyboardShortcut(.defaultAction)
+                if left > 0 { Button(tr("Skip", "Passer"), action: skip).buttonStyle(.stone(.plain, wide: true)).frame(width: 96) }
+            }
+            HStack(spacing: 10) { CaptureButton(called: called, kind: .film); CaptureButton(called: called, kind: .picture) }
+        }
+        .padding(.horizontal, 40).padding(.top, 14).padding(.bottom, 18)
+    }
+}
