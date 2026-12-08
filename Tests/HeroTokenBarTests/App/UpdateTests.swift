@@ -19,17 +19,28 @@ final class UpdateTests: XCTestCase {
 
     // MARK: For real
 
-    /// The release that is out, from GitHub to an app ready to take the place of the one installed, which is left alone. Asked for
-    /// by hand: `DELVE_LIVE_RELEASE=1 swift test --filter testTheReleaseThatIsOut`.
-    func testTheReleaseThatIsOut() async throws {
-        guard ProcessInfo.processInfo.environment["DELVE_LIVE_RELEASE"] == "1" else { throw XCTSkip("asks GitHub") }
-        let feed = CommandLineFeed(), archive = root.appendingPathComponent(Release.archive)
-        let latest = try await feed.latest(), release = try XCTUnwrap(Release(latest))
+    /// An older game someone downloaded, updated over the web without any account, the way the button does it. Asked for by hand:
+    /// `DELVE_LIVE_UPDATE=<an older HeroTokenBar.app> swift test --filter testAnOlderGameBecomesTheLatest`.
+    func testAnOlderGameBecomesTheLatest() async throws {
+        guard let path = ProcessInfo.processInfo.environment["DELVE_LIVE_UPDATE"] else { throw XCTSkip("asks GitHub") }
+        func version(_ app: URL) throws -> String {
+            let info = try PropertyListSerialization.propertyList(from: Data(contentsOf: app.appendingPathComponent("Contents/Info.plist")), format: nil) as? [String: Any]
+            return try XCTUnwrap(info?["CFBundleShortVersionString"] as? String)
+        }
+        // A copy of it: the one given stays as it is.
+        let app = root.appendingPathComponent("HeroTokenBar.app")
+        try files.copyItem(at: URL(fileURLWithPath: path), to: app)
+        let before = try version(app), updater = Updater(feeds: [WebFeed()], version: before, app: app, identifier: "io.github.killianhzr.herotokenbar")
+        var isReady = false
+        updater.onReady = { isReady = true }
+        await updater.check()
+        guard case .available(let release) = updater.state else { return XCTFail("\(updater.state)") }
         XCTAssertFalse(release.notes.isEmpty)
-        try await feed.download(release, to: archive)
-        let app = try Installer.unpack(archive, release, identifier: "io.github.killianhzr.herotokenbar", in: root)
-        XCTAssertEqual(Bundle(url: app)?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String, release.version)
-        print("out:", release.version, app.lastPathComponent)
+        await updater.install()
+        XCTAssertTrue(isReady, "\(updater.state)")
+        XCTAssertEqual(try version(app), release.version)
+        XCTAssertNoThrow(try Command.run("/usr/bin/codesign", ["--verify", "--deep", "--strict", app.path]))
+        print("updated:", before, "to", release.version)
     }
 
     // MARK: Told by GitHub
