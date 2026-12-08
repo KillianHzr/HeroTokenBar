@@ -9,6 +9,8 @@ VERSION="$(cat VERSION)"
 if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION is already out."; exit 0; fi
 ./scripts/build-app.sh
 APP="build/HeroTokenBar.app" ARCHIVE="build/HeroTokenBar.zip"
+# Signed with anything else, every player would have to allow the game again.
+codesign -d -r- "$APP" 2>&1 | grep -q 'certificate leaf' || { echo "Not signed with the certificate: CODESIGN_IDENTITY=HeroTokenBar (scripts/create-certificate.sh)." >&2; exit 1; }
 rm -f "$ARCHIVE"
 ditto -c -k --keepParent "$APP" "$ARCHIVE"
 "$APP/Contents/MacOS/HeroTokenBar" --notes > build/notes.md

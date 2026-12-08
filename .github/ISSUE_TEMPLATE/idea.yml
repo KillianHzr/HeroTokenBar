@@ -1,0 +1,10 @@
+name: An idea
+description: For the game or for the token tracking
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and what would it change for you?
+    validations:
+      required: true

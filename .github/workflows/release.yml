@@ -14,6 +14,7 @@ concurrency:
 jobs:
   # On a cheap machine: most pushes do not change the version.
   look:
+    if: github.repository == 'KillianHzr/HeroTokenBar'
     runs-on: ubuntu-latest
     outputs:
       isNew: ${{ steps.look.outputs.isNew }}
@@ -32,6 +33,22 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: swift test
+      # The same certificate for every version (scripts/create-certificate.sh), in a keychain that goes away with the machine.
+      - name: Certificate
+        env:
+          CERTIFICATE: ${{ secrets.SIGNING_CERTIFICATE }}
+          PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          echo "$CERTIFICATE" | base64 -d > "$RUNNER_TEMP/both.p12"
+          security create-keychain -p "$PASSWORD" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$PASSWORD" "$keychain"
+          security import "$RUNNER_TEMP/both.p12" -k "$keychain" -P "$PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$PASSWORD" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          rm "$RUNNER_TEMP/both.p12"
       - env:
           GH_TOKEN: ${{ github.token }}
+          CODESIGN_IDENTITY: HeroTokenBar
         run: ./scripts/release.sh
