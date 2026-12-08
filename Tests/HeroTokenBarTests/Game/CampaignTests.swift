@@ -55,7 +55,7 @@ final class CampaignTests: XCTestCase {
     }
 
     /// The end of the campaign holds the best flame, and the list of the next ones finds them.
-    func testFlamesWaitAlongTheRoad() {
+    @MainActor func testFlamesWaitAlongTheRoad() {
         XCTAssertEqual((1...13).compactMap { DelveRules.flame(floor: $0 * 10) }, [.plain, .silver, .plain, .plain, .plain, .gold])
         XCTAssertEqual(DelveRules.flame(floor: 130), .gold)
         XCTAssertEqual(DelveRules.flame(floor: 260), .gold)
