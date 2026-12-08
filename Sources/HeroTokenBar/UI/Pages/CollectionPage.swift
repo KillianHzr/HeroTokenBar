@@ -157,7 +157,7 @@ struct BestiaryPage: View {
                     VStack(spacing: 4) {
                         HStack(spacing: 7) {
                             Image(systemName: done ? "seal.fill" : "seal").font(.system(size: 12)).foregroundStyle(done ? Ink.lantern : Ink.dust)
-                            VStack(alignment: .leading, spacing: 1) { Text(goal.name.text).font(Letters.display); Text(BestiaryPage.meaning(goal)).font(.system(size: 11.5)).foregroundStyle(Ink.ash); Text(tr("Reward: ", "À gagner : ") + BestiaryPage.reward(goal)).font(Letters.figure(13)).foregroundStyle(Ink.lantern) }
+                            VStack(alignment: .leading, spacing: 1) { Text(goal.name.text).font(Letters.display); Text(goal.meaning.text).font(.system(size: 11.5)).foregroundStyle(Ink.ash); Text(tr("Reward: ", "À gagner : ") + BestiaryPage.reward(goal)).font(Letters.figure(13)).foregroundStyle(Ink.lantern) }
                             Spacer()
                             Text("\(progress) / \(creatures.count)").font(Letters.display).foregroundStyle(Ink.ash)
                         }
@@ -166,16 +166,6 @@ struct BestiaryPage: View {
                 }
             }
             .slab(padding: 14)
-        }
-    }
-
-    static func meaning(_ goal: Bestiary.Goal) -> String {
-        switch goal {
-        case .met: tr("Beat each creature once", "Battre chaque créature une fois")
-        case .studied: tr("Beat each one 10 times, bosses once", "Battre chacune 10 fois, les boss une fois")
-        case .mastered: tr("Beat each one 250 times, bosses 8 times", "Battre chacune 250 fois, les boss 8 fois")
-        case .strange: tr("Beat a variant of each one", "Battre une variante de chacune")
-        case .gilded: tr("Beat each one gilded or prismatic", "Battre chacune dorée ou prismatique")
         }
     }
 

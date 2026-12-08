@@ -31,7 +31,7 @@ struct FlameSource: Identifiable {
         }
         if let (biome, goal, have) = page(grade, guild) {
             let all = Bestiary.creatures(of: biome).count
-            out.append(FlameSource(place: .bestiary(biome), text: tr("Bestiary, \(biome.name.en): \(Perk.lowered(BestiaryPage.meaning(goal)))", "Bestiaire, \(biome.name.fr) : \(Perk.lowered(BestiaryPage.meaning(goal)))"), count: "\(have) / \(all)", share: Double(have) / Double(all)))
+            out.append(FlameSource(place: .bestiary(biome), text: tr("Bestiary, \(biome.name.en): \(Perk.lowered(goal.meaning.en))", "Bestiaire, \(biome.name.fr) : \(Perk.lowered(goal.meaning.fr))"), count: "\(have) / \(all)", share: Double(have) / Double(all)))
         }
         return out.sorted { ($0.share ?? -1) > ($1.share ?? -1) }
     }

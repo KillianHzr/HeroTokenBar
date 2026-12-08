@@ -30,6 +30,17 @@ enum Bestiary {
             }
         }
 
+        /// What to do to reach it.
+        var meaning: Phrase {
+            switch self {
+            case .met: Phrase("Beat each creature once", "Battre chaque créature une fois")
+            case .studied: Phrase("Beat each one 10 times, bosses once", "Battre chacune 10 fois, les boss une fois")
+            case .mastered: Phrase("Beat each one 250 times, bosses 8 times", "Battre chacune 250 fois, les boss 8 fois")
+            case .strange: Phrase("Beat a variant of each one", "Battre une variante de chacune")
+            case .gilded: Phrase("Beat each one gilded or prismatic", "Battre chacune dorée ou prismatique")
+            }
+        }
+
         /// Knowledge every creature of the page must reach.
         var knowledge: Int { [0, 1, 3, 0, 0][rawValue] }
     }
