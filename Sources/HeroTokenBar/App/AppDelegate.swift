@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let meter = TokenMeter()
     private let stage = StageModel()
     private let navigator = Navigator()
+    private let updater = Updater.live()
     private lazy var messenger = Messenger(settings: settings, store: store) { [weak self] in self?.follow($0) }
     private var statusItem: StatusItem?
     private var panel: Panel?
@@ -31,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppLog.write("HeroTokenBar \(AppInfo.version) starts")
         NSApp.mainMenu = EditMenu.make()
         quitOnSignal()
-        let panel = Panel(content: PanelView(store: store, meter: meter, stage: stage, navigator: navigator, settings: settings))
+        let panel = Panel(content: PanelView(store: store, meter: meter, stage: stage, navigator: navigator, settings: settings, updater: updater))
         self.panel = panel
         let item = StatusItem(store: store, meter: meter, settings: settings)
         statusItem = item
@@ -44,13 +45,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         observe()
         Tour.start(Tour.Guide(store: store, stage: stage, navigator: navigator, open: { [weak self] in self?.open() }, close: { panel.close() },
                               window: { panel.isVisible ? panel.shown : nil }, button: { item.button }))
-        // A new player has nothing to look for in the menu bar yet.
-        if !store.isFounded { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.open() } }
+        if Tour.folder == nil { startUpdates() }
+        // A new player has nothing to look for in the menu bar yet. Back from an update, the panel was open.
+        if !store.isFounded || settings.returnsFromUpdate {
+            settings.returnsFromUpdate = false
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.open() }
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         store.flush()
         AppLog.writeAndFlush("HeroTokenBar quits")
+    }
+
+    private func startUpdates() {
+        updater.onReady = { [weak self] in
+            self?.settings.returnsFromUpdate = true
+            do { try Installer.reopen(Bundle.main.bundleURL) } catch { AppLog.write("reopening: \(error)") }
+            NSApp.terminate(nil)
+        }
+        updater.start { [weak self] in self?.settings.checksUpdates ?? false }
+        if AppEnv.updatesAtOnce {
+            Task {
+                await updater.check()
+                await updater.install()
+            }
+        }
     }
 
     /// Opened again from the Finder: show the panel.

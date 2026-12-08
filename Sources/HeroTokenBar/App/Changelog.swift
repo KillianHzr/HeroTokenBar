@@ -19,6 +19,9 @@ struct Changelog: Sendable, Identifiable {
     private static func fixed(_ en: String, _ fr: String) -> Entry { Entry(kind: .fixed, text: Phrase(en, fr)) }
 
     static let all: [Changelog] = [
+        Changelog(version: "2.6.0", date: "2026-12-08", entries: [
+            new("Updates in one press: the game tells you when a new version is out, installs it and restarts by itself. Your guild does not move.", "La mise à jour en un clic : le jeu te dit quand une nouvelle version est sortie, l'installe et redémarre tout seul. Ta guilde ne bouge pas."),
+        ]),
         Changelog(version: "2.5.0", date: "2026-12-08", entries: [
             new("A new name: HeroTokenBar. Your guild, your settings and opening at login came along by themselves.", "Un nouveau nom : HeroTokenBar. Ta guilde, tes réglages et l'ouverture au démarrage ont suivi tout seuls."),
         ]),

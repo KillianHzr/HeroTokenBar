@@ -44,7 +44,7 @@ struct WorldMap: View {
             Color.clear.frame(height: WorldMap.top)
             ForEach(1...Biome.allCases.count, id: \.self) { region in RegionBand(store: store, region: region).id(region) }
             VStack(spacing: 4) {
-                Image(systemName: "arrow.trianglehead.2.clockwise").font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.ash)
+                Image(systemName: "arrow.triangle.2.circlepath").font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.ash)
                 Text(tr("Then campaign \(Waypoint.roman(here.campaign + 1)): the same road, harder, and every bonus to win once more.", "Ensuite, la campagne \(Waypoint.roman(here.campaign + 1)) : la même route, en plus dur, et tous les bonus à gagner encore une fois."))
                     .foregroundStyle(Ink.ash).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             }

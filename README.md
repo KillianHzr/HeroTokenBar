@@ -37,7 +37,7 @@ Antigravity, OpenCode, Grok, Kiro, Devin, Kimi Code, Hermes, pi, omp, omo and As
 
 A room costs more for those who burn more, but not in proportion: a heavy day goes further, and a light one still goes
 somewhere. Everything stays on your Mac; only Cursor, which keeps its counts on its server, is asked there with your own
-session. Nothing is for sale: flames are earned, never bought.
+session, and GitHub is asked now and then whether a newer version is out (a switch in the settings). Nothing is for sale: flames are earned, never bought.
 
 ## Build it
 
@@ -47,7 +47,7 @@ macOS 14 or later, Xcode 16 or later.
 ./scripts/build-app.sh --install   # builds HeroTokenBar.app and puts it in /Applications
 ```
 
-`DELVE_NATIVE_ONLY=1` builds for this Mac only, twice as fast. The game speaks English and French.
+Once installed, the game updates itself in one press. `DELVE_NATIVE_ONLY=1` builds for this Mac only, twice as fast. The game speaks English and French.
 
 ## Change the art
 

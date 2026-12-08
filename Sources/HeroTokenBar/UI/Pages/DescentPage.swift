@@ -5,6 +5,7 @@ struct DescentPage: View {
     let store: GameStore
     let stage: StageModel
     let settings: AppSettings
+    var updater = Updater()
     @Environment(Navigator.self) private var navigator
     @Environment(\.frozen) private var frozen
 
@@ -19,7 +20,14 @@ struct DescentPage: View {
             .frame(height: StageView.size.height)
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 20) {
-                    if !settings.knowsTheRopes { WelcomeCard { settings.knowsTheRopes = true } }
+                    if !settings.knowsTheRopes {
+                        WelcomeCard {
+                            settings.newsRead = Changelog.all[0].version
+                            settings.knowsTheRopes = true
+                        }
+                    }
+                    UpdateCard(updater: updater)
+                    if NewsCard.isDue(settings) { NewsCard(settings: settings) }
                     if let recap = store.recap { RecapCard(recap: recap) { store.dismissRecap() } }
                     if guild.rift.run != nil { RiftCard(store: store) } else if let hunt = guild.hunt { HuntCard(store: store, hunt: hunt) } else { ObjectiveCard(store: store) }
                     DecisionList(store: store)

@@ -15,6 +15,14 @@ enum AppEnv {
         ProcessInfo.processInfo.environment["DELVE_PARITY"] == "1"
     }
 
+    /// `DELVE_UPDATE_FEED=<folder>`: a folder that plays GitHub, to rehearse an update.
+    static var updateFeed: URL? {
+        ProcessInfo.processInfo.environment["DELVE_UPDATE_FEED"].map { URL(fileURLWithPath: $0, isDirectory: true) }
+    }
+
+    /// `DELVE_UPDATE_NOW=1`, with a feed of its own only: the rehearsal presses the button itself.
+    static var updatesAtOnce: Bool { updateFeed != nil && ProcessInfo.processInfo.environment["DELVE_UPDATE_NOW"] == "1" }
+
     /// Lets a test drive a provider's real network code against a stubbed transport (URLProtocol, an
     /// injected URLSession). Set it in the test and reset it in `defer`.
     nonisolated(unsafe) static var allowLiveFetchForTesting = false

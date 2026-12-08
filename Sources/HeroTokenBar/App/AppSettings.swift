@@ -15,6 +15,11 @@ final class AppSettings {
     var tellsFinds: Bool { didSet { defaults.set(tellsFinds, forKey: "tellsFinds") } }
     var tellsFights: Bool { didSet { defaults.set(tellsFights, forKey: "tellsFights") } }
 
+    /// Asks GitHub for a newer version now and then.
+    var checksUpdates: Bool { didSet { defaults.set(checksUpdates, forKey: "checksUpdates") } }
+    /// The app left for a new version: it opens where the player was looking.
+    var returnsFromUpdate: Bool { didSet { defaults.set(returnsFromUpdate, forKey: "returnsFromUpdate") } }
+
     /// The first card was read.
     var knowsTheRopes: Bool { didSet { defaults.set(knowsTheRopes, forKey: "readTheWelcome") } }
     /// The last version whose news were read.
@@ -29,6 +34,8 @@ final class AppSettings {
         tellsChoices = flag("tellsChoices")
         tellsFinds = flag("tellsFinds")
         tellsFights = flag("tellsFights")
+        checksUpdates = flag("checksUpdates")
+        returnsFromUpdate = defaults.bool(forKey: "returnsFromUpdate")
         knowsTheRopes = defaults.bool(forKey: "readTheWelcome")
         newsRead = defaults.string(forKey: "newsRead") ?? ""
         Lang.current = language

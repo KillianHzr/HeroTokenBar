@@ -69,6 +69,7 @@ enum Shots {
         store.honor()
         page("01-ropes", .descent)
         settings.knowsTheRopes = true
+        settings.newsRead = Changelog.all[0].version
         page("01-descent", .descent)
         let fights = store.battles.filter { $0.report.kind.isBattle }
         for (i, record) in fights.suffix(3).enumerated() {
@@ -140,6 +141,7 @@ enum Shots {
         tall("30-descent", 1500, DescentPage(store: store, stage: stage, settings: settings), navigator, folder)
         tall("30-team", 1300, TeamPage(store: store), navigator, folder)
         page("33-map-page", .descent, .map)
+        updates(store, meter, stage, settings, navigator, folder)
         tall("33-map", WorldMap.height, WorldMap(store: store), navigator, folder)
         shoot("34-conquest", ConquestView(store: store, count: max(1, Campaign.conquests(bestEver: store.guild.bestEver)), frozen: Date()) { _ in }.foregroundStyle(Ink.bone).font(Letters.body), folder)
         // The citadel: each card, then every age of it.
@@ -159,6 +161,19 @@ enum Shots {
         }
         store.hunt(.warrens)
         page("21-hunt", .descent)
+    }
+
+    /// A newer version, from the moment it is told to the news it leaves.
+    private static func updates(_ store: GameStore, _ meter: TokenMeter, _ stage: StageModel, _ settings: AppSettings, _ navigator: Navigator, _ folder: URL) {
+        let release = Release(version: "9.9.0", notes: Release.parse(Release.notes(of: Changelog.all[0])), digest: "", url: folder)
+        let states: [(String, Updater.State)] = [("available", .available(release)), ("installing", .installing(release)), ("failed", .failed(release, .damaged))]
+        for (name, state) in states {
+            shoot("36-update-\(name)", PanelView(store: store, meter: meter, stage: stage, navigator: Navigator(), settings: settings, updater: .showing(state), frozen: Date()), folder)
+        }
+        settings.newsRead = "1.0.0"
+        shoot("36-news", PanelView(store: store, meter: meter, stage: stage, navigator: Navigator(), settings: settings, frozen: Date()), folder)
+        settings.newsRead = Changelog.all[0].version
+        tall("36-settings", 1500, SettingsPage(store: store, settings: settings, updater: .showing(.current)), navigator, folder)
     }
 
     /// A long page whole.

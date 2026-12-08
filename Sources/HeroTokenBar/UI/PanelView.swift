@@ -7,6 +7,7 @@ struct PanelView: View {
     let stage: StageModel
     let navigator: Navigator
     let settings: AppSettings
+    var updater = Updater()
     var frozen: Date?
 
     static let size = CGSize(width: 440, height: 720)
@@ -66,13 +67,13 @@ struct PanelView: View {
         case .journal: JournalPage(store: store, stage: stage)
         case .sky: SkyPage(store: store)
         case .newAge: NewAgePage(store: store)
-        case .settings: SettingsPage(store: store, settings: settings)
+        case .settings: SettingsPage(store: store, settings: settings, updater: updater)
         case .news: NewsPage(settings: settings)
         case .odds: OddsPage(store: store)
         case .wish: WishPage(store: store)
         case nil:
             switch navigator.tab {
-            case .descent: DescentPage(store: store, stage: stage, settings: settings)
+            case .descent: DescentPage(store: store, stage: stage, settings: settings, updater: updater)
             case .team: TeamPage(store: store)
             case .call: CallPage(store: store)
             case .collection: CollectionPage(store: store)

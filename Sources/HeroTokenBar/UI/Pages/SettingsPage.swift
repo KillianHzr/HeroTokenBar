@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 struct SettingsPage: View {
     let store: GameStore
     @Bindable var settings: AppSettings
+    var updater = Updater()
     @Environment(Navigator.self) private var navigator
     @State private var startsAtLogin = LoginItem.isEnabled
     @State private var message: String?
@@ -50,12 +51,15 @@ struct SettingsPage: View {
                 Text(tr("A copy is kept each day, the last \(SaveFile.backupsKept).", "Une copie est gardée chaque jour, les \(SaveFile.backupsKept) dernières.")).font(Letters.small).foregroundStyle(Ink.dust)
                 if let message { Text(message).font(Letters.small).foregroundStyle(Ink.lantern).fixedSize(horizontal: false, vertical: true) }
             }
-            VStack(alignment: .leading, spacing: 2) {
+            section("HeroTokenBar \(AppInfo.version)") {
+                UpdateCard(updater: updater, isFull: true)
                 HStack {
-                    Text("HeroTokenBar \(AppInfo.version)").foregroundStyle(Ink.ash)
-                    Spacer()
-                    Button(tr("What's new", "Quoi de neuf")) { navigator.open(.news) }.buttonStyle(.stone(.quiet))
+                    Button(tr("Look for an update", "Chercher une mise à jour")) { Task { await updater.check() } }.buttonStyle(.stone(.plain, wide: true))
+                    Button(tr("What's new", "Quoi de neuf")) { navigator.open(.news) }.buttonStyle(.stone(.plain, wide: true))
                 }
+                toggle(tr("Look for updates by itself", "Chercher les mises à jour tout seul"), tr("Asks GitHub every six hours. You choose when to install.", "Demande à GitHub toutes les six heures. Tu choisis quand installer."), $settings.checksUpdates)
+            }
+            VStack(alignment: .leading, spacing: 2) {
                 Text(tr("Heroes, creatures and places: art released by Counterplay Games in the OpenDuelyst project (CC0). Items: Dungeon Crawl Stone Soup tiles (CC0). Letters: Marcellus and Barlow Condensed, SIL Open Font License.",
                         "Héros, créatures et lieux : dessins libérés par Counterplay Games dans le projet OpenDuelyst (CC0). Objets : tuiles de Dungeon Crawl Stone Soup (CC0). Lettres : Marcellus et Barlow Condensed, licence SIL Open Font."))
                     .font(Letters.small).foregroundStyle(Ink.dust).fixedSize(horizontal: false, vertical: true)

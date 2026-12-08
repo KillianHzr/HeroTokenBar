@@ -56,4 +56,6 @@ open -n --env DELVE_STATE_DIR=/tmp/guild --env DELVE_TOUR=/tmp/tour build/HeroTo
 
 - Work goes to `release`; `main` only moves on the owner's word, by a merge commit, never a squash.
 - `VERSION` and the first entry of `Changelog.swift` go together, in every language, written for players.
+- A push to `main` with a new `VERSION` publishes it (`release.yml`, `scripts/release.sh`): installed games offer it within six
+  hours. To rehearse an update without GitHub: `DELVE_UPDATE_FEED=<folder>` with `release.json` and the archive.
 - PR titles and bodies in English, Conventional Commits. Screens that change come with pictures.
