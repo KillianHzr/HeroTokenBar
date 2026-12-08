@@ -1,19 +1,20 @@
 # HeroTokenBar
 
-A menu bar dungeon crawler for macOS, fed by the tokens coding tools burn. Swift 6, SwiftPM, SwiftUI, macOS 14+.
+A token tracker for the macOS menu bar with a dungeon crawler in it, fed by the tokens coding tools burn. Swift 6, SwiftPM, SwiftUI, macOS 14+.
 Words: `GLOSSARY.md`. Use them in code, texts and PRs.
 
 ## Where things are
 
 | Folder | What |
 |---|---|
-| `Sources/HeroTokenBar/Usage` | Reads the tools' local logs. Knows nothing of the game. |
+| `Sources/HeroTokenBar/Usage` | Reads the tools' local logs, and `Limits` their official limits. Knows nothing of the game. |
 | `Sources/HeroTokenBar/Game` | The rules, pure and deterministic: no UI, no clock, no global state. |
 | `Sources/HeroTokenBar/Game/Content` | What the game is made of: the cast, classes, creatures, layers, relics, routes. Data, not code. |
 | `Sources/HeroTokenBar/Art` | Pictures by the game's own names, from any source. `Unit` is someone who moves, pose by pose. `Town` is the citadel, in layers made by `art/town/layers.sh` (Blender). |
 | `Sources/HeroTokenBar/UI` | SwiftUI. `Stage` is the animated scene, `Pages` the rest, `Parts` the shared pieces. |
 | `Sources/HeroTokenBar/App` | Menu bar item, panel, saving, notifications, the token ledger. |
-| `Sources/HeroTokenBar/Lab` | Tools for us: balance, pictures, the app visiting itself. |
+| `Sources/HeroTokenBar/Lab` | Tools for us: balance, pictures, films, the app visiting itself. |
+| `art/readme` | The README's films, made by `make.sh` from the sprites and from the game (`--reel`). |
 
 ## Rules of the code
 
@@ -21,6 +22,9 @@ Words: `GLOSSARY.md`. Use them in code, texts and PRs.
   comes from `Dice`, never from a dictionary's order nor the system's randomness.
 - Every bonus is a `Perk`. A new idea is a new list of perks before it is a new mechanism.
 - The save is read with tolerance (`SaveFile.decode`): a new field needs a default value, never a migration.
+- The tokens come first: today's, the week's and the month's open the first page, in a block kept low. Charts and details are on the
+  statistics page (the owner's choice).
+- The limits are off until the player turns them on, and only a press may open the keychain: a read nobody asked for never does.
 - The game must move on without the player. A choice never blocks the descent: it has a deadline and a steward.
 - No meaning rests on red against green: blue for better, orange for worse, always with a sign or a word. A rarity shows
   its pips.
@@ -50,12 +54,17 @@ open -n --env DELVE_STATE_DIR=/tmp/guild --env DELVE_TOUR=/tmp/tour build/HeroTo
   Heroes are rare on purpose: about one call a day, four or five heroes on the first day, the first legendary one after a
   month or two, a mythic one after half a year.
 - A change of screens: look at the pictures, in both languages.
+- GitHub builds with an older Swift than a recent Xcode: a static member of a `View` called from outside the main actor compiles
+  here and fails there.
 - A defect: find why no test saw it, look for others of the same kind, add the test that fails without the fix.
 
 ## Shipping
 
-- Work goes to `release`; `main` only moves on the owner's word, by a merge commit, never a squash.
+- Work goes to `release`; `main` only moves on the owner's word, by a pull request merged with a merge commit, never a squash. One
+  pull request is one version.
+- Versions: 2.7.1 repairs, 2.8.0 brings something new, 3.0.0 changes the game for those who play it.
 - `VERSION` and the first entry of `Changelog.swift` go together, in every language, written for players.
 - A push to `main` with a new `VERSION` publishes it (`release.yml`, `scripts/release.sh`): installed games offer it within six
-  hours. To rehearse an update without GitHub: `DELVE_UPDATE_FEED=<folder>` with `release.json` and the archive.
+  hours. Every version is signed with the same certificate (`scripts/create-certificate.sh`, the repository's secrets): never change it.
+  Homebrew's cask, in `KillianHzr/homebrew-tap`, always takes the latest release. To rehearse an update without GitHub: `DELVE_UPDATE_FEED=<folder>` with `release.json` and the archive.
 - PR titles and bodies in English, Conventional Commits. Screens that change come with pictures.

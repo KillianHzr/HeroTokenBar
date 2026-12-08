@@ -82,6 +82,7 @@ final class GameStore {
         do {
             if let loaded = try file.load() {
                 save = loaded
+                if save.deeds.isEmpty { save.deeds = GameStore.deeds(in: save.guild.journal) }
                 file.backUp(day: Delver.day(clock()))
             }
         } catch {
@@ -100,7 +101,7 @@ final class GameStore {
         ledger.open(observed, today: today)
         save.ledger = ledger
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        save.guild = .found(name: trimmed.isEmpty ? tr("The Lanterns", "Les Lanternes") : String(trimmed.prefix(28)), founders: founders, seed: seed,
+        save.guild = .found(name: trimmed.isEmpty ? tr("Lanternhold", "Fort-Lanterne") : String(trimmed.prefix(28)), founders: founders, seed: seed,
                             pace: ledger.pace(today: today) ?? Pace.reference, now: now)
         save.seen = save.guild.nextEntry - 1
         loadFailed = false
@@ -114,14 +115,33 @@ final class GameStore {
 
     // MARK: Tokens
 
-    /// The meter read the tools: what is new goes in the lantern.
-    func take(_ observed: [String: [String: Int]]) {
+    /// What a journal still tells of each day. Its first day is cut short: it is left out.
+    private static func deeds(in journal: [LogEntry]) -> [String: Deeds] {
+        let formatter = LocalUsageReader.localDayFormatter()
+        var out: [String: Deeds] = [:]
+        for entry in journal {
+            let day = formatter.string(from: entry.date)
+            switch entry.kind {
+            case .room(let room): out[day, default: Deeds()] = (out[day] ?? Deeds()) + Deeds(rooms: 1, kills: room.won && room.kind.isBattle ? room.foes.count : 0, bosses: room.won && room.kind == .boss ? 1 : 0)
+            case .recruit: out[day, default: Deeds()].heroes += 1
+            default: continue
+            }
+        }
+        if let first = out.keys.min() { out[first] = nil }
+        return out
+    }
+
+    /// The meter read the tools: what is new goes in the lantern. Returns it by tool.
+    @discardableResult
+    func take(_ observed: [String: [String: Int]]) -> [String: Int] {
         self.observed = observed
-        guard isFounded else { return }
+        guard isFounded else { return [:] }
+        let known = save.ledger.tools
         let today = LocalUsageReader.todayKey()
         let fresh = save.ledger.credit(observed, today: today)
         if let pace = save.ledger.pace(today: today), abs(pace - save.guild.pace) > save.guild.pace * 0.02 { save.guild.pace = max(Pace.floor, pace) }
         burn(fresh)
+        return save.ledger.tools.compactMapValues { $0 }.reduce(into: [:]) { out, tool in if tool.value > known[tool.key] ?? 0 { out[tool.key] = tool.value - (known[tool.key] ?? 0) } }
     }
 
     func burn(_ tokens: Int) {
@@ -155,6 +175,12 @@ final class GameStore {
     }
 
     private func commit(_ delver: Delver, quiet: Bool = false) {
+        let done = Deeds(from: save.guild.tally, to: delver.state.tally)
+        if !done.isNothing {
+            let day = LocalUsageReader.localDayFormatter().string(from: now)
+            save.deeds[day] = (save.deeds[day] ?? Deeds()) + done
+            if save.deeds.count > TokenBook.history { for day in save.deeds.keys.sorted().dropLast(TokenBook.history) { save.deeds[day] = nil } }
+        }
         save.guild = delver.state
         if !delver.battles.isEmpty { battles = Array((battles + delver.battles).suffix(Delver.battlesKept)) }
         if !delver.notices.isEmpty { onNotices?(delver.notices) }

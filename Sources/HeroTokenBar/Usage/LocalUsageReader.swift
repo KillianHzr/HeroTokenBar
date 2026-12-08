@@ -491,12 +491,15 @@ enum LocalUsageReader {
             consumed += parsed.consumed
         }
         do {
-            while let chunk = try handle.read(upToCount: chunkSize), !chunk.isEmpty {
+            // A pool for each chunk: they used to pile up until the end of the file, all of its gigabytes with them.
+            while try autoreleasepool(invoking: {
+                guard let chunk = try handle.read(upToCount: chunkSize), !chunk.isEmpty else { return false }
                 pending.append(chunk)
-                guard let newline = pending.lastIndex(of: 0x0A) else { continue }
+                guard let newline = pending.lastIndex(of: 0x0A) else { return true }
                 take(parseClaudeData(Data(pending[...newline]), fmt: fmt))
                 pending = Data(pending[pending.index(after: newline)...])
-            }
+                return true
+            }) {}
         } catch {
             return nil
         }
@@ -2125,6 +2128,19 @@ enum LocalUsageReader {
                               cacheCreationTokens: b.cacheWrite, cacheReadTokens: b.cacheRead,
                               totalTokens: b.total, totalCost: b.cost, costCoverage: b.costCoverage,
                               modelUsage: models ?? [:])
+        }
+    }
+
+    /// Every day these entries speak of. Only for a scan of all the logs: after a partial one, the oldest days would be too low.
+    static func everyDay(entries: [Entry]) -> [DailyUsage] {
+        var buckets: [String: Bucket] = [:], models: [String: [String: Int]] = [:]
+        for e in entries where e.total > 0 {
+            buckets[e.localDay, default: Bucket()].add(e)
+            models[e.localDay, default: [:]][e.model, default: 0] += e.total
+        }
+        return buckets.sorted { $0.key < $1.key }.map { day, b in
+            DailyUsage(date: day, inputTokens: b.input, outputTokens: b.output, cacheCreationTokens: b.cacheWrite, cacheReadTokens: b.cacheRead,
+                       totalTokens: b.total, totalCost: b.cost, models: models[day], costCoverage: b.costCoverage)
         }
     }
 

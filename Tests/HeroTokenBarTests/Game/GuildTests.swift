@@ -362,17 +362,17 @@ final class GuildTests: XCTestCase {
         XCTAssertGreaterThan(Company(Array(crown), shared: []).sheets[0].stats[.toughness], Company([crown[0]], shared: []).sheets[0].stats[.toughness])
     }
 
-    /// A legendary signed late must be worth a place: they start close behind, and those at home keep up.
+    /// The best born must be worth a place however late they come: they start close behind, take it, and catch up by fighting.
     func testALateRecruitTakesTheirPlace() {
         var state = Sample.walk(Sample.guild(), rooms: 300)
         let best = state.marching.map(\.level).max()!
         XCTAssertEqual(Delver(state, now: now).newcomerLevel, best - 4)
         var star = Sample.hero(.cleric, level: 1, rarity: .mythic, geared: false, seed: 9)
         star.id = "star"
-        star.level = best - 15
+        star.level = Delver(state, now: now).newcomerLevel
         state.heroes.append(star)
         state = Sample.walk(state, rooms: 150)
-        XCTAssertGreaterThanOrEqual(state.hero("star")!.level, state.marching.map(\.level).max()! - 6)
+        XCTAssertGreaterThanOrEqual(state.hero("star")!.level, state.marching.map(\.level).max()! - 1)
         XCTAssertTrue(state.company.contains("star"), "\(state.marching.map { ($0.heroClass, $0.level, $0.rarity) })")
     }
 

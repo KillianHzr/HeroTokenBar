@@ -17,6 +17,21 @@ final class UpdateTests: XCTestCase {
         try? files.removeItem(at: root)
     }
 
+    // MARK: For real
+
+    /// The release that is out, from GitHub to an app ready to take the place of the one installed, which is left alone. Asked for
+    /// by hand: `DELVE_LIVE_RELEASE=1 swift test --filter testTheReleaseThatIsOut`.
+    func testTheReleaseThatIsOut() async throws {
+        guard ProcessInfo.processInfo.environment["DELVE_LIVE_RELEASE"] == "1" else { throw XCTSkip("asks GitHub") }
+        let feed = CommandLineFeed(), archive = root.appendingPathComponent(Release.archive)
+        let latest = try await feed.latest(), release = try XCTUnwrap(Release(latest))
+        XCTAssertFalse(release.notes.isEmpty)
+        try await feed.download(release, to: archive)
+        let app = try Installer.unpack(archive, release, identifier: "io.github.killianhzr.herotokenbar", in: root)
+        XCTAssertEqual(Bundle(url: app)?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String, release.version)
+        print("out:", release.version, app.lastPathComponent)
+    }
+
     // MARK: Told by GitHub
 
     private func answer(_ version: String, digest: String?, name: String = Release.archive) -> Data {

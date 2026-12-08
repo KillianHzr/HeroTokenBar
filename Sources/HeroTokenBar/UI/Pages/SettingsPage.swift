@@ -5,6 +5,7 @@ struct SettingsPage: View {
     let store: GameStore
     @Bindable var settings: AppSettings
     var updater = Updater()
+    var limits = LimitKeeper()
     @Environment(Navigator.self) private var navigator
     @State private var startsAtLogin = LoginItem.isEnabled
     @State private var message: String?
@@ -30,15 +31,21 @@ struct SettingsPage: View {
                 toggle(tr("Great finds", "Belles trouvailles"), tr("Legendary gear, rare creatures and their variants", "Objets légendaires, créatures rares et leurs variantes"), $settings.tellsFinds)
                 toggle(tr("Victories and defeats", "Victoires et défaites"), tr("A boss ahead, beaten, or too strong", "Un boss en vue, vaincu, ou trop fort"), $settings.tellsFights)
             }
+            section(tr("Tokens", "Tokens")) {
+                toggle(tr("Show my official limits", "Afficher mes limites officielles"), tr("Uses the logins of your tools, in your keychain for Claude Code, to ask for them and nothing else", "Se sert des connexions de tes outils, dans ton trousseau pour Claude Code, pour les demander et rien d'autre"), Binding { settings.readsLimits } set: { isOn in
+                    settings.readsLimits = isOn
+                    if isOn { Task { await limits.refresh(byHand: true) } } else { limits.forget() }
+                })
+            }
             section(tr("Menu bar", "Barre de menu")) {
-                labelled(tr("Shown next to the hero", "Affiché à côté du héros")) { Choice(options: [(AppSettings.MenuText.depth, tr("Place", "Position")), (.tokens, tr("Tokens", "Jetons")), (.both, tr("Both", "Les deux")), (.none, tr("Nothing", "Rien"))], selection: $settings.menuText) }
+                labelled(tr("Shown next to the hero", "Affiché à côté du héros")) { Choice(options: [(AppSettings.MenuText.depth, tr("Place", "Position")), (.tokens, tr("Tokens", "Tokens")), (.both, tr("Both", "Les deux")), (.none, tr("Nothing", "Rien"))], selection: $settings.menuText) }
                 toggle(tr("Animated hero", "Héros animé"), tr("Runs while your tools are working", "Court pendant que tes outils travaillent"), $settings.animatesMenu)
                 toggle(tr("Open at login", "Ouvrir à la connexion"), nil, Binding(get: { startsAtLogin }, set: { on in
                     do { try LoginItem.setEnabled(on) } catch { message = tr("Could not change it: \(error.localizedDescription)", "Impossible de le changer : \(error.localizedDescription)") }
                     startsAtLogin = LoginItem.isEnabled
                 }))
             }
-            section(tr("Guild and save", "Guilde et sauvegarde")) {
+            section(tr("Citadel and save", "Citadelle et sauvegarde")) {
                 HStack {
                     TextField(store.guild.name, text: $name).textFieldStyle(.plain).padding(.horizontal, 12).frame(height: 30).background(Ink.ledge, in: Capsule()).onSubmit(rename)
                     Button(tr("Rename", "Renommer"), action: rename).buttonStyle(.stone).disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -130,9 +137,9 @@ struct SettingsPage: View {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try store.restore(Data(contentsOf: url))
-            message = tr("Welcome back, \(store.guild.name). The guild it replaces was copied first.", "Bon retour, \(store.guild.name). La guilde remplacée a d'abord été copiée.")
+            message = tr("Welcome back, \(store.guild.name). The game it replaces was copied first.", "Bon retour, \(store.guild.name). La partie remplacée a d'abord été copiée.")
         } catch SaveFile.Failure.older {
-            message = tr("This guild comes from before version 2: its heroes are no more. Nothing changed.", "Cette guilde date d'avant la version 2 : ses héros n'existent plus. Rien n'a changé.")
+            message = tr("This game comes from before version 2: its heroes are no more. Nothing changed.", "Cette partie date d'avant la version 2 : ses héros n'existent plus. Rien n'a changé.")
         } catch { message = tr("This file is not a HeroTokenBar save. Nothing changed.", "Ce fichier n'est pas une sauvegarde HeroTokenBar. Rien n'a changé.") }
     }
 }

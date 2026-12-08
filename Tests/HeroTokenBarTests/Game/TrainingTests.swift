@@ -22,25 +22,50 @@ final class TrainingTests: XCTestCase {
         return state
     }
 
-    func testATraineeCatchesUpThenLeaves() {
-        var delver = Delver(guild(), now: now)
-        delver.train("plain")
-        XCTAssertEqual(delver.state.training, ["plain"])
-        var state = delver.state, report = RoomReport(kind: .fight, biome: .warrens), lessons = 0
-        XCTAssertFalse(state.canTrain(state.hero("plain")!))
-        while state.training == ["plain"], lessons < 3000 {
-            var next = Delver(state, now: now)
-            next.learn(DelveRules.xp(depth: 15), depth: 15, &report)
-            state = next.state
-            lessons += 1
-            if state.training.isEmpty { XCTAssertTrue(next.notices.contains(.trained(Cast.of(.rare).last!.id))) }
+    /// Only those who fight learn, and whoever trains, less than them whatever the library.
+    func testNobodyLearnsAsMuchAsThoseWhoFight() {
+        for library in [0, 5, 40] {
+            var state = guild()
+            // Everyone at the same level: nothing but the rule tells them apart.
+            for i in state.heroes.indices { state.heroes[i].level = 20; state.heroes[i].xp = 0 }
+            state.hall[Building.library.rawValue] = library
+            state.training = ["plain"]
+            var delver = Delver(state, now: now), report = RoomReport(kind: .fight, biome: .warrens)
+            delver.learn(50, depth: 15, &report)
+            let fighter = delver.state.marching[0].xp, trainee = delver.state.hero("plain")!.xp
+            XCTAssertGreaterThan(trainee, 0)
+            XCTAssertLessThan(trainee, fighter)
+            XCTAssertEqual(trainee / fighter, Hall.trainingShare(library), accuracy: 0.001)
+            XCTAssertEqual(delver.state.hero("star")!.xp, 0, "at home, nobody learns")
         }
-        XCTAssertTrue(state.training.isEmpty)
-        XCTAssertEqual(state.hero("plain")!.level, state.trainingGoal, "level with the best, never above")
-        XCTAssertLessThan(state.hero("star")!.level, state.hero("plain")!.level, "the other one learned from the stories only")
-        guard case .trained(_, let level)? = state.journal.last?.kind else { return XCTFail("not told") }
-        XCTAssertEqual(level, state.trainingGoal)
-        XCTAssertFalse(state.canTrain(state.hero("plain")!))
+    }
+
+    /// Far behind, they still do not catch up with the team by staying home; in the team, they do.
+    func testOnlyFightingCatchesUp() {
+        func after(_ change: (inout GuildState) -> Void) -> Int {
+            var state = guild(), report = RoomReport(kind: .fight, biome: .warrens)
+            change(&state)
+            for _ in 0..<150 {
+                var next = Delver(state, now: now)
+                next.learn(DelveRules.xp(depth: 15), depth: 15, &report)
+                state = next.state
+            }
+            return (state.marching.map(\.level).max() ?? 0) - state.hero("plain")!.level
+        }
+        XCTAssertLessThanOrEqual(after { $0.company[0] = "plain" }, 1)
+        XCTAssertGreaterThan(after { $0.training = ["plain"] }, 1)
+        XCTAssertGreaterThan(after { _ in }, after { $0.training = ["plain"] })
+    }
+
+    /// Once level with the team, the place is free.
+    func testATraineeLeavesWhenLevel() {
+        var state = guild()
+        for i in state.heroes.indices where state.company.contains(state.heroes[i].id) { state.heroes[i].level = 14 }
+        state.training = ["plain"]
+        var delver = Delver(state, now: now), report = RoomReport(kind: .fight, biome: .warrens)
+        delver.learn(1, depth: 15, &report)
+        XCTAssertTrue(delver.state.training.isEmpty)
+        XCTAssertTrue(delver.notices.contains(.trained(Cast.of(.rare).last!.id)))
     }
 
     /// Whoever would be better than some of the four is proposed; the steward ends up sending them, after the delay.

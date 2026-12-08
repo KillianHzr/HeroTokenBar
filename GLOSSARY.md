@@ -5,7 +5,7 @@ than the code, it is given in quotes: players read that one only, and `Topic` ex
 
 | Word | French | What it is |
 |---|---|---|
-| Guild | Guilde | The player's whole game: everyone, everything, saved together (`GuildState`). |
+| Guild | (never shown) | In the code only: the player's whole game, everyone and everything, saved together (`GuildState`). Players read citadel, team or game; the word guild waits for several to play together. |
 | Company | Équipe | The four who march; "the team" on screen. The others are at home. |
 | Cast, figure | Héros | Everyone who may answer (`Cast`). A figure is who they are, the same for every guild; a hero is what they became in this one (`Hero`). |
 | Origin, resonance | Origine, résonance | Where a hero comes from. Two or more of the same origin in the company give everyone a bonus. |
@@ -26,8 +26,8 @@ than the code, it is given in quotes: players read that one only, and `Topic` ex
 | Flame | Flamme | Given to the lantern, it calls a hero: plain, silver or golden (`Flame`). |
 | Call | Invocation ("summon") | One flame, one answer (`Called`). An epic hero and a legendary one come at the latest after so many calls. |
 | Prismatic, splendor | Prismatique | One hero in sixty: every color, a little stronger. They arrive in splendor, as the legendary and mythic ones do (`Splendor`). |
-| Training | Entraînement | A place or two where someone at home learns three times faster, until they are level with the company (`Training`). |
-| Citadel, look | Citadelle | The guild's buildings as a picture (`Town`). A building has four looks: a ruin, then one more at levels 1, 5 and 10. |
+| Training | Entraînement | A place or two where someone at home gets a part of the company's experience, always less than those who fight (`Training`). The others at home learn nothing. |
+| Citadel, look | Citadelle | Where the player lives, names and builds: the tab, the buildings, their picture (`Town`). A building has four looks: a ruin, then one more at levels 1, 5 and 10. |
 | Awakening | Éveil | A hero who answers again grows stronger, six times at most (`Hero.stars`). |
 | Wish | Vœu | The legendary or mythic hero hoped for: one time in two, then surely. |
 | Crest | Écusson | What deeds, rare creatures and variants leave; awakens a hero, or calls one by name (a pact). |
@@ -38,6 +38,9 @@ than the code, it is given in quotes: players read that one only, and `Topic` ex
 | Hunt | Chasse | Fifteen rooms of one layer already seen, a boss at the end. The descent waits. |
 | Rift | Faille | The week's challenge, the same for every guild, one try a day. |
 | Age, embers | Renaissance ("rebirth"), braises | Starting again from the top, with embers to light the sky for good. |
+| Tokens | Tokens | What the coding tools burn; French players say tokens too. Kept day by day, by tool, kind and model (`TokenBook`). |
+| Deeds of a day | Ce qu'ils ont fait | Rooms, monsters, bosses and heroes a day's tokens were worth (`Deeds`). |
+| Offering | (no name) | Tokens falling on the team the moment they are read (`StageModel.offer`). |
 | Pace | Rythme | The tokens a usual day burns. It sets what a room costs. |
 | Bounty | Mission | One of the day's three goals. All three give a flame. |
 | Flask | Potion | Drunk by the heroes on their own; filled at each camp. |

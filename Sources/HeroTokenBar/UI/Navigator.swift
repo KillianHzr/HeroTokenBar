@@ -10,7 +10,7 @@ enum Tab: String, CaseIterable {
         case .team: tr("Heroes", "Héros")
         case .call: tr("Summon", "Invoquer")
         case .collection: tr("Collection", "Collection")
-        case .guild: tr("Guild", "Guilde")
+        case .guild: tr("Citadel", "Citadelle")
         }
     }
 
@@ -38,7 +38,7 @@ enum Page: Hashable {
     case effects
     case bestiary(Biome)
     case creature(String)
-    case ledger
+    case tokens
     case journal
     case sky
     case newAge

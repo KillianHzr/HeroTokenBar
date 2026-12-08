@@ -225,7 +225,7 @@ struct ItemPage: View {
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(tr("Strengthen to +\(item.temper + 1)", "Renforcer à +\(item.temper + 1)")).font(Letters.display)
-                    Text(isFull ? tr("Maximum reached. Improve the Forge, in your guild, to go further.", "Maximum atteint. Améliore la Forge, dans ta guilde, pour aller plus loin.") : tr("\(Numbers.signedPercent(Item.temperStep * 100)) to its main stats", "\(Numbers.signedPercent(Item.temperStep * 100)) à ses stats principales")).font(.system(size: 12)).foregroundStyle(isFull ? Ink.coal : Ink.ash).fixedSize(horizontal: false, vertical: true)
+                    Text(isFull ? tr("Maximum reached. Improve the Forge, in your citadel, to go further.", "Maximum atteint. Améliore la Forge, dans ta citadelle, pour aller plus loin.") : tr("\(Numbers.signedPercent(Item.temperStep * 100)) to its main stats", "\(Numbers.signedPercent(Item.temperStep * 100)) à ses stats principales")).font(.system(size: 12)).foregroundStyle(isFull ? Ink.coal : Ink.ash).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 Button { store.temper(id) } label: { HStack(spacing: 5) { Text(tr("Strengthen", "Renforcer")); Pixels("icon/essence", size: 16); Text(Numbers.short(cost)) } }.buttonStyle(.stone(.main)).disabled(isFull || store.guild.essence < cost).fixedSize()
@@ -340,7 +340,7 @@ struct RelicsPage: View {
                 }
                 if !resting.isEmpty {
                     Heading(tr("In reserve", "En réserve"))
-                    Text(tr("They do nothing until they are carried. The Reliquary, in your guild, adds places.", "Elles n'ont aucun effet tant qu'elles ne sont pas portées. Le Reliquaire, dans ta guilde, ajoute des places.")).font(.system(size: 12)).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
+                    Text(tr("They do nothing until they are carried. The Reliquary, in your citadel, adds places.", "Elles n'ont aucun effet tant qu'elles ne sont pas portées. Le Reliquaire, dans ta citadelle, ajoute des places.")).font(.system(size: 12)).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
                     ForEach(resting) { row($0, isCarried: false) }
                 }
             }

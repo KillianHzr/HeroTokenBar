@@ -81,7 +81,7 @@ extension Delver {
         }
     }
 
-    /// The best of everything the guild owns on those who march.
+    /// The best of everything you own on those who march.
     mutating func dressCompany() { dress(Muster(dressing: state.company, of: state.heroes, stash: state.stash, shared: state.sharedPerks(at: now))) }
 
     /// Sends these four as they are dressed. What they leave goes to the armory, where those who gave something pick.

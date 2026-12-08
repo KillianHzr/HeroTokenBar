@@ -176,7 +176,7 @@ struct OddsPage: View {
             }
             VStack(alignment: .leading, spacing: 7) {
                 rule(tr("An epic hero at the latest every \(Calling.epicPatience) summons.", "Un héros épique au plus tard toutes les \(Calling.epicPatience) invocations."))
-                rule(tr("A legendary or mythic hero at the latest every \(Calling.legendaryPatience(tavern: tavern)) summons. The Summoning Room, in your guild, shortens the wait.", "Un héros légendaire ou mythique au plus tard toutes les \(Calling.legendaryPatience(tavern: tavern)) invocations. La Salle d'invocation, dans ta guilde, raccourcit l'attente."))
+                rule(tr("A legendary or mythic hero at the latest every \(Calling.legendaryPatience(tavern: tavern)) summons. The Summoning Room, in your citadel, shortens the wait.", "Un héros légendaire ou mythique au plus tard toutes les \(Calling.legendaryPatience(tavern: tavern)) invocations. La Salle d'invocation, dans ta citadelle, raccourcit l'attente."))
                 rule(tr("If it is not your wish, the next one of that rank will be.", "Si ce n'est pas ton vœu, le prochain de ce rang le sera."))
                 rule(tr("Someone you already have awakens and grows stronger, six times at most. Then they leave crests.", "Un héros que tu as déjà s'éveille et devient plus fort, six fois au plus. Ensuite il laisse des écussons."))
                 rule(tr("One hero in \(Int(1 / Calling.prismaticOdds)) arrives prismatic: their colors never stay still, and they are \(Hero.prismaticBonus)% stronger.", "Un héros sur \(Int(1 / Calling.prismaticOdds)) arrive prismatique : ses couleurs changent sans arrêt, et il est \(Hero.prismaticBonus) % plus fort."))
@@ -200,7 +200,14 @@ struct OddsPage: View {
         }
     }
 
-    private func rule(_ text: String) -> some View {
+    private func rule(_ text: String) -> some View { RuleLine(text: text) }
+}
+
+/// One rule, told in a line or two.
+struct RuleLine: View {
+    let text: String
+
+    var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) { Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.lantern); Text(text).fixedSize(horizontal: false, vertical: true) }
     }
 }
@@ -211,7 +218,14 @@ struct WishPage: View {
     @Environment(Navigator.self) private var navigator
 
     var body: some View {
-        PageFrame(title: tr("Make a wish", "Faire un vœu"), scene: "call", purpose: tr("When a hero of that rank comes, it is the one you wish for one time in two, and surely the time after. Pick a shape: you will see who it is on the summoning page.", "Quand un héros de ce rang arrive, c'est celui de ton vœu une fois sur deux, et à coup sûr la fois d'après. Choisis une silhouette : tu verras qui c'est sur la page d'invocation.")) {
+        PageFrame(title: tr("Make a wish", "Faire un vœu"), scene: "call", purpose: tr("Choose the hero you want most. Pick a shape: you will see who it is on the summoning page.", "Choisis le héros que tu veux le plus. Touche une silhouette : tu verras qui c'est sur la page d'invocation.")) {
+            VStack(alignment: .leading, spacing: 7) {
+                RuleLine(text: tr("When a hero of the same rank comes, it is your wish one time in two. If not, the next one will be, for sure.", "Quand un héros du même rang arrive, c'est ton vœu une fois sur deux. Sinon, ce sera lui la fois d'après, à coup sûr."))
+                RuleLine(text: tr("It decides who comes, not how often: your odds of a legendary or mythic hero stay the same.", "Il décide qui vient, pas quand : tes chances d'avoir un légendaire ou un mythique ne changent pas."))
+                RuleLine(text: tr("Legendary heroes come sooner than mythic ones.", "Les légendaires arrivent bien avant les mythiques."))
+                RuleLine(text: store.guild.calls.isWishSure ? tr("The next one of that rank is your wish for sure. Changing it now loses that.", "Le prochain de ce rang est ton vœu, à coup sûr. En changer maintenant fait perdre cette garantie.") : tr("It is free, and you can change it now without losing anything.", "C'est gratuit, et tu peux en changer maintenant sans rien perdre."))
+            }
+            .slab(padding: 14)
             if store.guild.calls.wish != nil { Button(tr("Drop my wish", "Retirer mon vœu")) { store.wish(nil); navigator.back() }.buttonStyle(.stone(.plain, wide: true)) }
             ForEach([Rarity.mythic, .legendary], id: \.self) { rarity in
                 Heading(rarity.name.text)

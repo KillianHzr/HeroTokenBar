@@ -62,8 +62,8 @@ enum Building: String, Codable, CaseIterable, Sendable {
             return [tr("Items strengthened up to +\(Hall.temperCap(level))", "Objets renforcés jusqu'à +\(Hall.temperCap(level))")]
                 + gained(tr("\(essence) essence from recycling", "\(essence) d'essence en recyclant"))
         case .library:
-            let share = Numbers.percent(Hall.benchShare(level) * 100)
-            return bonuses + [tr("Resting heroes learn \(share) as much", "Les héros au repos apprennent \(share) de l'expérience")]
+            let share = Numbers.percent(Hall.trainingShare(level) * 100)
+            return bonuses + [tr("In training: \(share) of the experience", "À l'entraînement : \(share) de l'expérience")]
                 + (level >= Training.secondPlace ? [tr("\(Training.places(library: level)) training places", "\(Training.places(library: level)) places d'entraînement")] : [])
         case .vault: return [tr("Room for \(Hall.stashSize(level)) items", "Place pour \(Hall.stashSize(level)) objets")] + bonuses
         case .watchtower: return [tr("\(Hall.routeChoices(level)) paths to choose from", "\(Hall.routeChoices(level)) chemins au choix")] + bonuses
@@ -96,7 +96,8 @@ enum Building: String, Codable, CaseIterable, Sendable {
 /// What the buildings' levels are worth.
 enum Hall {
     static func temperCap(_ forge: Int) -> Int { 3 + forge }
-    static func benchShare(_ library: Int) -> Double { min(0.9, 0.5 + 0.03 * Double(library)) }
+    /// What a trainee learns of a fight they are not in: always less than those who are.
+    static func trainingShare(_ library: Int) -> Double { min(0.9, 0.5 + 0.02 * Double(library)) }
     static func stashSize(_ vault: Int) -> Int { min(300, 48 + 8 * vault) }
     static func routeChoices(_ maps: Int) -> Int { maps >= 6 ? 4 : maps >= 1 ? 3 : 2 }
     static func boonChoices(_ chapel: Int) -> Int { chapel >= 5 ? 4 : 3 }
@@ -170,7 +171,7 @@ enum Constellation: String, Codable, CaseIterable, Sendable {
         case _ where rank == 0 && self != .hearth: tr("Not lit", "Éteinte")
         case .stair: tr("You start again \(rank) region\(rank > 1 ? "s" : "") further", "Tu recommences \(rank) région\(rank > 1 ? "s" : "") plus loin")
         case .hearth: tr("You keep \(Constellation.heirlooms(rank)) items at each rebirth", "Tu gardes \(Constellation.heirlooms(rank)) objets à chaque renaissance")
-        case .wick: tr("Rooms cost \(Numbers.percent(Double(rank) * 2)) fewer tokens", "Les salles coûtent \(Numbers.percent(Double(rank) * 2)) de jetons en moins")
+        case .wick: tr("Rooms cost \(Numbers.percent(Double(rank) * 2)) fewer tokens", "Les salles coûtent \(Numbers.percent(Double(rank) * 2)) de tokens en moins")
         default: perks(rank: rank).map { $0.text() }.joined(separator: ", ")
         }
     }
@@ -286,7 +287,7 @@ struct Feat: Sendable, Identifiable {
         Feat("kills", "Exterminator", "Exterminateur", "Slay {n} monsters", "Tuer {n} monstres", 100, 2.5),
         Feat("bosses", "Kingslayer", "Tueur de rois", "Beat {n} bosses", "Battre {n} boss", 3, 2),
         Feat("elites", "Headhunter", "Chasseur de têtes", "Beat {n} elites", "Battre {n} élites", 10, 2.2),
-        Feat("rivals", "Best in Town", "Les meilleurs en ville", "Beat {n} rival guilds", "Battre {n} guildes rivales", 2, 2),
+        Feat("rivals", "Best in Town", "Les meilleurs en ville", "Beat {n} rival teams", "Battre {n} équipes rivales", 2, 2),
         Feat("rooms", "Wanderer", "Grand marcheur", "Cross {n} rooms", "Traverser {n} salles", 100, 2.2),
         Feat("gold", "Deep Pockets", "Poches profondes", "Gather {n} gold", "Amasser {n} pièces d'or", 1000, 6),
         Feat("treasures", "Locksmith", "Serrurier", "Open {n} treasures", "Ouvrir {n} trésors", 10, 2.2),
@@ -294,7 +295,7 @@ struct Feat: Sendable, Identifiable {
         Feat("legendaries", "Museum Piece", "Pièce de musée", "Find {n} legendary or mythic items", "Trouver {n} objets légendaires ou mythiques", 1, 2),
         Feat("uniques", "Curator", "Conservateur", "Own {n} different unique items", "Avoir eu {n} objets uniques différents", 3, 1.6, limit: Unique.all.count),
         Feat("relics", "Reliquary", "Ossuaire", "Find {n} relics", "Trouver {n} reliques", 3, 1.8),
-        Feat("heroes", "Guildmaster", "Maître de guilde", "Gather {n} heroes", "Réunir {n} héros", 6, 1.5, limit: Cast.all.count),
+        Feat("heroes", "Full House", "Maison pleine", "Gather {n} heroes", "Réunir {n} héros", 6, 1.5, limit: Cast.all.count),
         Feat("awakenings", "Old Friends", "Vieilles connaissances", "Awaken heroes {n} times", "Éveiller des héros {n} fois", 3, 1.8),
         Feat("prismatics", "Stained Glass", "Vitrail", "Have {n} prismatic heroes", "Avoir {n} héros prismatiques", 1, 2, limit: Cast.all.count),
         Feat("classes", "One of Each", "Un de chaque", "Have {n} different classes", "Avoir eu {n} classes différentes", 4, 1.45, limit: HeroClass.allCases.count),
@@ -309,6 +310,6 @@ struct Feat: Sendable, Identifiable {
         Feat("ages", "Keeper of the Flame", "Gardien de la flamme", "Be reborn {n} times", "Renaître {n} fois", 1, 1.7),
         Feat("bestiary", "Naturalist", "Naturaliste", "Meet {n} kinds of monsters", "Rencontrer {n} sortes de monstres", 10, 1.6, limit: Monster.all.count),
         Feat("strange", "Odd Ones Out", "Drôles d'oiseaux", "Find {n} creatures unlike their kind", "Dénicher {n} créatures différentes des leurs", 1, 1.9, limit: Monster.all.count * Variant.allCases.count),
-        Feat("tokens", "Burning Bright", "Plein feu", "Burn {n} tokens", "Brûler {n} jetons", 10_000_000, 5),
+        Feat("tokens", "Burning Bright", "Plein feu", "Burn {n} tokens", "Brûler {n} tokens", 10_000_000, 5),
     ]
 }

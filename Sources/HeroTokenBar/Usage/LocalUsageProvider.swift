@@ -20,6 +20,8 @@ struct LocalClaudeProvider: UsageProvider {
     }
 
     func watchedRoots() async -> [URL] { await LocalUsageCache.shared.claudeScanRoots() }
+
+    func fetchPast() async -> [DailyUsage] { LocalUsageReader.everyDay(entries: LocalUsageReader.claudeEntries(modifiedSince: .distantPast, roots: await LocalUsageCache.shared.claudeScanRoots())) }
 }
 
 /// Gemini CLI provider based on parsing local logs directly.
@@ -43,6 +45,8 @@ struct LocalGeminiProvider: UsageProvider {
     }
 
     func watchedRoots() async -> [URL] { await LocalUsageCache.shared.geminiScanRoots() }
+
+    func fetchPast() async -> [DailyUsage] { LocalUsageReader.everyDay(entries: LocalUsageReader.geminiEntries(modifiedSince: .distantPast)) }
 }
 
 /// Antigravity CLI provider based on parsing the local conversation DB directly.
@@ -108,6 +112,8 @@ struct LocalCodexProvider: UsageProvider {
     }
 
     func watchedRoots() async -> [URL] { await cache.codexScanRoots() }
+
+    func fetchPast() async -> [DailyUsage] { LocalUsageReader.everyDay(entries: LocalUsageReader.codexEntries(modifiedSince: .distantPast)) }
 }
 
 /// Local pi agent session usage. Reasoning is folded into output.

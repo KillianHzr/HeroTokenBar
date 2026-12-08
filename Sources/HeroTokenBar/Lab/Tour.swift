@@ -68,7 +68,7 @@ enum Tour {
                 snap("tab-\(tab.rawValue)", guide.window()?.contentView)
             }
             let hero = guide.store.guild.marching[0]
-            let pages: [(String, Page)] = [("hero", .hero(hero.cast)), ("map", .map), ("odds", .odds), ("wish", .wish), ("relics", .relics), ("bestiary", .bestiary(.cellars)), ("items", .items), ("help", .help), ("effects", .effects), ("ledger", .ledger), ("settings", .settings), ("journal", .journal)]
+            let pages: [(String, Page)] = [("hero", .hero(hero.cast)), ("map", .map), ("odds", .odds), ("wish", .wish), ("relics", .relics), ("bestiary", .bestiary(.cellars)), ("items", .items), ("help", .help), ("effects", .effects), ("ledger", .tokens), ("settings", .settings), ("journal", .journal)]
             for (name, page) in pages {
                 guide.navigator.open(page)
                 await pause(0.3)

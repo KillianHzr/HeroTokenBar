@@ -17,12 +17,21 @@ final class StageModel {
     private(set) var gains: Gains?
     /// How far the company has walked, in points, when the walk began.
     @ObservationIgnored private(set) var ground = 0.0
+    /// Tokens that just came in, and whose: they fall on the team from the menu bar.
+    private(set) var offering: Offering?
     @ObservationIgnored private var queue: [(LogEntry, BattleRecord?)] = []
     @ObservationIgnored private var lastSeen = -1
     @ObservationIgnored private var play: Task<Void, Never>?
     /// Tokens came in lately: the company walks; otherwise it waits by the lantern.
     var isMoving = false
 
+    struct Offering: Equatable {
+        var tokens: Int
+        var tool: String
+        var date: Date
+    }
+
+    static let offeringLength = 3.2
     static let walkSpeed = 26.0
     static let gainsLength = 2.4
     static let roomLength = 2.6
@@ -94,6 +103,17 @@ final class StageModel {
             guard !Task.isCancelled else { return }
             play = nil
             next(store)
+        }
+    }
+
+    /// Several reads in a row are one gift that grows.
+    func offer(_ tokens: Int, from tool: String, at date: Date = Date()) {
+        guard tokens > 0 else { return }
+        if var last = offering, last.tool == tool, date.timeIntervalSince(last.date) < 1 {
+            last.tokens += tokens
+            offering = last
+        } else {
+            offering = Offering(tokens: tokens, tool: tool, date: date)
         }
     }
 

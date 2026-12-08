@@ -15,6 +15,9 @@ final class AppSettings {
     var tellsFinds: Bool { didSet { defaults.set(tellsFinds, forKey: "tellsFinds") } }
     var tellsFights: Bool { didSet { defaults.set(tellsFights, forKey: "tellsFights") } }
 
+    /// Asks for the official limits with the logins of the tools. Off until the player says so.
+    var readsLimits: Bool { didSet { defaults.set(readsLimits, forKey: "readsLimits") } }
+
     /// Asks GitHub for a newer version now and then.
     var checksUpdates: Bool { didSet { defaults.set(checksUpdates, forKey: "checksUpdates") } }
     /// The app left for a new version: it opens where the player was looking.
@@ -29,12 +32,13 @@ final class AppSettings {
         self.defaults = defaults
         func flag(_ key: String) -> Bool { defaults.object(forKey: key) == nil || defaults.bool(forKey: key) }
         language = defaults.string(forKey: "language").flatMap(Language.init) ?? .preferred()
-        menuText = defaults.string(forKey: "menuText").flatMap(MenuText.init) ?? .depth
+        menuText = defaults.string(forKey: "menuText").flatMap(MenuText.init) ?? .both
         animatesMenu = flag("animatesMenu")
         tellsChoices = flag("tellsChoices")
         tellsFinds = flag("tellsFinds")
         tellsFights = flag("tellsFights")
         checksUpdates = flag("checksUpdates")
+        readsLimits = defaults.bool(forKey: "readsLimits")
         returnsFromUpdate = defaults.bool(forKey: "returnsFromUpdate")
         knowsTheRopes = defaults.bool(forKey: "readTheWelcome")
         newsRead = defaults.string(forKey: "newsRead") ?? ""

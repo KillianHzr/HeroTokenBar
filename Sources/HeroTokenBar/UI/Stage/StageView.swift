@@ -60,6 +60,7 @@ struct StagePainter {
         case .room(let room, _): paintRoom(room)
         }
         if let gains = model.gains { paintGains(gains) }
+        if let offering = model.offering { paintOffering(offering) }
     }
 
     private func picture(_ image: CGImage?, _ frame: CGRect, opacity: Double = 1) {
@@ -352,6 +353,32 @@ struct StagePainter {
     }
 
     // MARK: Gains
+
+    /// Tokens come in: embers fall from the menu bar to the four, with what they are worth and who burnt them.
+    private func paintOffering(_ offering: StageModel.Offering) {
+        let age = date.timeIntervalSince(offering.date)
+        guard age >= 0, age < StageModel.offeringLength else { return }
+        var light = context
+        light.blendMode = .plusLighter
+        let count = 26 + min(60, Int(log10(Double(max(10, offering.tokens))) * 7))
+        for i in 0..<count {
+            let seed = Dice.mix(UInt64(i) &* 7919 &+ 13), lean = Double(seed % 1000) / 1000, late = Double(seed / 1000 % 1000) / 1000 * 1.1, wide = Double(seed / 1_000_000 % 1000) / 1000
+            let t = (age - late) / 1.1
+            guard t > 0, t < 1 else { continue }
+            let from = CGPoint(x: size.width / 2 + (lean - 0.5) * 90, y: -6), to = CGPoint(x: 70 + wide * 190, y: StageView.ground - 14 - lean * 26)
+            let x = from.x + (to.x - from.x) * t * t, y = from.y + (to.y - from.y) * (0.35 * t + 0.65 * t * t), side: CGFloat = i % 4 == 0 ? 4 : 2.5, shown = min(1, t * 6) * min(1, (1 - t) * 5)
+            light.fill(Path(ellipseIn: CGRect(x: x - side * 2, y: y - side * 2, width: side * 4, height: side * 4)), with: .radialGradient(Gradient(colors: [Ink.lantern.opacity(0.55 * shown), .clear]), center: CGPoint(x: x, y: y), startRadius: 0, endRadius: side * 2))
+            light.fill(Path(CGRect(x: x - side / 2, y: y - side / 2, width: side, height: side)), with: .color((i % 3 == 0 ? Color.white : Ink.lantern).opacity(shown)))
+        }
+        let shown = min(1, age * 5) * min(1, (StageModel.offeringLength - age) * 2), rise = 8 * (1 - ease(min(1, age * 3)))
+        // Clear of the team while it walks, of both sides while it fights.
+        let middle: CGFloat = if case .walk = model.scene { 334 } else { size.width / 2 }
+        var words = context
+        words.opacity = shown
+        words.addFilter(.shadow(color: .black.opacity(0.8), radius: 4, y: 1))
+        words.draw(Text("+" + Numbers.short(offering.tokens)).font(Letters.figure(30)).foregroundStyle(Ink.lantern), at: CGPoint(x: middle, y: 78 + rise))
+        words.draw(Text(offering.tool).font(Letters.figure(13)).foregroundStyle(Ink.bone), at: CGPoint(x: middle, y: 100 + rise))
+    }
 
     private func paintGains(_ gains: Gains) {
         let shown: Double = switch model.scene {

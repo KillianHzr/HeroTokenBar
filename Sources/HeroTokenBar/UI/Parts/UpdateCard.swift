@@ -33,7 +33,7 @@ struct UpdateCard: View {
                 Image(systemName: "arrow.down.circle.fill").font(.system(size: 24)).foregroundStyle(Ink.lantern)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(tr("Version \(release.version) is here", "La version \(release.version) est là")).font(Letters.title(18)).lineLimit(1).minimumScaleFactor(0.8)
-                    Text(problem ?? tr("The game restarts by itself. Your guild does not move.", "Le jeu redémarre tout seul. Ta guilde ne bouge pas.")).font(.system(size: 12)).foregroundStyle(problem == nil ? Ink.ash : Ink.coal).fixedSize(horizontal: false, vertical: true)
+                    Text(problem ?? tr("The game restarts by itself. Your game stays as it is.", "Le jeu redémarre tout seul. Ta partie reste telle quelle.")).font(.system(size: 12)).foregroundStyle(problem == nil ? Ink.ash : Ink.coal).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 4)
                 action()

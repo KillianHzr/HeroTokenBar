@@ -19,11 +19,15 @@ protocol UsageProvider: Sendable {
     /// `TokenMeter` reacting to file changes). The same folders the reader scans. Empty: the source is read on the timer only
     /// (an API, a database behind its own shared cache).
     func watchedRoots() async -> [URL]
+
+    /// Every day the logs still tell, read whole and kept nowhere: slow, for once in a game's life.
+    func fetchPast() async -> [DailyUsage]
 }
 
 extension UsageProvider {
     var reportsCost: Bool { true }
     func watchedRoots() async -> [URL] { [] }
+    func fetchPast() async -> [DailyUsage] { [] }
 }
 
 /// Result of collecting extra information. If a *OK flag is false the collection failed and the previous value is kept.

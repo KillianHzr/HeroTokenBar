@@ -232,7 +232,7 @@ struct TeamPage: View {
                 EmptyState(symbol: "person.badge.plus", title: tr("All your heroes are in the team", "Tous tes héros sont dans l'équipe"), line: tr("The next ones you summon will wait here, ready to take a place.", "Les prochains que tu invoques attendront ici, prêts à prendre une place."),
                            action: guild.flameTotal > 0 ? (tr("Summon a hero", "Invoquer un héros"), { navigator.go(.call) }) : nil)
             } else {
-                Text(tr("They do not fight, but still get \(Numbers.percent(Hall.benchShare(guild.level(.library)) * 100)) of the experience.", "Ils ne combattent pas, mais gagnent quand même \(Numbers.percent(Hall.benchShare(guild.level(.library)) * 100)) de l'expérience.")).font(.system(size: 12)).foregroundStyle(Ink.ash)
+                Text(tr("Only those who fight learn, and whoever is in training.", "Seuls ceux qui combattent apprennent, et celui qui est à l'entraînement.")).font(.system(size: 12)).foregroundStyle(Ink.ash)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 10) {
                     ForEach(resting) { hero in
                         VStack(spacing: 5) {
@@ -258,7 +258,7 @@ struct TrainingYard: View {
     private var guild: GuildState { store.guild }
 
     var body: some View {
-        let trainees = guild.training.compactMap(guild.hero), free = guild.trainingPlaces - trainees.count, promising = guild.promising, goal = guild.trainingGoal
+        let trainees = guild.training.compactMap(guild.hero), free = guild.trainingPlaces - trainees.count, promising = guild.promising, goal = guild.trainingGoal, share = Numbers.percent(Hall.trainingShare(guild.level(.library)) * 100)
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 2) { Text(tr("Training", "Entraînement")).font(Letters.heading); InfoButton(.training); Spacer(); Text("\(trainees.count) / \(guild.trainingPlaces)").font(Letters.display).foregroundStyle(Ink.ash) }
             ForEach(trainees) { hero in
@@ -272,7 +272,7 @@ struct TrainingYard: View {
                         Text(hero.name).font(Letters.title(17)).lineLimit(1)
                         Text(tr("Level \(hero.level), your team is at \(goal)", "Niveau \(hero.level), ton équipe est au \(goal)")).foregroundStyle(Ink.ash)
                         Gauge(value: (Double(hero.level) + hero.levelProgress) / Double(max(1, goal)), color: Ink.tide, height: 5)
-                        Text(tr("Learns \(Int(Training.factor)) times faster", "Apprend \(Int(Training.factor)) fois plus vite")).font(Letters.figure(13)).foregroundStyle(Ink.tide)
+                        Text(tr("Gets \(share) of the experience", "Gagne \(share) de l'expérience")).font(Letters.figure(13)).foregroundStyle(Ink.tide)
                     }
                     Spacer(minLength: 0)
                     Button(tr("Stop", "Arrêter")) { withAnimation { store.stopTraining(hero.id) } }.buttonStyle(.stone)
@@ -281,7 +281,7 @@ struct TrainingYard: View {
             }
             if free > 0 {
                 Text(promising.isEmpty ? tr("A free place. Nobody in reserve would be stronger than your four for now, but you can train anyone from their page.", "Une place libre. Personne dans ta réserve ne serait plus fort que tes quatre pour l'instant, mais tu peux entraîner qui tu veux depuis sa page.")
-                    : tr("A free place: the hero you send there learns \(Int(Training.factor)) times faster, until they catch up with your team.", "Une place libre : le héros que tu y envoies apprend \(Int(Training.factor)) fois plus vite, jusqu'à rattraper ton équipe."))
+                    : tr("A free place: the hero you send there gets \(share) of the experience without fighting.", "Une place libre : le héros que tu y envoies gagne \(share) de l'expérience sans combattre."))
                     .font(.system(size: 12)).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
                 ForEach(promising.prefix(3), id: \.hero.id) { hero, weaker in
                     HStack(spacing: 11) {

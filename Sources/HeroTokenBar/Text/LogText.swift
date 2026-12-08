@@ -17,7 +17,7 @@ enum LogText {
         case .trained: return tr("Training complete", "Entraînement terminé")
         case .page: return tr("Bestiary goal reached", "Objectif du bestiaire atteint")
         case .age: return tr("Rebirth", "Renaissance")
-        case .founded: return tr("Guild founded", "Guilde fondée")
+        case .founded: return tr("Citadel founded", "Citadelle fondée")
         }
     }
 
@@ -50,7 +50,7 @@ enum LogText {
         case .elite: room.won ? tr("Elite beaten", "Élite vaincue") : tr("Beaten by an elite", "Battus par une élite")
         case .guardian: room.won ? tr("Guardian beaten", "Gardien vaincu") : tr("Beaten by a guardian", "Battus par un gardien")
         case .boss: room.won ? tr("Boss beaten", "Boss vaincu") : tr("Beaten by the boss", "Battus par le boss")
-        case .rivals: room.won ? tr("Rival guild beaten", "Guilde rivale vaincue") : tr("Beaten by a rival guild", "Battus par une guilde rivale")
+        case .rivals: room.won ? tr("Rival team beaten", "Équipe rivale vaincue") : tr("Beaten by a rival team", "Battus par une équipe rivale")
         case .treasure: tr("Treasure found", "Trésor trouvé")
         case .trap: tr("Trap", "Piège")
         case .spring: tr("Healing spring", "Source de soin")

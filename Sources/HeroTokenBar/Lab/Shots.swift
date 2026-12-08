@@ -5,7 +5,8 @@ import SwiftUI
 @MainActor
 enum Shots {
     static func guild(days: Int, founders: Int = 0, seed: UInt64 = 4242) -> (GameStore, Date) {
-        var now = Date(timeIntervalSince1970: 1_796_600_000)
+        // It ends today: its days are those of the tokens.
+        var now = Calendar.current.startOfDay(for: Date()).addingTimeInterval(8 * 3600 - Double(max(0, days - 1)) * 86400)
         let store = GameStore(file: nil, clock: { now })
         store.found(name: tr("The Night Shift", "L'Équipe de nuit"), founders: Founders.all[founders], seed: seed)
         store.setSteward { $0.patience = 0 }
@@ -14,7 +15,7 @@ enum Shots {
                 now += 280
                 _ = store.step(max(1, store.guild.delve.cost - store.guild.delve.tokens), rooms: 1)
             }
-            now += 16 * 3600
+            now += 86400 - 28000
             if day < days - 1 {
                 store.invest()
                 store.callAll()
@@ -22,6 +23,22 @@ enum Shots {
             }
         }
         return (store, now)
+    }
+
+    /// Half a year of work that never was: weekdays, three tools, a holiday in the middle.
+    static func book(withToday: Bool = true) -> TokenBook {
+        var book = TokenBook(), dice = Dice(77)
+        let today = LocalUsageReader.todayKey()
+        for back in (withToday ? 0 : 1)..<180 {
+            let day = TokenLedger.day(today, offset: -back), isWeekend = [0, 6].contains(DayText.date(day).map { (Calendar.current.component(.weekday, from: $0) + 6) % 7 } ?? 1)
+            guard !(90..<104).contains(back), dice.chance(isWeekend ? 0.25 : 0.94) else { continue }
+            let size = dice.range(0.35, 1.5) * (isWeekend ? 0.4 : 1) * (back == 0 ? 0.8 : 1) * (0.5 + Double(180 - back) / 240)
+            for (tool, share, models) in [("claude_code", 46e6, ["claude-opus-5-5": 0.7, "claude-sonnet-5-5": 0.3]), ("codex", 17e6, ["gpt-5.5-codex": 1.0]), ("cursor", 6e6, ["composer-2": 1.0])] where dice.chance(tool == "claude_code" ? 1 : 0.6) {
+                let total = Int(share * size * dice.range(0.6, 1.3))
+                book.note(TokenBook.Use(total: total, input: total * 3 / 100, output: total * 2 / 100, cacheWrite: total * 7 / 100, cacheRead: total - total * 12 / 100, cost: Double(total) * 1.1e-6, models: models.mapValues { Int(Double(total) * $0) }), tool: tool, day: day)
+            }
+        }
+        return book
     }
 
     /// A guild some days old, as a save: `HeroTokenBar --save <folder> [days]`.
@@ -43,7 +60,15 @@ enum Shots {
         defaults.removePersistentDomain(forName: "herotokenbar.shots")
         let settings = AppSettings(defaults: defaults)
         settings.language = arguments.dropFirst(2).first == "en" ? .en : .fr
-        let meter = TokenMeter(providers: [])
+        // Someone's tokens: a folder with `tokens.json`, or half a year of invented ones.
+        let real = arguments.dropFirst().first.map { URL(fileURLWithPath: $0).deletingLastPathComponent() }.flatMap { TokenBookFile(folder: $0).load() }
+        let meter = TokenMeter(book: real ?? Shots.book())
+        let moment = Date(), limits = LimitKeeper.showing([
+            LimitGroup(id: "claude", tool: "claude_code", account: nil, windows: [
+                LimitWindow(id: "5h", kind: .session, used: 62, reset: moment.addingTimeInterval(6480), span: 18000), LimitWindow(id: "7d", kind: .week, used: 48, reset: moment.addingTimeInterval(273_600), span: 604_800),
+                LimitWindow(id: "opus", kind: .named("Opus"), used: 91, reset: moment.addingTimeInterval(273_600), span: 604_800)], updated: moment, problem: nil),
+            LimitGroup(id: "codex", tool: "codex", account: nil, windows: [LimitWindow(id: "c5h", kind: .session, used: 0, reset: nil, span: 18000), LimitWindow(id: "c7d", kind: .week, used: 22, reset: moment.addingTimeInterval(400_000), span: 604_800)], updated: moment, problem: .expired),
+        ])
         let empty = GameStore(file: nil)
         shoot("00-founding", PanelView(store: empty, meter: meter, stage: StageModel(), navigator: Navigator(), settings: settings, frozen: Date()), folder)
         // A guild some days old, or a save: what a player has before their eyes.
@@ -131,14 +156,29 @@ enum Shots {
         }
         page("13-bestiary", .collection, .bestiary(.cellars))
         if let known = store.guild.tally.kills.max(by: { ($0.value, $0.key) < ($1.value, $1.key) })?.key { page("14-creature", .collection, .creature(known)) }
-        page("16-ledger", .guild, .ledger)
+        page("16-tokens", .descent, .tokens)
+        // With the limits on.
+        settings.readsLimits = true
+        let asked = Navigator()
+        shoot("16-limits-home", PanelView(store: store, meter: meter, limits: limits, stage: stage, navigator: asked, settings: settings, frozen: moment), folder)
+        tall("16-limits", 1900, TokensPage(store: store, meter: meter, limits: limits, settings: settings), navigator, folder)
+        settings.readsLimits = false
+        for span in TokenReport.Span.allCases { tall("16-tokens-\(span.rawValue)", 1640, TokensPage(store: store, meter: meter, limits: limits, settings: settings, span: span), navigator, folder) }
+        // Tokens falling on the team.
+        for (k, age) in [0.5, 1.0, 1.6].enumerated() {
+            let gift = StageModel(), moment = Date()
+            gift.offer(2_480_000, from: "Claude Code", at: moment)
+            shoot("16-offering\(k)", ZStack(alignment: .top) { StageView(store: store, model: gift, frozen: moment.addingTimeInterval(age)); StageHUD(store: store, stage: gift) }.environment(Navigator()).foregroundStyle(Ink.bone).font(Letters.body), folder, size: StageView.size)
+        }
+        // The fire, from a first prompt to a day unlike any other.
+        for share in [0.02, 0.25, 0.6, 1.0, 1.6] { shoot("16-fire-\(Int(share * 100))", Bonfire(strength: share).background(Ink.pit).environment(\.frozen, Date()), folder, size: CGSize(width: 408, height: 122)) }
         page("18-journal", .guild, .journal)
         for topic in [Topic.gold, .teamBonus, .flame] {
             let asked = Navigator()
             asked.topic = topic
             shoot("19-\(topic.rawValue)", PanelView(store: store, meter: meter, stage: stage, navigator: asked, settings: settings, frozen: Date()), folder)
         }
-        tall("30-descent", 1500, DescentPage(store: store, stage: stage, settings: settings), navigator, folder)
+        tall("30-descent", 1500, DescentPage(store: store, stage: stage, settings: settings, meter: meter, limits: limits), navigator, folder)
         tall("30-team", 1300, TeamPage(store: store), navigator, folder)
         page("33-map-page", .descent, .map)
         updates(store, meter, stage, settings, navigator, folder)

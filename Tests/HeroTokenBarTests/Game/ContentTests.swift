@@ -133,6 +133,14 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(Set(counts).count, 1)
     }
 
+    /// The player has a citadel. A guild is kept for the day several play together: only the code says it, never in French.
+    func testNobodyReadsGuild() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        for case let file as URL in FileManager.default.enumerator(at: root.appendingPathComponent("Sources"), includingPropertiesForKeys: nil)! where file.pathExtension == "swift" && file.lastPathComponent != "Changelog.swift" {
+            XCTAssertFalse(try String(contentsOf: file, encoding: .utf8).lowercased().contains("guilde"), file.lastPathComponent)
+        }
+    }
+
     /// Nothing of another game, anywhere the player or a reader of the sources can look.
     func testNothingBorrowedRemains() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

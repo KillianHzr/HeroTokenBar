@@ -10,7 +10,7 @@ enum Topic: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .tokens: tr("Tokens", "Les jetons")
+        case .tokens: tr("Tokens", "Les tokens")
         case .boss: tr("The campaign", "La campagne")
         case .revenge: tr("Revenge", "La revanche")
         case .potion: tr("Potions", "Les potions")
@@ -75,17 +75,17 @@ enum Topic: String, CaseIterable, Identifiable {
     /// What it is, and what for.
     var what: String {
         switch self {
-        case .tokens: tr("Your coding tools burn tokens when you work. Each one makes your team move forward: no work, no walk.", "Tes outils de code consomment des jetons quand tu travailles. Chacun fait avancer ton équipe : sans travail, elle attend.")
+        case .tokens: tr("Your coding tools burn tokens when you work. Each one makes your team move forward: no work, no walk.", "Tes outils de code consomment des tokens quand tu travailles. Chacun fait avancer ton équipe : sans travail, elle attend.")
         case .boss: tr("Thirteen regions to conquer, one after the other. A region is ten steps, and a boss holds the last one. Beat it: the region is yours, with a bonus for good, and the next one opens. After the thirteenth, the campaign starts again, harder.", "Treize régions à conquérir, l'une après l'autre. Une région, c'est dix étapes, et un boss tient la dernière. Bats-le : la région est à toi, avec un bonus pour toujours, et la suivante s'ouvre. Après la treizième, la campagne recommence, en plus dur.")
         case .revenge: tr("When your team loses, it goes back to the camp and starts again, angrier: more damage and more resistance, until the boss of the region falls. So a boss that is too strong ends up falling.", "Quand ton équipe perd, elle retourne au camp et repart plus remontée : plus de dégâts et plus de résistance, jusqu'à ce que le boss de la région tombe. Un boss trop fort finit donc toujours par tomber.")
         case .potion: tr("Heroes drink them on their own when a fight goes badly.", "Les héros les boivent tout seuls quand un combat tourne mal.")
-        case .gold: tr("It improves the buildings of your guild, and their bonuses never go away.", "Il améliore les bâtiments de ta guilde, dont les bonus restent pour toujours.")
+        case .gold: tr("It improves the buildings of your citadel, and their bonuses never go away.", "Il améliore les bâtiments de ta citadelle, dont les bonus restent pour toujours.")
         case .flame: tr("One flame summons one hero. Silver and golden flames bring rarer ones.", "Une flamme invoque un héros. Les flammes d'argent et d'or en amènent de plus rares.")
         case .crest: tr("They awaken a hero you have, or buy one you do not have yet.", "Ils éveillent un héros que tu as, ou achètent un héros que tu n'as pas encore.")
         case .essence: tr("It makes an item stronger, or changes one of its properties. You spend it on the item's page.", "Elle renforce un objet, ou change une de ses propriétés. Tu la dépenses sur la page de l'objet.")
         case .power: tr("One number for how strong your four heroes are together, with their levels and items. The higher it is, the better their chances.", "Un seul chiffre pour dire à quel point tes quatre héros sont forts ensemble, avec leurs niveaux et leurs objets. Plus il est haut, meilleures sont leurs chances.")
         case .teamBonus: tr("Every hero has an origin. With two heroes of the same origin in the team, everyone gets a bonus. With three or four, it grows.", "Chaque héros a une origine. Avec deux héros de la même origine dans l'équipe, tout le monde gagne un bonus. Avec trois ou quatre, il grandit.")
-        case .training: tr("A hero in reserve learns \(Int(Training.factor)) times faster there, until they reach the level of your team. Good for a strong hero who came late.", "Un héros de la réserve y apprend \(Int(Training.factor)) fois plus vite, jusqu'à atteindre le niveau de ton équipe. Parfait pour un héros fort arrivé tard.")
+        case .training: tr("Heroes in reserve learn nothing. The one you send there gets a part of the experience your team earns, more with a better Library, but never as much as those who fight.", "Les héros en réserve n'apprennent rien. Celui que tu y envoies gagne une partie de l'expérience de ton équipe, plus avec une meilleure Bibliothèque, mais jamais autant que ceux qui combattent.")
         case .awakening: tr("A hero can awaken six times. Each time, all their stats and personal strengths go up for good.", "Un héros peut s'éveiller six fois. À chaque fois, toutes ses stats et ses points forts augmentent pour de bon.")
         case .prismatic: tr("A hero whose colors never stay still. It is very rare, and all their stats are \(Hero.prismaticBonus)% higher, for good.", "Un héros dont les couleurs changent sans arrêt. C'est très rare, et toutes ses stats sont \(Hero.prismaticBonus) % plus hautes, pour toujours.")
         case .items: tr("Weapons, armor and charms make heroes stronger. They put on what is best by themselves: you only step in if you feel like it.", "Armes, armures et talismans rendent les héros plus forts. Ils mettent le meilleur tout seuls : tu n'interviens que si tu en as envie.")
@@ -107,7 +107,7 @@ enum Topic: String, CaseIterable, Identifiable {
         case .tokens: [tr("Claude Code, Codex, Cursor and the others are read by themselves", "Claude Code, Codex, Cursor et les autres sont lus tout seuls")]
         case .potion: [tr("Filled up again at each camp", "Remplies à chaque camp"), tr("Some blessings give more of them", "Certaines bénédictions en donnent plus")]
         case .gold: [tr("In every room of the dungeon", "Dans toutes les salles du donjon"), tr("With each daily mission", "Avec chaque mission du jour")]
-        case .crest: [tr("Deeds, in the Collection", "Les exploits, dans la Collection"), tr("Rare creatures and their variants", "Les créatures rares et leurs variantes"), tr("Rival guilds and bosses already beaten", "Les guildes rivales et les boss déjà battus")]
+        case .crest: [tr("Deeds, in the Collection", "Les exploits, dans la Collection"), tr("Rare creatures and their variants", "Les créatures rares et leurs variantes"), tr("Rival teams and bosses already beaten", "Les équipes rivales et les boss déjà battus")]
         case .essence: [tr("In the dungeon, with elites and bosses", "Dans le donjon, avec les élites et les boss"), tr("By recycling items nobody needs", "En recyclant les objets qui ne servent à personne")]
         case .power: [tr("Level up: every fight counts", "Les niveaux : chaque combat compte"), tr("Better items", "De meilleurs objets"), tr("Rarer or awakened heroes", "Des héros plus rares, ou éveillés")]
         case .training: [tr("Nothing to do: they learn while your team fights", "Rien à faire : il apprend pendant que ton équipe se bat"), tr("A second place opens with the Library at level \(Training.secondPlace)", "Une deuxième place s'ouvre avec la Bibliothèque au niveau \(Training.secondPlace)")]

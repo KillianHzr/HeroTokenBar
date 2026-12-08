@@ -19,11 +19,19 @@ struct Changelog: Sendable, Identifiable {
     private static func fixed(_ en: String, _ fr: String) -> Entry { Entry(kind: .fixed, text: Phrase(en, fr)) }
 
     static let all: [Changelog] = [
+        Changelog(version: "2.7.0", date: "2026-12-08", entries: [
+            new("Your tokens come first: today's number burns on the first page, with its price, your week and your month.", "Tes tokens d'abord : le total du jour brûle dès la première page, avec son prix, ta semaine et ton mois."),
+            new("They fall on your team the moment you burn them, and you see how many are left before the next room.", "Ils tombent sur ton équipe au moment où tu les brûles, et tu vois combien il en manque avant la prochaine salle."),
+            new("My statistics: by week, month or year, by tool, by model and by kind, with your records and what your team made of them. The past months are read from your logs, once.", "Mes statistiques : par semaine, mois ou année, par outil, par modèle et par type, avec tes records et ce que ton équipe en a fait. Les mois passés sont relus dans tes journaux, une seule fois."),
+            new("Your official limits, if you want them: the 5 hours and the week, when they start again, and whether you will run out first.", "Tes limites officielles, si tu veux : les 5 heures et la semaine, quand elles repartent, et si tu vas les atteindre avant."),
+            better("Only those who fight learn. A hero in training gets a part of it, never as much.", "Seuls ceux qui combattent apprennent. Un héros à l'entraînement en gagne une partie, jamais autant."),
+            better("The Guild is now the Citadel, and the wish page says what a wish does.", "La Guilde devient la Citadelle, et la page du vœu dit ce qu'un vœu change."),
+        ]),
         Changelog(version: "2.6.0", date: "2026-12-08", entries: [
-            new("Updates in one press: the game tells you when a new version is out, installs it and restarts by itself. Your guild does not move.", "La mise à jour en un clic : le jeu te dit quand une nouvelle version est sortie, l'installe et redémarre tout seul. Ta guilde ne bouge pas."),
+            new("Updates in one press: the game tells you when a new version is out, installs it and restarts by itself. Your game stays as it is.", "La mise à jour en un clic : le jeu te dit quand une nouvelle version est sortie, l'installe et redémarre tout seul. Ta partie reste telle quelle."),
         ]),
         Changelog(version: "2.5.0", date: "2026-12-08", entries: [
-            new("A new name: HeroTokenBar. Your guild, your settings and opening at login came along by themselves.", "Un nouveau nom : HeroTokenBar. Ta guilde, tes réglages et l'ouverture au démarrage ont suivi tout seuls."),
+            new("A new name: HeroTokenBar. Your game, your settings and opening at login came along by themselves.", "Un nouveau nom : HeroTokenBar. Ta partie, tes réglages et l'ouverture au démarrage ont suivi tout seuls."),
         ]),
         Changelog(version: "2.4.2", date: "2026-12-08", entries: [
             fixed("\"See the arrival\" no longer closes the game.", "\"Revoir l'arrivée\" ne ferme plus le jeu."),
@@ -32,7 +40,7 @@ struct Changelog: Sendable, Identifiable {
             better("The \"i\" of the flames tells everything: what each one can bring, every way to get silver and golden ones, how far you are and which is closest.", "Le \"i\" des flammes dit tout : ce que chacune peut amener, toutes les façons d'en avoir d'argent et d'or, où tu en es et laquelle est la plus proche."),
         ]),
         Changelog(version: "2.4.0", date: "2026-12-08", entries: [
-            new("Your guild is a citadel. Each building stands in it, grows at levels 1, 5 and 10, and shines when you can improve it: touch it to see what it gives.", "Ta guilde est une citadelle. Chaque bâtiment y a sa place, grandit aux niveaux 1, 5 et 10, et brille quand tu peux l'améliorer : touche-le pour voir ce qu'il apporte."),
+            new("You have a citadel. Each building stands in it, grows at levels 1, 5 and 10, and shines when you can improve it: touch it to see what it gives.", "Tu as une citadelle. Chaque bâtiment y a sa place, grandit aux niveaux 1, 5 et 10, et brille quand tu peux l'améliorer : touche-le pour voir ce qu'il apporte."),
             new("Training: a hero in reserve learns three times faster, until they catch up with your team. The game tells you who is worth it.", "L'entraînement : un héros de la réserve apprend trois fois plus vite, jusqu'à rattraper ton équipe. Le jeu te dit qui vaut le coup."),
         ]),
         Changelog(version: "2.3.0", date: "2026-12-08", entries: [
@@ -59,7 +67,7 @@ struct Changelog: Sendable, Identifiable {
             new("A small \"i\" explains every word of the game: what it is for, how to get some. Tap gold, potions or essence too.", "Un petit \"i\" explique chaque mot du jeu : à quoi ça sert, comment en avoir. Touche aussi l'or, les potions ou l'essence."),
             better("One page, one subject: your team first, items and relics on their own pages, buildings with their price beside them, settings in the settings.", "Une page, un sujet : ton équipe d'abord, les objets et les reliques sur leurs pages, les bâtiments avec leur prix à côté, les réglages dans les réglages."),
             better("Plain words everywhere: attack, speed, potion, path, mission.", "Des mots simples partout : attaque, vitesse, potion, chemin, mission."),
-            better("Heroes you do not have are black shapes, and yours come first. Their faces are a surprise again, even in rival guilds.", "Les héros que tu n'as pas sont des silhouettes noires, et les tiens passent en premier. Leur visage redevient une surprise, même dans les guildes rivales."),
+            better("Heroes you do not have are black shapes, and yours come first. Their faces are a surprise again, even in rival teams.", "Les héros que tu n'as pas sont des silhouettes noires, et les tiens passent en premier. Leur visage redevient une surprise, même dans les équipes rivales."),
             better("Flames always wait for you: the game no longer summons in your place once your team is full.", "Les flammes t'attendent toujours : le jeu n'invoque plus à ta place une fois l'équipe complète."),
             better("Gold can be spent as soon as it is found.", "L'or se dépense dès qu'il est trouvé."),
             fixed("The bar at the bottom no longer slides off the panel on the summoning page.", "La barre du bas ne sort plus du cadre sur la page d'invocation."),
@@ -78,7 +86,7 @@ struct Changelog: Sendable, Identifiable {
             new("A hundred and fifty-six creatures, some met every day, others once in a season. Any of them can be strange, gilded or prismatic.", "Cent cinquante-six créatures, certaines croisées tous les jours, d'autres une fois par saison. Chacune peut être étrange, dorée ou prismatique."),
             new("Everything you see is new: painted places, battles drawn blow by blow, five clear pages.", "Tout ce que tu vois est neuf : des lieux peints, des combats dessinés coup par coup, cinq pages claires."),
             better("Gear counts for its strength only: heroes keep their own look.", "L'équipement ne compte que pour sa force : les héros gardent leur allure."),
-            better("A new story starts here. Guilds from before are set aside, untouched.", "Une nouvelle histoire commence ici. Les guildes d'avant sont mises de côté, intactes."),
+            better("A new story starts here. Games from before are set aside, untouched.", "Une nouvelle histoire commence ici. Les parties d'avant sont mises de côté, intactes."),
         ]),
         Changelog(version: "1.1.1", date: "2026-12-07", entries: [
             fixed("Buildings and stars no longer promise +0%, and a hunt counts its rooms the same way everywhere.", "Les bâtiments et les étoiles ne promettent plus +0 %, et une chasse compte ses salles partout de la même façon."),
@@ -88,7 +96,7 @@ struct Changelog: Sendable, Identifiable {
             better("The company walks with its legs.", "La compagnie marche avec ses jambes."),
         ]),
         Changelog(version: "1.0.2", date: "2026-12-07", entries: [
-            better("Compose for me looks at the gear first: your best heroes try on everything the guild owns, then fight, and the four who go furthest leave.", "Compose pour moi regarde d'abord les objets : tes meilleurs héros essaient tout ce que la guilde possède, se battent, et les quatre qui vont le plus loin partent."),
+            better("Compose for me looks at the gear first: your best heroes try on everything you own, then fight, and the four who go furthest leave.", "Compose pour moi regarde d'abord les objets : tes meilleurs héros essaient tout ce que tu possèdes, se battent, et les quatre qui vont le plus loin partent."),
             better("Wear the best also takes what sleeps on the heroes at home. Locked pieces stay put.", "Porter le meilleur prend aussi ce qui dort sur les héros au repos. Les objets verrouillés ne bougent pas."),
         ]),
         Changelog(version: "1.0.1", date: "2026-12-07", entries: [
@@ -96,7 +104,7 @@ struct Changelog: Sendable, Identifiable {
             fixed("The odds of beating a boss now count what the company will find on the way. They were far too dark.", "Les chances de battre un boss comptent maintenant ce que la compagnie trouvera en route. Elles étaient bien trop sombres."),
         ]),
         Changelog(version: "1.0.0", date: "2026-12-07", entries: [
-            new("The lantern is lit: a descent without end, fed by the tokens your coding tools burn.", "La lanterne est allumée : une descente sans fin, nourrie par les jetons que brûlent tes outils de code."),
+            new("The lantern is lit: a descent without end, fed by the tokens your coding tools burn.", "La lanterne est allumée : une descente sans fin, nourrie par les tokens que brûlent tes outils de code."),
             new("Twelve classes, each with four skills and twelve talents, and gear that shows on every hero.", "Douze classes, chacune avec quatre compétences et douze talents, et un équipement qui se voit sur chaque héros."),
             new("Thirteen layers, a hundred and thirty creatures, and a bestiary to fill, strange specimens included.", "Treize strates, cent trente créatures, et un bestiaire à remplir, spécimens étranges compris."),
             new("Forks, blessings, relics, bounties, a weekly Rift, hunts, and new ages for those who want to start again stronger.", "Des embranchements, des bénédictions, des reliques, des primes, une Faille chaque semaine, des chasses, et de nouveaux âges pour repartir plus fort."),

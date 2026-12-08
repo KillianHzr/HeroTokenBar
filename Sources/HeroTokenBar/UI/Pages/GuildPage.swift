@@ -105,7 +105,7 @@ struct GuildPage: View {
                 Text(guild.name).font(Letters.title(27)).lineLimit(1).minimumScaleFactor(0.5).frame(maxWidth: 170, alignment: .leading).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
                 RoundButton(symbol: "text.book.closed.fill", label: tr("Journal", "Journal")) { navigator.open(.journal) }
-                RoundButton(symbol: "chart.bar.fill", label: tr("My token use", "Ma consommation de jetons")) { navigator.open(.ledger) }
+                RoundButton(symbol: "chart.bar.fill", label: tr("My statistics", "Mes statistiques")) { navigator.open(.tokens) }
                 RoundButton(symbol: "questionmark", label: tr("How it works", "Comment ça marche")) { navigator.open(.help) }
                 RoundButton(symbol: "gearshape.fill", label: tr("Settings", "Réglages")) { navigator.open(.settings) }
             }
@@ -363,7 +363,7 @@ struct NewAgePage: View {
     var body: some View {
         let guild = store.guild, allowed = Constellation.heirlooms(guild.rank(.hearth)), embers = Delver.embers(record: guild.delve.record)
         let items = (guild.heroes.flatMap { Array($0.gear.values) } + guild.stash).filter { $0.rarity >= .rare }.sorted { ($0.rarity, $0.level, $0.id) > ($1.rarity, $1.level, $1.id) }
-        PageFrame(title: tr("Be reborn", "Renaître"), scene: "dawn", purpose: tr("Your guild starts the campaign again from the first region, stronger than before. Here is what changes.", "Ta guilde recommence la campagne à la première région, plus forte qu'avant. Voici ce qui change."), topic: .rebirth) {
+        PageFrame(title: tr("Be reborn", "Renaître"), scene: "dawn", purpose: tr("Your team starts the campaign again from the first region, stronger than before. Here is what changes.", "Ton équipe recommence la campagne à la première région, plus forte qu'avant. Voici ce qui change."), topic: .rebirth) {
             VStack(alignment: .leading, spacing: 9) {
                 row("plus.circle.fill", Ink.tide, tr("You earn \(embers) embers, to spend on permanent bonuses", "Tu gagnes \(embers) braises, à dépenser en bonus permanents"))
                 row("equal.circle.fill", Ink.bone, tr("You keep your heroes, awakenings, talents, relics, buildings, bestiary and deeds", "Tu gardes tes héros, leurs éveils, les talents, reliques, bâtiments, bestiaire et exploits"))

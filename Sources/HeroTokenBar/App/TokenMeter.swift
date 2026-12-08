@@ -17,6 +17,8 @@ final class TokenMeter {
     }
 
     private(set) var tools: [Tool] = []
+    /// Every day known, by tool, kind and model.
+    private(set) var book = TokenBook()
     private(set) var lastRead: Date?
     private(set) var isReading = false
 
@@ -24,6 +26,7 @@ final class TokenMeter {
     @ObservationIgnored var onRead: (([String: [String: Int]]) -> Void)?
 
     @ObservationIgnored private let providers: [any UsageProvider]
+    @ObservationIgnored private let file: TokenBookFile?
     @ObservationIgnored private var days: [String: [String: Int]] = [:]
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var watcher: UsageFileWatcher?
@@ -41,15 +44,25 @@ final class TokenMeter {
          LocalOmpProvider(), LocalOmoProvider(), LocalAsideProvider(), LocalKimiCodeProvider(), LocalDevinProvider()]
     }
 
-    init(providers: [any UsageProvider] = TokenMeter.allProviders) { self.providers = providers }
+    /// `file` nil keeps the book in memory.
+    init(providers: [any UsageProvider] = TokenMeter.allProviders, file: TokenBookFile? = nil, book: TokenBook = TokenBook()) {
+        self.providers = providers
+        self.file = file
+        self.book = file?.load() ?? book
+    }
+
+    /// The player's own: every tool, and the book next to the save.
+    static func live() -> TokenMeter { TokenMeter(file: TokenBookFile()) }
 
     var todayTotal: Int { tools.reduce(0) { $0 + $1.today } }
+    var today: TokenBook.Use { book.use(LocalUsageReader.todayKey()) }
     var names: [String: String] { Dictionary(uniqueKeysWithValues: providers.map { ($0.id, $0.displayName) }) }
 
     func start() {
         Task {
             await read(history: true)
             await watch()
+            await readPast()
         }
         let timer = Timer(timeInterval: Self.interval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
@@ -88,10 +101,26 @@ final class TokenMeter {
             for await result in group { out.append(result) }
             return out
         }
+        let before = book
         for (id, today, more) in results { note(id, today, more) }
+        if book != before { file?.write(book) }
         if history { lastHistory = Date() }
         lastRead = Date()
         onRead?(days)
+    }
+
+    /// The months before this one, as far as the logs go. Once, and behind everything else: there may be gigabytes of them.
+    private func readPast() async {
+        guard !book.isPastRead, file != nil else { return }
+        let month = LocalUsageReader.localDayFormatter().string(from: LocalUsageReader.startOfMonth(Date()))
+        for provider in providers {
+            let past = await Task.detached(priority: .background) { await provider.fetchPast() }.value
+            for day in past where day.date < month { book.note(TokenBook.Use(day), tool: provider.id, day: day.date) }
+        }
+        book.isPastRead = true
+        file?.write(book)
+        // What the reading took is given back to the Mac at once.
+        malloc_zone_pressure_relief(nil, 0)
     }
 
     private func note(_ id: String, _ today: DailyUsage?, _ more: ProviderEnrichment?) {
@@ -102,6 +131,7 @@ final class TokenMeter {
             tool.today = today.totalTokens
             tool.todayCost = today.costCoverage.hasKnown ? today.totalCost : nil
             days[id, default: [:]][key] = today.totalTokens
+            book.note(TokenBook.Use(today), tool: id, day: key)
         } else if today == nil, days[id]?[key] == nil {
             tool.today = 0
             tool.todayCost = nil
@@ -112,7 +142,10 @@ final class TokenMeter {
             tool.lastUse = more.lastUsage
             let series = more.monthDaily ?? []
             tool.monthCost = series.contains { $0.costCoverage.hasKnown } ? series.reduce(0) { $0 + $1.totalCost } : nil
-            for day in series where day.totalTokens > 0 { days[id, default: [:]][day.date] = max(days[id]?[day.date] ?? 0, day.totalTokens) }
+            for day in series where day.totalTokens > 0 {
+                days[id, default: [:]][day.date] = max(days[id]?[day.date] ?? 0, day.totalTokens)
+                book.note(TokenBook.Use(day), tool: id, day: day.date)
+            }
         }
         let isUsed = tool.today > 0 || tool.month > 0
         if let k = tools.firstIndex(where: { $0.id == id }) {

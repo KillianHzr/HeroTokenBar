@@ -5,6 +5,8 @@ struct DescentPage: View {
     let store: GameStore
     let stage: StageModel
     let settings: AppSettings
+    let meter: TokenMeter
+    let limits: LimitKeeper
     var updater = Updater()
     @Environment(Navigator.self) private var navigator
     @Environment(\.frozen) private var frozen
@@ -26,6 +28,7 @@ struct DescentPage: View {
                             settings.knowsTheRopes = true
                         }
                     }
+                    TokenCard(store: store, meter: meter, limits: limits, settings: settings)
                     UpdateCard(updater: updater)
                     if NewsCard.isDue(settings) { NewsCard(settings: settings) }
                     if let recap = store.recap { RecapCard(recap: recap) { store.dismissRecap() } }
@@ -108,11 +111,27 @@ struct StageHUD: View {
                 RoundButton(symbol: "gearshape.fill", label: tr("Settings", "Réglages"), size: 26) { navigator.open(.settings) }
             }
             Spacer(minLength: 0)
+            NextRoom(guild: guild)
             RoomTrack(guild: guild)
         }
         .shadow(color: .black.opacity(0.55), radius: 4, y: 1)
         .padding(.horizontal, 16).padding(.top, 9).padding(.bottom, 8)
         .frame(height: StageView.size.height)
+    }
+}
+
+/// What the next room still asks for, in tokens: the fuel gauge of the game.
+struct NextRoom: View {
+    let guild: GuildState
+
+    var body: some View {
+        let (paid, cost) = guild.rift.run.map { ($0.tokens, $0.cost) } ?? guild.hunt.map { ($0.tokens, $0.cost) } ?? (guild.delve.tokens, guild.delve.cost), left = max(0, cost - paid)
+        HStack(spacing: 5) {
+            Image(systemName: "flame.fill").font(.system(size: 9)).foregroundStyle(Ink.lantern)
+            Text(tr("Next room in \(Numbers.short(left)) tokens", "Prochaine salle dans \(Numbers.short(left)) tokens")).font(Letters.figure(13.5)).monospacedDigit()
+            Spacer(minLength: 0)
+        }
+        .padding(.bottom, 4).opacity(cost > 0 ? 1 : 0)
     }
 }
 
@@ -464,7 +483,7 @@ struct WelcomeCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 13) {
             Text(tr("Welcome! The game in three steps", "Bienvenue ! Le jeu en trois étapes")).font(Letters.title(20))
-            step(1, tr("You code, they move forward", "Tu codes, ils avancent"), tr("The tokens your tools use move your team along the map, region after region.", "Les jetons de tes outils font avancer ton équipe sur la carte, région après région."))
+            step(1, tr("You code, they move forward", "Tu codes, ils avancent"), tr("The tokens your tools use move your team along the map, region after region.", "Les tokens de tes outils font avancer ton équipe sur la carte, région après région."))
             step(2, tr("They manage on their own", "Ils se débrouillent seuls"), tr("Fights, loot, items: everything happens by itself, even when this is closed.", "Combats, butin, équipement : tout se fait tout seul, même fenêtre fermée."))
             step(3, tr("You come back to decide", "Tu reviens décider"), tr("What needs you is listed here, under \"Your call\". Start by summoning your first heroes.", "Ce qui a besoin de toi est listé ici, sous \"À toi de décider\". Commence par invoquer tes premiers héros."))
             HStack {

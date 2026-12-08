@@ -38,13 +38,13 @@ struct FoundingView: View {
                 Text(founders.line.text).font(Letters.title(16)).foregroundStyle(Ink.bone.opacity(0.9))
                 Choice(options: Founders.all.map { ($0.id, $0.name.text) }, selection: $chosen)
                 if store.loadFailed {
-                    Text(store.isFromBefore ? tr("This version starts a new story. Your old guild was set aside in HeroTokenBar's folder, untouched.", "Cette version commence une nouvelle histoire. Ton ancienne guilde est mise de côté dans le dossier de HeroTokenBar, intacte.")
+                    Text(store.isFromBefore ? tr("This version starts a new story. Your old game was set aside in HeroTokenBar's folder, untouched.", "Cette version commence une nouvelle histoire. Ton ancienne partie est mise de côté dans le dossier de HeroTokenBar, intacte.")
                         : tr("The last save could not be read. It was set aside in HeroTokenBar's folder, untouched.", "La dernière sauvegarde est illisible. Elle a été mise de côté dans le dossier de HeroTokenBar, intacte."))
                         .font(Letters.small).foregroundStyle(store.isFromBefore ? Ink.ash : Ink.coal).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 10) {
-                    Text(tr("Guild's name", "Nom de la guilde")).font(Letters.display).foregroundStyle(Ink.ash)
-                    TextField(tr("The Lanterns", "Les Lanternes"), text: $name).textFieldStyle(.plain).font(Letters.display).padding(.horizontal, 14).frame(height: 36).background(Ink.ledge, in: Capsule())
+                    Text(tr("Citadel's name", "Nom de la citadelle")).font(Letters.display).foregroundStyle(Ink.ash)
+                    TextField(tr("Lanternhold", "Fort-Lanterne"), text: $name).textFieldStyle(.plain).font(Letters.display).padding(.horizontal, 14).frame(height: 36).background(Ink.ledge, in: Capsule())
                 }
                 Button(tr("Light the lantern", "Allumer la lanterne")) {
                     settings.knowsTheRopes = false

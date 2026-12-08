@@ -1,9 +1,7 @@
 import Foundation
 
-/// The training yard: someone at home learns much faster there, until they are level with the company.
+/// The training yard: the only place where someone who does not fight learns, and always less than those who do.
 enum Training {
-    /// Against what the others at home learn.
-    static let factor = 3.0
     /// The library opens the second place.
     static let secondPlace = 10
 

@@ -174,17 +174,17 @@ extension Delver {
         return outcome
     }
 
-    /// Experience for everyone, the ones at home learning from the stories.
+    /// Experience for those who fight, and a part of it for those in training. The others learn nothing.
     mutating func learn(_ xp: Double, depth: Double, _ report: inout RoomReport) {
         report.gains.xp += xp
-        let share = Hall.benchShare(state.level(.library)), best = state.marching.map(\.level).max() ?? 1
+        let share = Hall.trainingShare(state.level(.library)), best = state.marching.map(\.level).max() ?? 1
         for i in state.heroes.indices {
             let marches = state.company.contains(state.heroes[i].id)
-            if isRehearsal, !marches { continue }
-            let before = state.heroes[i].openTiers.count
             let trains = !marches && state.training.contains(state.heroes[i].id)
-            let taken = xp * DelveRules.lesson(depth: depth, level: state.heroes[i].level) * (marches ? 1 : trains ? share * Training.factor : share)
-                * DelveRules.catchUp(level: state.heroes[i].level, best: best)
+            guard marches || (trains && !isRehearsal) else { continue }
+            let before = state.heroes[i].openTiers.count
+            // Trailing behind makes whoever fights learn faster; nobody catches up by staying home.
+            let taken = xp * DelveRules.lesson(depth: depth, level: state.heroes[i].level) * (marches ? DelveRules.catchUp(level: state.heroes[i].level, best: best) : share)
             if state.heroes[i].gain(xp: taken) > 0, marches { report.levels[state.heroes[i].name] = state.heroes[i].level }
             if trains, state.heroes[i].level >= best {
                 // Level with the others: the place is free again.

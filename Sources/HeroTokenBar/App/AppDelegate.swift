@@ -6,7 +6,8 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = AppSettings()
     private lazy var store = GameStore(file: SaveFile())
-    private let meter = TokenMeter()
+    private let meter = TokenMeter.live()
+    private let limits = LimitKeeper()
     private let stage = StageModel()
     private let navigator = Navigator()
     private let updater = Updater.live()
@@ -32,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppLog.write("HeroTokenBar \(AppInfo.version) starts")
         NSApp.mainMenu = EditMenu.make()
         quitOnSignal()
-        let panel = Panel(content: PanelView(store: store, meter: meter, stage: stage, navigator: navigator, settings: settings, updater: updater))
+        let panel = Panel(content: PanelView(store: store, meter: meter, limits: limits, stage: stage, navigator: navigator, settings: settings, updater: updater))
         self.panel = panel
         let item = StatusItem(store: store, meter: meter, settings: settings)
         statusItem = item
@@ -42,6 +43,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         meter.onRead = { [weak self] observed in self?.read(observed) }
         messenger.start()
         meter.start()
+        limits.isUsed = { [weak self] id in self?.meter.tools.contains { $0.id == id } ?? false }
+        limits.start { [weak self] in self?.settings.readsLimits ?? false }
         observe()
         Tour.start(Tour.Guide(store: store, stage: stage, navigator: navigator, open: { [weak self] in self?.open() }, close: { panel.close() },
                               window: { panel.isVisible ? panel.shown : nil }, button: { item.button }))
@@ -94,7 +97,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func read(_ observed: [String: [String: Int]]) {
         let before = store.guild.tally["tokens"] + Double(store.guild.delve.tokens)
-        store.take(observed)
+        for (tool, amount) in store.take(observed) { stage.offer(amount, from: meter.names[tool] ?? tool) }
         if store.guild.tally["tokens"] + Double(store.guild.delve.tokens) != before { lastFuel = Date() }
         refreshPace()
     }

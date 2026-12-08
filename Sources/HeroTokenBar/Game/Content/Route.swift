@@ -10,7 +10,7 @@ enum RoomKind: String, Codable, CaseIterable, Sendable {
         switch self {
         case .fight: Phrase("Monsters", "Monstres")
         case .elite: Phrase("Elite", "Élite")
-        case .rivals: Phrase("Rival guild", "Guilde rivale")
+        case .rivals: Phrase("Rival team", "Équipe rivale")
         case .treasure: Phrase("Treasure", "Trésor")
         case .trap: Phrase("Trap", "Piège")
         case .spring: Phrase("Spring", "Source")
@@ -26,7 +26,7 @@ enum RoomKind: String, Codable, CaseIterable, Sendable {
         switch self {
         case .fight: Phrase("ordinary fights", "combats ordinaires")
         case .elite: Phrase("elites", "élites")
-        case .rivals: Phrase("rival guilds", "guildes rivales")
+        case .rivals: Phrase("rival teams", "équipes rivales")
         case .treasure: Phrase("treasures", "trésors")
         case .trap: Phrase("traps", "pièges")
         case .spring: Phrase("springs", "sources")

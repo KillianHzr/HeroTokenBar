@@ -119,7 +119,7 @@ final class StatusItem {
     }
 
     private var tip: String {
-        guard store.isFounded else { return tr("A guild to found", "Une guilde à fonder") }
+        guard store.isFounded else { return tr("A citadel to found", "Une citadelle à fonder") }
         let choices = store.choices > 0 ? tr(". \(store.choices) waiting for you", ". \(store.choices) choix en attente") : ""
         return store.guild.whereabouts + choices
     }

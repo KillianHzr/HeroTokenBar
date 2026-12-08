@@ -4,6 +4,7 @@ import SwiftUI
 struct PanelView: View {
     let store: GameStore
     let meter: TokenMeter
+    var limits = LimitKeeper()
     let stage: StageModel
     let navigator: Navigator
     let settings: AppSettings
@@ -63,17 +64,17 @@ struct PanelView: View {
         case .help: HelpPage()
         case .bestiary(let biome): BestiaryPage(store: store, biome: biome)
         case .creature(let id): CreaturePage(store: store, id: id)
-        case .ledger: LedgerPage(store: store, meter: meter)
+        case .tokens: TokensPage(store: store, meter: meter, limits: limits, settings: settings)
         case .journal: JournalPage(store: store, stage: stage)
         case .sky: SkyPage(store: store)
         case .newAge: NewAgePage(store: store)
-        case .settings: SettingsPage(store: store, settings: settings, updater: updater)
+        case .settings: SettingsPage(store: store, settings: settings, updater: updater, limits: limits)
         case .news: NewsPage(settings: settings)
         case .odds: OddsPage(store: store)
         case .wish: WishPage(store: store)
         case nil:
             switch navigator.tab {
-            case .descent: DescentPage(store: store, stage: stage, settings: settings, updater: updater)
+            case .descent: DescentPage(store: store, stage: stage, settings: settings, meter: meter, limits: limits, updater: updater)
             case .team: TeamPage(store: store)
             case .call: CallPage(store: store)
             case .collection: CollectionPage(store: store)

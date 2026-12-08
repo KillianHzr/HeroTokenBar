@@ -8,6 +8,8 @@ struct Save: Codable, Sendable, Equatable {
     var seen = -1
     /// Regions whose conquest was shown to the player.
     var honored = 0
+    /// What the team did, day by day, with what was burnt.
+    var deeds: [String: Deeds] = [:]
     var savedAt = Date(timeIntervalSinceReferenceDate: 0)
 }
 
