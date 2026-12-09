@@ -25,16 +25,32 @@ struct LimitSources: Sendable {
     }
 }
 
+/// A Claude account as the player sees it: whose it is, where it lives, and whether it has its key.
+struct ClaudeSeat: Sendable, Equatable, Identifiable {
+    let id: String
+    /// Nil for `~/.claude`.
+    let folder: URL?
+    let title: String
+    /// The folder, in short.
+    let place: String
+    let key: LimitKeeper.SessionKeyState
+    /// The organization the key reads.
+    let organization: String?
+}
+
 /// Keeps the official limits of every account fresh, when the player wants them. The Keychain is only opened by hand: a read
 /// nobody asked for never raises a prompt. A failure keeps the last values and says why they are not fresh.
 @MainActor @Observable
 final class LimitKeeper {
     private(set) var groups: [LimitGroup] = []
     var isReading: Bool { readers > 0 }
+    /// The Claude accounts of this Mac, for the page where their keys are set.
+    private(set) var seats: [ClaudeSeat] = []
     private var readers = 0
 
-    /// A read every two minutes. Every half hour while the screens sleep, and for a Codex nobody uses: each read starts it.
-    nonisolated static let interval: TimeInterval = 120
+    /// A read every five minutes: two apps that ask every other minute for the same account are told to slow down. Every half hour
+    /// while the screens sleep, and for a Codex nobody uses: each read starts it.
+    nonisolated static let interval: TimeInterval = 300
     nonisolated static let slowInterval: TimeInterval = 1800
 
     /// The tools, in the order they are read and shown.
@@ -84,6 +100,7 @@ final class LimitKeeper {
     @ObservationIgnored private var isAntigravitySignedOut = false
     /// The last read of each tool: the next one waits for it, so that an older answer never lands on a newer one.
     @ObservationIgnored private var turns: [Tool: Task<Bool, Never>] = [:]
+    @ObservationIgnored private var isPicture = false
     /// Changes with `forget`: what was asked before is not shown after.
     @ObservationIgnored private var life = 0
 
@@ -95,10 +112,12 @@ final class LimitKeeper {
     }
 
     /// For pictures: these groups, and nothing is ever read.
-    static func showing(_ groups: [LimitGroup], isReading: Bool = false) -> LimitKeeper {
+    static func showing(_ groups: [LimitGroup], isReading: Bool = false, seats: [ClaudeSeat] = []) -> LimitKeeper {
         let keeper = LimitKeeper()
         keeper.isWanted = { false }
         keeper.groups = groups
+        keeper.seats = seats
+        keeper.isPicture = true
         keeper.readers = isReading ? 1 : 0
         return keeper
     }
@@ -240,7 +259,8 @@ final class LimitKeeper {
             + logins.folders.map { ClaudeAccount(id: Self.claudeID($0.root), root: $0.root, login: $0.login) }
     }
 
-    private static func claudeID(_ root: URL?) -> String {
+    /// `claude_code` for `~/.claude`, then one id a folder: the same everywhere the accounts are told apart.
+    nonisolated static func claudeID(_ root: URL?) -> String {
         Tool.claude.rawValue + (root.map { "." + ClaudeAccountRoots.pathKey(for: $0) } ?? "")
     }
 
@@ -296,6 +316,7 @@ final class LimitKeeper {
         }
         // A folder gone is not shown any more, even when every account waits.
         publish()
+        showSeats()
         return isDeclined
     }
 
@@ -346,6 +367,7 @@ final class LimitKeeper {
             if let key = who?.accountKey, !owners.insert(key).inserted { continue }
             guard var shown else { continue }
             shown.account = who?.accountTitle ?? account.fallbackTitle
+            shown.plan = (kept[account.id]?.answer as? ClaudeLimitStatus)?.planDisplay
             claude.append(shown)
         }
         if claude.count == 1 { claude[0].account = nil }
@@ -359,10 +381,38 @@ final class LimitKeeper {
 /// A claude.ai session key reads a Claude account without the Keychain, on its own. Each account has its own: `folder` nil is
 /// the `~/.claude` one.
 extension LimitKeeper {
-    enum SessionKeyState { case none, saved, refused }
+    enum SessionKeyState: Sendable { case none, saved, refused }
 
-    /// The other Claude folders, as the last read found them.
-    var claudeFolders: [URL] { logins.folders.map(\.root) }
+    /// Looks for the accounts: Claude Code's own files and the keys kept here, no keychain, no network.
+    func findSeats() async {
+        guard !isPicture else { return }
+        let sources = sources
+        logins = await Task.detached(priority: .userInitiated) { sources.logins() }.value
+        showSeats()
+    }
+
+    private func showSeats() {
+        seats = claudeAccounts.compactMap { account in
+            var who = ClaudeLimitStatus()
+            who.fillIdentity(from: account.login?.identity)
+            let state = sessionKeyState(folder: account.root)
+            // Nobody ever signed in to the usual folder: nothing to show, unless it has a key.
+            guard account.root != nil || account.login != nil || state != .none else { return nil }
+            return ClaudeSeat(id: account.id, folder: account.root, title: who.accountTitle ?? account.fallbackTitle, place: account.fallbackTitle, key: state, organization: sources.keys(account.root).credential()?.organizationID)
+        }
+    }
+
+    /// What the saved key can read: a person may belong to several organizations.
+    func organizations(folder: URL? = nil) async throws -> [SessionKeyOrganization] {
+        guard !isPicture, let key = sources.keys(folder).credential()?.key else { throw LimitsError.sessionKeyMissing }
+        return try await checkSessionKey(key, folder: folder)
+    }
+
+    func choose(organization: String, folder: URL? = nil) async throws {
+        guard let key = sources.keys(folder).credential()?.key else { throw LimitsError.sessionKeyMissing }
+        try sources.keys(folder).save(key: key, organizationID: organization)
+        await sessionKeyChanged(folder)
+    }
 
     func sessionKeyState(folder: URL? = nil) -> SessionKeyState {
         guard sources.keys(folder).credential() != nil else { return .none }
@@ -404,6 +454,7 @@ extension LimitKeeper {
         waits[id] = nil
         if refusedKeys.remove(id) != nil { kept[id]?.problem = nil }
         publish()
+        showSeats()
         await read([.claude], byHand: false)
     }
 }

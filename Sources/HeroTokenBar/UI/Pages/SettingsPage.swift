@@ -30,15 +30,26 @@ struct SettingsPage: View {
                 toggle(tr("When I have something to choose", "Quand j'ai quelque chose à choisir"), tr("A talent, a relic, a precious flame", "Un talent, une relique, une flamme précieuse"), $settings.tellsChoices)
                 toggle(tr("Great finds", "Belles trouvailles"), tr("Legendary gear, rare creatures and their variants", "Objets légendaires, créatures rares et leurs variantes"), $settings.tellsFinds)
                 toggle(tr("Victories and defeats", "Victoires et défaites"), tr("A boss ahead, beaten, or too strong", "Un boss en vue, vaincu, ou trop fort"), $settings.tellsFights)
+                toggle(tr("My limits", "Mes limites"), tr("At \(Int(LimitAlarm.first))%, then at \(Int(LimitAlarm.last))%, if you show them", "À \(Int(LimitAlarm.first)) %, puis à \(Int(LimitAlarm.last)) %, si tu les affiches"), $settings.tellsLimits)
             }
             section(tr("Tokens", "Tokens")) {
                 toggle(tr("Show my official limits", "Afficher mes limites officielles"), tr("Uses the logins of your tools, in your keychain for Claude Code, to ask for them and nothing else", "Se sert des connexions de tes outils, dans ton trousseau pour Claude Code, pour les demander et rien d'autre"), Binding { settings.readsLimits } set: { isOn in
                     settings.readsLimits = isOn
                     if isOn { Task { await limits.refresh(byHand: true) } } else { limits.forget() }
                 })
+                Button { navigator.open(.accounts) } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 0) { Text(tr("Claude accounts and keys", "Comptes Claude et clés")); Text(tr("A key each, so that macOS stops asking", "Une clé chacun, pour que macOS ne demande plus rien")).font(Letters.small).foregroundStyle(Ink.ash) }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Ink.lantern)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
             section(tr("Menu bar", "Barre de menu")) {
                 labelled(tr("Shown next to the hero", "Affiché à côté du héros")) { Choice(options: [(AppSettings.MenuText.depth, tr("Place", "Position")), (.tokens, tr("Tokens", "Tokens")), (.both, tr("Both", "Les deux")), (.none, tr("Nothing", "Rien"))], selection: $settings.menuText) }
+                toggle(tr("My 5-hour limit", "Ma limite 5 heures"), tr("Of the account you worked with last, if you show your limits", "Celle du compte utilisé en dernier, si tu affiches tes limites"), $settings.showsLimitInMenu)
                 toggle(tr("Animated hero", "Héros animé"), tr("Runs while your tools are working", "Court pendant que tes outils travaillent"), $settings.animatesMenu)
                 toggle(tr("Open at login", "Ouvrir à la connexion"), nil, Binding(get: { startsAtLogin }, set: { on in
                     do { try LoginItem.setEnabled(on) } catch { message = tr("Could not change it: \(error.localizedDescription)", "Impossible de le changer : \(error.localizedDescription)") }

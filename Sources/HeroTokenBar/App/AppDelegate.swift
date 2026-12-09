@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quitOnSignal()
         let panel = Panel(content: PanelView(store: store, meter: meter, limits: limits, stage: stage, navigator: navigator, settings: settings, updater: updater))
         self.panel = panel
-        let item = StatusItem(store: store, meter: meter, settings: settings)
+        let item = StatusItem(store: store, meter: meter, limits: limits, settings: settings)
         statusItem = item
         item.onClick = { [weak self] in self?.toggle() }
         panel.onClose = { [weak self] in self?.store.watchOn(); self?.statusItem?.isLit = false }
@@ -43,9 +43,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         meter.onRead = { [weak self] observed in self?.read(observed) }
         messenger.start()
         meter.start()
+        meter.claudeWindows = { [weak self] in
+            guard let self else { return [:] }
+            return Dictionary(self.limits.groups.filter { $0.tool == "claude_code" && $0.problem == nil }.compactMap { group in
+                group.windows.first { $0.kind == .session }.map { window in (group.id, window.reset.map { .running(reset: $0) } ?? .notStarted) }
+            }) { first, _ in first }
+        }
         limits.isUsed = { [weak self] id in self?.meter.tools.contains { $0.id == id } ?? false }
         limits.start { [weak self] in self?.settings.readsLimits ?? false }
         observe()
+        watchLimits()
         Tour.start(Tour.Guide(store: store, stage: stage, navigator: navigator, open: { [weak self] in self?.open() }, close: { panel.close() },
                               window: { panel.isVisible ? panel.shown : nil }, button: { item.button }))
         if Tour.folder == nil { startUpdates() }
@@ -128,6 +135,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .tab(let tab, let page): navigator.go(tab, page)
         }
         if panel?.isVisible != true { open() }
+    }
+
+    private func watchLimits() {
+        withObservationTracking { _ = limits.groups } onChange: { [weak self] in
+            Task { @MainActor in
+                guard let self else { return }
+                self.messenger.tell(self.limits.groups, names: self.meter.names)
+                self.watchLimits()
+            }
+        }
     }
 
     /// Rooms crossed while the panel is open go to the stage.

@@ -62,12 +62,18 @@ enum Shots {
         settings.language = arguments.dropFirst(2).first == "en" ? .en : .fr
         // Someone's tokens: a folder with `tokens.json`, or half a year of invented ones.
         let real = arguments.dropFirst().first.map { URL(fileURLWithPath: $0).deletingLastPathComponent() }.flatMap { TokenBookFile(folder: $0).load() }
-        let meter = TokenMeter(book: real ?? Shots.book())
+        let meter = TokenMeter(book: real ?? Shots.book(), shares: ClaudeShares(byAccount: ["claude_code": ClaudeAccountUsage(todayTokens: 31_400_000, todayCost: UsageCost(amount: 34.2, coverage: .estimate), monthTokens: 288_000_000, monthCost: UsageCost(amount: 316, coverage: .estimate)), "claude_code.work": ClaudeAccountUsage(todayTokens: 12_100_000, todayCost: UsageCost(amount: 13.4, coverage: .estimate), monthTokens: 104_000_000, monthCost: UsageCost(amount: 117, coverage: .estimate))], lastPrompt: ["claude_code": Date(), "claude_code.work": Date().addingTimeInterval(-3600)]))
         let moment = Date(), limits = LimitKeeper.showing([
-            LimitGroup(id: "claude", tool: "claude_code", account: nil, windows: [
+            LimitGroup(id: "claude_code", tool: "claude_code", account: "me@example.com", windows: [
                 LimitWindow(id: "5h", kind: .session, used: 62, reset: moment.addingTimeInterval(6480), span: 18000), LimitWindow(id: "7d", kind: .week, used: 48, reset: moment.addingTimeInterval(273_600), span: 604_800),
-                LimitWindow(id: "opus", kind: .named("Opus"), used: 91, reset: moment.addingTimeInterval(273_600), span: 604_800)], updated: moment, problem: nil),
+                LimitWindow(id: "opus", kind: .named("Opus"), used: 91, reset: moment.addingTimeInterval(273_600), span: 604_800)], updated: moment, problem: nil, plan: "Ultra"),
+            LimitGroup(id: "claude_code.work", tool: "claude_code", account: "Night Shift Ltd", windows: [
+                LimitWindow(id: "5h", kind: .session, used: 18, reset: moment.addingTimeInterval(14000), span: 18000), LimitWindow(id: "7d", kind: .week, used: 71, reset: moment.addingTimeInterval(97_000), span: 604_800)], updated: moment, problem: nil, plan: "Team"),
             LimitGroup(id: "codex", tool: "codex", account: nil, windows: [LimitWindow(id: "c5h", kind: .session, used: 0, reset: nil, span: 18000), LimitWindow(id: "c7d", kind: .week, used: 22, reset: moment.addingTimeInterval(400_000), span: 604_800)], updated: moment, problem: .expired),
+        ], seats: [
+            ClaudeSeat(id: "claude_code", folder: nil, title: "me@example.com", place: "~/.claude", key: .saved, organization: "a"),
+            ClaudeSeat(id: "claude_code.work", folder: URL(fileURLWithPath: "/Users/example/.claude-work"), title: "Night Shift Ltd", place: "~/.claude-work", key: .none, organization: nil),
+            ClaudeSeat(id: "claude_code.old", folder: URL(fileURLWithPath: "/Users/example/.claude-old"), title: "old@example.com", place: "~/.claude-old", key: .refused, organization: nil),
         ])
         let empty = GameStore(file: nil)
         shoot("00-founding", PanelView(store: empty, meter: meter, stage: StageModel(), navigator: Navigator(), settings: settings, frozen: Date()), folder)
@@ -162,6 +168,9 @@ enum Shots {
         let asked = Navigator()
         shoot("16-limits-home", PanelView(store: store, meter: meter, limits: limits, stage: stage, navigator: asked, settings: settings, frozen: moment), folder)
         tall("16-limits", 1900, TokensPage(store: store, meter: meter, limits: limits, settings: settings), navigator, folder)
+        tall("16-accounts", 1100, AccountsPage(limits: limits, settings: settings, meter: meter), navigator, folder)
+        let locked = LimitKeeper.showing([LimitGroup(id: "claude", tool: "claude_code", account: nil, windows: [], updated: moment, problem: .needsPermission)])
+        shoot("16-locked", PanelView(store: store, meter: meter, limits: locked, stage: stage, navigator: Navigator(), settings: settings, frozen: moment), folder)
         settings.readsLimits = false
         for span in TokenReport.Span.allCases { tall("16-tokens-\(span.rawValue)", 1640, TokensPage(store: store, meter: meter, limits: limits, settings: settings, span: span), navigator, folder) }
         // Tokens falling on the team.

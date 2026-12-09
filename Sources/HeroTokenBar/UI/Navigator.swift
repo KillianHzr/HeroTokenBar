@@ -43,6 +43,7 @@ enum Page: Hashable {
     case sky
     case newAge
     case settings
+    case accounts
     case news
     case odds
     case wish
@@ -61,6 +62,8 @@ final class Navigator {
     var heroPart = HeroPart.summary
     /// The building the guild's page opens on.
     var building: Building?
+    /// The account whose limits are shown, on the first page as on the statistics.
+    var limitGroup: String?
     /// The word being explained, over the page.
     var topic: Topic?
 

@@ -8,6 +8,7 @@ final class StatusItem {
     private let store: GameStore
     private let meter: TokenMeter
     private let settings: AppSettings
+    private let limits: LimitKeeper
     private var timer: Timer?
     private var step = 0
     private var drawn = ""
@@ -17,7 +18,8 @@ final class StatusItem {
     var isLit = false { didSet { item.button?.highlight(isLit) } }
     var isMoving = false { didSet { if isMoving != oldValue { animate() } } }
 
-    init(store: GameStore, meter: TokenMeter, settings: AppSettings) {
+    init(store: GameStore, meter: TokenMeter, limits: LimitKeeper, settings: AppSettings) {
+        self.limits = limits
         self.store = store
         self.meter = meter
         self.settings = settings
@@ -46,6 +48,9 @@ final class StatusItem {
             _ = store.save.guild.company
             _ = meter.tools
             _ = settings.menuText
+            _ = settings.showsLimitInMenu
+            _ = limits.groups
+            _ = meter.claudeShares
             _ = settings.animatesMenu
             _ = settings.language
             _ = store.choices
@@ -115,7 +120,14 @@ final class StatusItem {
         case .both: " \(place)  \(tokens)"
         case .none: ""
         }
-        return body + (store.choices > 0 && settings.menuText != .none ? " •" : "")
+        return body + limit + (store.choices > 0 && settings.menuText != .none ? " •" : "")
+    }
+
+    /// The 5-hour window of the account worked with last, as Tokedex follows it; else the fullest.
+    private var limit: String {
+        guard settings.showsLimitInMenu, settings.readsLimits, let group = LimitCard.tracked(limits.groups.filter { $0.windows.contains { $0.kind == .session } }, meter.claudeShares),
+              let used = group.windows.first(where: { $0.kind == .session })?.used else { return "" }
+        return "  " + Numbers.percent(used)
     }
 
     private var tip: String {

@@ -42,6 +42,8 @@ struct LimitGroup: Sendable, Equatable, Identifiable {
     /// When `windows` were read, or when a first read was tried.
     var updated: Date
     var problem: LimitProblem?
+    /// The plan, when the tool says.
+    var plan: String? = nil
 }
 
 /// Why a group is not fresh.

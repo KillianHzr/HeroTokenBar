@@ -19,6 +19,11 @@ final class TokenMeter {
     private(set) var tools: [Tool] = []
     /// Every day known, by tool, kind and model.
     private(set) var book = TokenBook()
+    /// Claude Code's tokens split between its accounts (`ClaudeAccountUsageAttribution`), when there are several.
+    private(set) var claudeShares = ClaudeShares()
+    /// The 5-hour windows of the accounts, when their limits are read: each account's block follows its own.
+    @ObservationIgnored var claudeWindows: () -> [String: ClaudeAccountUsageAttribution.FiveHourWindow] = { [:] }
+    @ObservationIgnored private var lastShares = Date.distantPast
     private(set) var lastRead: Date?
     private(set) var isReading = false
 
@@ -45,8 +50,9 @@ final class TokenMeter {
     }
 
     /// `file` nil keeps the book in memory.
-    init(providers: [any UsageProvider] = TokenMeter.allProviders, file: TokenBookFile? = nil, book: TokenBook = TokenBook()) {
+    init(providers: [any UsageProvider] = TokenMeter.allProviders, file: TokenBookFile? = nil, book: TokenBook = TokenBook(), shares: ClaudeShares = ClaudeShares()) {
         self.providers = providers
+        claudeShares = shares
         self.file = file
         self.book = file?.load() ?? book
     }
@@ -103,6 +109,7 @@ final class TokenMeter {
         }
         let before = book
         for (id, today, more) in results { note(id, today, more) }
+        if chosen.contains(where: { $0.id == "claude_code" }), history || Date().timeIntervalSince(lastShares) > 60 { await shareClaude() }
         if book != before { file?.write(book) }
         if history { lastHistory = Date() }
         lastRead = Date()
@@ -154,6 +161,33 @@ final class TokenMeter {
             tools.append(tool)
         }
         tools.sort { ($0.month, $0.today, $1.id) > ($1.month, $1.today, $0.id) }
+    }
+
+    /// Who of the Claude accounts burnt what: each login's own prompt history says which sessions are its.
+    private func shareClaude() async {
+        lastShares = Date()
+        let windows = claudeWindows()
+        let shares = await Task.detached(priority: .utility) { () -> ClaudeShares? in
+            let logins = ClaudeLogins.installed(), home = FileManager.default.homeDirectoryForCurrentUser
+            guard !logins.folders.isEmpty else { return nil }
+            let now = Date(), formatter = LocalUsageReader.localDayFormatter()
+            let folders = [(LimitKeeper.claudeID(nil), home.appendingPathComponent(".claude"))] + logins.folders.map { (LimitKeeper.claudeID($0.root), $0.root) }
+            let accounts = folders.map { ClaudeAccountUsageAttribution.Account(id: $0.0, prompts: ClaudePromptHistory.installedPrompts(configDir: $0.1)) }
+            let start = min(LocalUsageReader.startOfMonth(now), now.addingTimeInterval(-LocalUsageReader.blockWindow))
+            let entries = await LocalUsageCache.shared.claudeEntries(modifiedSince: start)
+            let split = ClaudeAccountUsageAttribution.usage(entries: entries, accounts: accounts, now: now, todayKey: formatter.string(from: now),
+                                                            monthStartKey: formatter.string(from: LocalUsageReader.startOfMonth(now)), fiveHourWindows: windows)
+            return ClaudeShares(byAccount: split.byAccount, unattributed: split.unattributed, blocks: split.activeBlocks,
+                                lastPrompt: accounts.reduce(into: [:]) { out, account in out[account.id] = account.prompts.values.compactMap(\.last).max() })
+        }.value ?? ClaudeShares()
+        if shares != claudeShares { claudeShares = shares }
+    }
+
+    /// A Claude folder was added or taken away: its logs count from now on, or no more.
+    func accountsChanged() async {
+        LocalUsageReader.invalidateProjectRootsCache()
+        await read(history: true)
+        await watch()
     }
 
     // MARK: Live

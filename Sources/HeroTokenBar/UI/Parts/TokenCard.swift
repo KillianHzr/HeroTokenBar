@@ -56,7 +56,7 @@ struct TokenCard: View {
                     tile(tr("This week", "Cette semaine"), .week)
                     tile(tr("This month", "Ce mois-ci"), .month)
                 }
-                LimitCard(limits: limits, settings: settings, names: meter.names, isShort: true)
+                LimitCard(limits: limits, settings: settings, meter: meter, isShort: true)
             }
             .padding(10)
         }
