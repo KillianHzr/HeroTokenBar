@@ -78,6 +78,48 @@ final class StageTests: XCTestCase {
         XCTAssertGreaterThan(last.count, 20, "the walk was too short to tell")
     }
 
+    /// Only tokens make the company walk, and four minutes long. The panel used to watch the whole save, which every
+    /// read of the tools changes: with the panel open, the company never stopped.
+    func testOnlyTokensMakeTheCompanyWalk() {
+        var now = Sample.now
+        let store = GameStore(file: nil, clock: { now })
+        XCTAssertFalse(StageModel.walks(lastBurn: store.lastBurn, now: now), "no guild, no walk")
+        store.found(name: "Rest", founders: Founders.all[0], seed: 3)
+        XCTAssertEqual(store.lastBurn, now, "the first drop sets the company off")
+        let day = LocalUsageReader.todayKey()
+        store.take(["codex": [day: 500]])
+        now += 600
+        store.take(["codex": [day: 1700]])
+        let burnt = now
+        XCTAssertEqual(store.lastBurn, burnt)
+        for minute in 1...10 {
+            now += 60
+            store.take(["codex": [day: 1700]])
+            XCTAssertEqual(store.lastBurn, burnt, "nothing new at minute \(minute)")
+            XCTAssertEqual(StageModel.walks(lastBurn: store.lastBurn, now: now), minute < 4, "minute \(minute)")
+        }
+    }
+
+    /// Waiting, the place stands still but for a camera held by hand: a few points, slowly, the stage always covered.
+    /// Walking, the place still never turns back.
+    func testTheCameraSwaysALittle() {
+        let width: CGFloat = 656, frame = 1.0 / 24
+        let stage = StageModel()
+        stage.setMoving(false)
+        XCTAssertEqual(stage.distance(at: Date().addingTimeInterval(600)), stage.distance(at: Date()), "the walls stand while the company waits")
+        for step in 0..<20_000 {
+            let clock = Double(step) * 0.37, sway = StagePainter.sway(clock), next = StagePainter.sway(clock + frame)
+            XCTAssertLessThanOrEqual(abs(sway.width), 3)
+            XCTAssertLessThanOrEqual(abs(sway.height), 1.5)
+            XCTAssertLessThan(hypot(next.width - sway.width, next.height - sway.height), 0.05, "too fast at \(clock)")
+            let panels = StagePainter.panels(walked: Double(step) * 2 - sway.width / StagePainter.drift, width: width)
+            XCTAssertLessThanOrEqual(panels.first!.x, 0)
+            XCTAssertGreaterThanOrEqual(panels.last!.x + width, StageView.size.width)
+            let here = sway.width - clock * StageModel.walkSpeed * StagePainter.drift, there = next.width - (clock + frame) * StageModel.walkSpeed * StagePainter.drift
+            XCTAssertLessThan(there, here, "the place turned back at \(clock)")
+        }
+    }
+
     /// Nobody's face is given away before they are summoned, not even by a rival guild.
     func testUnknownHeroesKeepTheirSecret() {
         let known = Cast.all[0], unknown = Cast.all[1]

@@ -35,6 +35,14 @@ final class StageModel {
     static let walkSpeed = 26.0
     static let gainsLength = 2.4
     static let roomLength = 2.6
+    /// The company walks this long after the last tokens, then waits by the lantern.
+    static let restAfter: TimeInterval = 240
+
+    /// Tokens went into the lantern a moment ago.
+    static func walks(lastBurn: Date?, now: Date) -> Bool {
+        guard let lastBurn else { return false }
+        return now.timeIntervalSince(lastBurn) < restAfter
+    }
 
     /// From now on, rooms crossed are shown. `replaying`: the last battle first.
     func begin(_ store: GameStore, replaying: Bool) {

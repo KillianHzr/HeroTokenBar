@@ -109,8 +109,12 @@ No account, no analytics, no ads.
 With [Homebrew](https://brew.sh):
 
 ```sh
+brew tap killianhzr/tap
+brew trust --cask killianhzr/tap/hero-token-bar
 brew install --cask killianhzr/tap/hero-token-bar
 ```
+
+Homebrew 7 installs a cask from outside its own repositories only once you trust it: that is the second line.
 
 Or by hand: [download the latest version](../../releases/latest), unzip it, and move HeroTokenBar to Applications. The app is not
 notarized by Apple, so macOS stops it the first time you open it: go to System Settings, Privacy & Security, and choose

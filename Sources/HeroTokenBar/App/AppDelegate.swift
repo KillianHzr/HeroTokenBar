@@ -100,20 +100,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quitSignal = source
     }
 
-    private var lastFuel = Date.distantPast
-
     private func read(_ observed: [String: [String: Int]]) {
-        let before = store.guild.tally["tokens"] + Double(store.guild.delve.tokens)
         for (tool, amount) in store.take(observed) { stage.offer(amount, from: meter.names[tool] ?? tool) }
-        if store.guild.tally["tokens"] + Double(store.guild.delve.tokens) != before { lastFuel = Date() }
         refreshPace()
     }
 
-    /// The company walks while the tools work, and waits a few minutes later.
+    private var rest: Task<Void, Never>?
+
+    /// The company walks while the tools burn tokens, and waits four minutes after the last ones: on time, not at the next read.
     private func refreshPace() {
-        let isMoving = Date().timeIntervalSince(lastFuel) < 240
+        let now = Date(), isMoving = StageModel.walks(lastBurn: store.lastBurn, now: now)
         stage.setMoving(isMoving)
         statusItem?.isMoving = isMoving
+        rest?.cancel()
+        guard isMoving, let last = store.lastBurn else { return }
+        rest = Task {
+            try? await Task.sleep(for: .seconds(last.addingTimeInterval(StageModel.restAfter).timeIntervalSince(now) + 0.5))
+            guard !Task.isCancelled else { return }
+            refreshPace()
+        }
     }
 
     // MARK: The panel
@@ -147,13 +152,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Rooms crossed while the panel is open go to the stage.
+    /// Rooms crossed while the panel is open go to the stage. The whole save is watched, and every read of the tools
+    /// changes it: this is no sign of tokens, only `GameStore.lastBurn` is.
     private func observe() {
         withObservationTracking { _ = store.save.guild.nextEntry } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
                 if self.panel?.isVisible == true, self.store.isFounded {
-                    self.lastFuel = Date()
                     self.refreshPace()
                     self.stage.follow(self.store)
                     self.store.watchOn()

@@ -19,6 +19,10 @@ struct Changelog: Sendable, Identifiable {
     private static func fixed(_ en: String, _ fr: String) -> Entry { Entry(kind: .fixed, text: Phrase(en, fr)) }
 
     static let all: [Changelog] = [
+        Changelog(version: "2.8.1", date: "2026-12-09", entries: [
+            fixed("Your team stops four minutes after your last tokens and waits by the lantern, even with the panel open: it used to walk on.", "Ton équipe s'arrête quatre minutes après tes derniers tokens et attend près de la lanterne, même panneau ouvert : elle marchait sans fin."),
+            better("While it waits, the place hardly moves, like a camera held by hand.", "Pendant qu'elle attend, le décor bouge à peine, comme une caméra tenue à la main."),
+        ]),
         Changelog(version: "2.8.0", date: "2026-12-08", entries: [
             new("Claude accounts: give each one its key, and its limits are read by themselves. macOS never asks for the keychain again.", "Les comptes Claude : donne sa clé à chacun, et ses limites se lisent toutes seules. macOS ne redemande plus l'accès au trousseau."),
             new("Several Claude accounts, as in Tokedex: a tab each, with its plan, its tokens of the day and the month, its limits and its 5-hour block. A dot marks the one you worked with last, and the menu bar follows it.", "Plusieurs comptes Claude, comme dans Tokedex : un onglet chacun, avec sa formule, ses tokens du jour et du mois, ses limites et son bloc de 5 heures. Un point marque celui avec lequel tu as travaillé en dernier, et la barre des menus le suit."),

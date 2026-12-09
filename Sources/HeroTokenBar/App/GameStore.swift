@@ -71,6 +71,8 @@ final class GameStore {
     @ObservationIgnored private var foretelling: Task<Void, Never>?
     /// What the tools reported last, for a guild founded later.
     @ObservationIgnored private var observed: [String: [String: Int]] = [:]
+    /// When tokens last went into the lantern: the company walks a few minutes after, then waits.
+    @ObservationIgnored private(set) var lastBurn: Date?
 
     var now: Date { clock() }
 
@@ -146,6 +148,7 @@ final class GameStore {
 
     func burn(_ tokens: Int) {
         guard tokens > 0, isFounded else { return }
+        lastBurn = now
         backlog += tokens
         guard walk == nil else { return }
         walk = Task {
