@@ -3,6 +3,17 @@ import Foundation
 /// The config folders Claude Code is logged in to besides the default one (`CLAUDE_CONFIG_DIR` logins). People often
 /// set the variable inside a shell alias only, which the app never sees, hence the folder scan.
 enum ClaudeAccountRoots {
+    /// The folders the player added by hand, one a line.
+    static let addedKey = "claudeFolders"
+
+    static func added(defaults: UserDefaults = .standard) -> [URL] { roots(from: defaults.string(forKey: addedKey)) }
+
+    /// Those, then what the login shell exports.
+    static func configured(shell: String?, defaults: UserDefaults = .standard) -> String? {
+        let parts = [defaults.string(forKey: addedKey), shell].compactMap { $0 }.filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: "\n")
+    }
+
     /// Comma or newline separated, tilde expanded, standardized. Keeps existing directories only, drops the default
     /// roots (they are read anyway) and folds duplicates.
     static func roots(from raw: String?,
@@ -51,7 +62,7 @@ enum ClaudeAccountRoots {
     static func installedAccountRoots(isBundledApp: Bool = AppEnv.isBundledApp,
                                       home: URL = FileManager.default.homeDirectoryForCurrentUser) -> [URL] {
         guard isBundledApp else { return [] }
-        return discovered(home: home, configDirValue: LocalUsageReader.shellAwareClaudeConfigDir())
+        return discovered(home: home, configDirValue: configured(shell: LocalUsageReader.shellAwareClaudeConfigDir()))
     }
 
     private static func defaultRootPaths(home: URL) -> Set<String> {

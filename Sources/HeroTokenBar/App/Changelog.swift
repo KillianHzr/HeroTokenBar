@@ -19,6 +19,13 @@ struct Changelog: Sendable, Identifiable {
     private static func fixed(_ en: String, _ fr: String) -> Entry { Entry(kind: .fixed, text: Phrase(en, fr)) }
 
     static let all: [Changelog] = [
+        Changelog(version: "2.8.0", date: "2026-12-08", entries: [
+            new("Claude accounts: give each one its key, and its limits are read by themselves. macOS never asks for the keychain again.", "Les comptes Claude : donne sa clé à chacun, et ses limites se lisent toutes seules. macOS ne redemande plus l'accès au trousseau."),
+            new("Several Claude accounts, as in Tokedex: a tab each, with its plan, its tokens of the day and the month, its limits and its 5-hour block. A dot marks the one you worked with last, and the menu bar follows it.", "Plusieurs comptes Claude, comme dans Tokedex : un onglet chacun, avec sa formule, ses tokens du jour et du mois, ses limites et son bloc de 5 heures. Un point marque celui avec lequel tu as travaillé en dernier, et la barre des menus le suit."),
+            new("A notification when a limit reaches 80%, then 95%, and your 5-hour limit in the menu bar if you like.", "Une notification quand une limite arrive à 80 %, puis à 95 %, et ta limite 5 heures dans la barre des menus si tu veux."),
+            new("A Claude folder kept elsewhere can be added: its limits and its tokens count.", "Un dossier Claude rangé ailleurs peut être ajouté : ses limites et ses tokens comptent."),
+            better("Limits are asked for every five minutes, so that Claude stops answering that it is too often.", "Les limites sont demandées toutes les cinq minutes, pour que Claude ne réponde plus que c'est trop souvent."),
+        ]),
         Changelog(version: "2.7.0", date: "2026-12-08", entries: [
             new("Your tokens come first: today's number burns on the first page, with its price, your week and your month.", "Tes tokens d'abord : le total du jour brûle dès la première page, avec son prix, ta semaine et ton mois."),
             new("They fall on your team the moment you burn them, and you see how many are left before the next room.", "Ils tombent sur ton équipe au moment où tu les brûles, et tu vois combien il en manque avant la prochaine salle."),

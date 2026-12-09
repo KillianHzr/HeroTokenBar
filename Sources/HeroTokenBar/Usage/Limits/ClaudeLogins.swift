@@ -30,7 +30,7 @@ struct ClaudeLogins: Sendable {
     /// The app bundle only: a test never looks at the developer's own logins. May ask the login shell for its variables, once.
     static func installed(isBundledApp: Bool = AppEnv.isBundledApp,
                           home: URL = FileManager.default.homeDirectoryForCurrentUser,
-                          configDirValue: () -> String? = { LocalUsageReader.shellAwareClaudeConfigDir() }) -> ClaudeLogins {
+                          configDirValue: () -> String? = { ClaudeAccountRoots.configured(shell: LocalUsageReader.shellAwareClaudeConfigDir()) }) -> ClaudeLogins {
         guard isBundledApp else { return ClaudeLogins() }
         let roots = ClaudeAccountRoots.signedIn(home: home, configDirValue: configDirValue())
         return ClaudeLogins(main: ClaudeAccountRoots.savedLogin(in: home),

@@ -80,6 +80,21 @@ final class Messenger: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
+    static func news(_ alert: LimitAlarm.Alert, tool: String, now: Date) -> News {
+        let who = [tool, alert.group.account].compactMap { $0 }.joined(separator: ", "), used = Numbers.percent(alert.window.used), left = alert.window.reset.map { Numbers.duration($0.timeIntervalSince(now)) }
+        return News(kind: "limit", title: alert.isLast ? tr("\(who): almost nothing left", "\(who) : presque plus rien") : tr("\(who): \(used) used", "\(who) : \(used) utilisés"),
+                    body: tr("\(alert.window.name) at \(used)", "\(alert.window.name) à \(used)") + (left.map { tr(". It starts again in \($0).", ". Ça repart dans \($0).") } ?? "."), group: .choice)
+    }
+
+    /// The limits, once for each step. Several at once: the fullest speaks for them.
+    func tell(_ limits: [LimitGroup], names: [String: String]) {
+        var alarm = settings.limitAlarm
+        let alerts = alarm.look(at: limits)
+        settings.limitAlarm = alarm
+        guard settings.tellsLimits, let worst = alerts.first else { return }
+        send(Messenger.news(worst, tool: names[worst.group.tool] ?? worst.group.tool, now: Date()), .tab(.descent, .tokens))
+    }
+
     func tell(_ notices: [Notice]) {
         for notice in notices {
             guard let news = Messenger.news(notice, guild: store.guild) else { continue }

@@ -384,7 +384,7 @@ final class LimitKeeperTests: XCTestCase {
         let keeper = bench.keeper()
         await keeper.refresh(byHand: false)
         XCTAssertEqual(keeper.groups.count, 1)
-        XCTAssertEqual(keeper.claudeFolders, [work])
+        XCTAssertEqual(keeper.seats.map(\.folder), [work])
         bench.logins = ClaudeLogins()
         await keeper.refresh(byHand: false)
         XCTAssertEqual(keeper.groups, [])
@@ -472,7 +472,8 @@ final class LimitKeeperTests: XCTestCase {
         bench.codex = Scripted(.success(codex(3)))
         bench.isAsleep = true
         let keeper = bench.keeper()
-        for _ in 0..<16 {
+        // Thirty-five minutes of polls, whatever their pace: the first read, and the one half an hour later.
+        for _ in stride(from: 0, through: 35 * 60, by: LimitKeeper.interval) {
             await keeper.poll()
             bench.now += LimitKeeper.interval
         }
@@ -576,5 +577,64 @@ final class LimitKeeperTests: XCTestCase {
         await keeper.refresh(byHand: true)
         XCTAssertEqual(other.promptFlags, [false])
         XCTAssertEqual(keeper.groups.map(\.id), ["claude_code"])
+    }
+
+    // MARK: The accounts, as their page shows them
+
+    /// Every account is there with its name, its folder and its key, without the keychain nor the network.
+    func testEveryAccountHasItsSeat() async throws {
+        let bench = Bench(), main = ScriptedClaude(.failure(.keychainInteractionNotAllowed))
+        bench.claude = main
+        bench.logins = ClaudeLogins(main: login("me@example.com"), folders: [.init(root: work, login: login("me@corp.example", "Corp", id: "corp")), .init(root: home, login: nil)])
+        bench.keys = [work: FakeKeys(SessionKeyCredential(key: pastedKey, organizationID: "corp"))]
+        let keeper = bench.keeper()
+        XCTAssertTrue(keeper.seats.isEmpty)
+        await keeper.findSeats()
+        XCTAssertEqual(keeper.seats.map(\.title), ["me@example.com", "Corp", "/Users/example/.claude-home"])
+        XCTAssertEqual(keeper.seats.map(\.folder), [nil, work, home])
+        XCTAssertEqual(keeper.seats.map(\.key), [.none, .saved, .none])
+        XCTAssertEqual(keeper.seats.map(\.organization), [nil, "corp", nil])
+        XCTAssertEqual(main.promptFlags, [], "nothing was asked")
+    }
+
+    func testAMacWithoutClaudeHasNoSeat() async throws {
+        let keeper = Bench().keeper()
+        await keeper.findSeats()
+        XCTAssertTrue(keeper.seats.isEmpty)
+    }
+
+    /// A key saved or taken away shows at once, and another organization can be read with the same key.
+    func testASeatFollowsItsKey() async throws {
+        let bench = Bench(), keys = FakeKeys(organizations: .success([SessionKeyOrganization(id: "a", name: "A", hasUsageData: false, limits: ClaudeLimitStatus()), SessionKeyOrganization(id: "b", name: "B", hasUsageData: true, limits: ClaudeLimitStatus())]))
+        bench.logins = ClaudeLogins(main: login("me@example.com"), folders: [])
+        bench.keys = [nil: keys]
+        let keeper = bench.keeper()
+        await keeper.findSeats()
+        XCTAssertEqual(keeper.seats.map(\.key), [.none])
+        try await keeper.saveSessionKey(pastedKey)
+        XCTAssertEqual(keeper.seats.map(\.key), [.saved])
+        XCTAssertEqual(keeper.seats.first?.organization, "b", "the one in use")
+        let found = try await keeper.organizations()
+        XCTAssertEqual(found.map(\.id), ["a", "b"])
+        try await keeper.choose(organization: "a")
+        XCTAssertEqual(keeper.seats.first?.organization, "a")
+        XCTAssertEqual(keys.credential()?.key, pastedKey)
+        await keeper.clearSessionKey()
+        XCTAssertEqual(keeper.seats.map(\.key), [.none])
+        do {
+            _ = try await keeper.organizations()
+            XCTFail("no key, nothing to read")
+        } catch { XCTAssertEqual(error as? LimitsError, .sessionKeyMissing) }
+    }
+
+    /// The pictures never read this Mac.
+    func testAPictureReadsNothing() async throws {
+        let seat = ClaudeSeat(id: "a", folder: nil, title: "A", place: "~/.claude", key: .saved, organization: nil), keeper = LimitKeeper.showing([], seats: [seat])
+        await keeper.findSeats()
+        XCTAssertEqual(keeper.seats, [seat])
+        do {
+            _ = try await keeper.organizations()
+            XCTFail("read something")
+        } catch { XCTAssertEqual(error as? LimitsError, .sessionKeyMissing) }
     }
 }

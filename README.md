@@ -26,7 +26,8 @@
 - **They fall on your team as you burn them.** Each answer lands as embers, and you see what is left before the next room.
 - **Statistics** by week, month or year: by tool, by model, by kind (cache, input, output), with your records, six months at a
   glance, and what your heroes made of it all.
-- **Official limits**, if you turn them on: the 5-hour and weekly windows, when they start again, and whether you will run out first.
+- **Official limits**, if you turn them on: the 5-hour and weekly windows of each of your accounts, when they start again, and whether
+  you will run out first. It can tell you before you do.
 
 It reads the local logs of the tools you already use, with nothing to set up:
 

@@ -68,6 +68,7 @@ struct PanelView: View {
         case .journal: JournalPage(store: store, stage: stage)
         case .sky: SkyPage(store: store)
         case .newAge: NewAgePage(store: store)
+        case .accounts: AccountsPage(limits: limits, settings: settings, meter: meter)
         case .settings: SettingsPage(store: store, settings: settings, updater: updater, limits: limits)
         case .news: NewsPage(settings: settings)
         case .odds: OddsPage(store: store)

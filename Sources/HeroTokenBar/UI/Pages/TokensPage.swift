@@ -26,7 +26,7 @@ struct TokensPage: View {
                 EmptyState(symbol: "flame", title: tr("Nothing burnt yet", "Rien de brûlé pour l'instant"), line: tr("Claude Code, Codex, Gemini, Cursor, Copilot and others are read on their own, from their local logs. Work as usual.", "Claude Code, Codex, Gemini, Cursor, Copilot et d'autres sont lus tout seuls, dans leurs journaux locaux. Travaille comme d'habitude."))
             } else {
                 summary(report, colors)
-                LimitCard(limits: limits, settings: settings, names: meter.names)
+                LimitCard(limits: limits, settings: settings, meter: meter)
                 deeds(report)
                 if report.use.total > 0 {
                     tools(report, colors)

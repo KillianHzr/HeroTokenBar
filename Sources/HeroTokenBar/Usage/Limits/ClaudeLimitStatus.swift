@@ -79,6 +79,28 @@ struct ClaudeLimitStatus: Decodable, Sendable {
         accountOrganizationName = saved.organizationName
     }
 
+    /// The plan as people know it. Claude renamed its Max tiers (5x is Max, 20x is Ultra) while the tokens kept the old words.
+    var planDisplay: String? {
+        if let name = planDisplayName?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty { return name }
+        guard let subscriptionType, !subscriptionType.isEmpty else { return nil }
+        let base = subscriptionType.prefix(1).uppercased() + subscriptionType.dropFirst()
+        guard let tier = rateLimitTier, let multiplier = Self.tierMultiplier(from: tier) else { return base }
+        guard subscriptionType.lowercased() == "max" else { return "\(base) \(multiplier)" }
+        switch multiplier {
+        case "5x": return "Max"
+        case "20x": return "Ultra"
+        default: return "Max \(multiplier)"
+        }
+    }
+
+    private static func tierMultiplier(from tier: String) -> String? {
+        for part in tier.split(separator: "_") where part.hasSuffix("x") {
+            let digits = part.dropLast()
+            if !digits.isEmpty, digits.allSatisfy(\.isNumber) { return String(part) }
+        }
+        return nil
+    }
+
     /// One account, whatever the folder it is signed in from. A team and a personal plan may share an email.
     var accountKey: String? { accountEmail.map { "\($0)\n\(accountOrganizationName ?? "")" } }
 
