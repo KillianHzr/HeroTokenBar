@@ -41,6 +41,8 @@ than the code, it is given in quotes: players read that one only, and `Topic` ex
 | Tokens | Tokens | What the coding tools burn; French players say tokens too. Kept day by day, by tool, kind and model (`TokenBook`). |
 | Deeds of a day | Ce qu'ils ont fait | Rooms, monsters, bosses and heroes a day's tokens were worth (`Deeds`). |
 | Offering | (no name) | Tokens falling on the team the moment they are read (`StageModel.offer`). |
+| Seat | Compte Claude | A Claude account of this Mac: its folder, its name, its key (`ClaudeSeat`). |
+| Session key | Clé | What claude.ai gives a browser that signed in. With it, limits are read without the keychain (`SessionKeyStore`). |
 | Pace | Rythme | The tokens a usual day burns. It sets what a room costs. |
 | Bounty | Mission | One of the day's three goals. All three give a flame. |
 | Flask | Potion | Drunk by the heroes on their own; filled at each camp. |
