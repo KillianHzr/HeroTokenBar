@@ -75,6 +75,11 @@ struct StagePainter {
     /// How fast the place goes by, for each point walked.
     static let drift = 0.16
 
+    /// The camera is held by hand: the place sways a few points, slowly, even while the company waits.
+    static func sway(_ clock: Double) -> CGSize {
+        CGSize(width: 2.2 * sin(clock * 0.21) + 0.8 * sin(clock * 0.53 + 1.3), height: 1.1 * sin(clock * 0.17 + 0.6) + 0.4 * sin(clock * 0.41 + 2.1))
+    }
+
     /// The place, then its mirror image, then the place again: each edge meets itself, and it never ends nor turns back.
     static func panels(walked: Double, width: CGFloat) -> [(x: CGFloat, isMirrored: Bool)] {
         let gone = walked * drift, first = Int((gone / Double(width)).rounded(.down))
@@ -87,13 +92,14 @@ struct StagePainter {
     }
 
     private func paintPlace() {
-        let biome = biome, area = Path(CGRect(origin: .zero, size: size)), walked = model.distance(at: date)
+        let biome = biome, area = Path(CGRect(origin: .zero, size: size)), walked = model.distance(at: date), sway = StagePainter.sway(clock)
         context.fill(area, with: .color(biome.deep))
         if let scene = Art.scene(biome.scene) {
             let height = size.height * 1.45, width = CGFloat(scene.width) / CGFloat(scene.height) * height, top = (size.height - height) * 0.35
-            for panel in StagePainter.panels(walked: walked, width: width) {
+            // The sideways sway goes through the walk, so that the place still covers the whole stage.
+            for panel in StagePainter.panels(walked: walked - sway.width / StagePainter.drift, width: width) {
                 var layer = context
-                layer.translateBy(x: panel.isMirrored ? panel.x + width : panel.x, y: top)
+                layer.translateBy(x: panel.isMirrored ? panel.x + width : panel.x, y: top + sway.height)
                 if panel.isMirrored { layer.scaleBy(x: -1, y: 1) }
                 // A hair wider, so that no seam shows between two.
                 layer.draw(Image(decorative: scene, scale: 1), in: CGRect(x: -0.5, y: 0, width: width + 1, height: height))
@@ -110,15 +116,15 @@ struct StagePainter {
         pool.translateBy(x: size.width / 2, y: StageView.ground - 2)
         pool.scaleBy(x: 1, y: 0.2)
         pool.fill(Path(ellipseIn: CGRect(x: -230, y: -230, width: 460, height: 460)), with: .radialGradient(Gradient(colors: [biome.light.opacity(0.3), biome.light.opacity(0.09), .clear]), center: .zero, startRadius: 0, endRadius: 225 * flicker))
-        paintDust(biome, walked)
+        paintDust(biome, walked, sway)
     }
 
-    /// Specks in the air: they drift, and fly by when the company walks.
-    private func paintDust(_ biome: Biome, _ walked: Double) {
+    /// Specks in the air: they drift, and fly by when the company walks. Nearer than the place, they sway a little more.
+    private func paintDust(_ biome: Biome, _ walked: Double, _ sway: CGSize) {
         for i in 0..<26 {
             let seed = Dice.mix(UInt64(i) &* 7919), depth = 0.4 + Double(seed % 100) / 100
-            let x = (Double(seed / 100 % 520) - walked * depth * 1.6 + sin(clock * 0.35 + Double(i)) * 10).truncatingRemainder(dividingBy: 520)
-            let y = 40 + Double(seed / 52_000 % 140) + sin(clock * 0.5 * depth + Double(i) * 2) * 8
+            let x = (Double(seed / 100 % 520) - walked * depth * 1.6 + sin(clock * 0.35 + Double(i)) * 10 + sway.width * (1 + depth)).truncatingRemainder(dividingBy: 520)
+            let y = 40 + Double(seed / 52_000 % 140) + sin(clock * 0.5 * depth + Double(i) * 2) * 8 + sway.height * (1 + depth)
             let side = 1 + depth
             context.fill(Path(ellipseIn: CGRect(x: (x < 0 ? x + 520 : x) - 40, y: y, width: side, height: side)), with: .color(biome.light.opacity(0.16 + 0.3 * depth * (0.5 + 0.5 * sin(clock * 1.3 + Double(i) * 3)))))
         }
