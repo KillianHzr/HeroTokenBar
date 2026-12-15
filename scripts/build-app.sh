@@ -26,6 +26,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 lipo -create "${SLICES[@]}" -output "$APP/Contents/MacOS/$NAME"
 strip -rSTx "$APP/Contents/MacOS/$NAME" 2>/dev/null || strip -rSx "$APP/Contents/MacOS/$NAME"
 cp -R "$BIN/${NAME}_${NAME}.bundle" "$APP/Contents/Resources/"
+cp -R "$BIN/${NAME}_HeroRules.bundle" "$APP/Contents/Resources/"
 cp assets/AppIcon.icns "$APP/Contents/Resources/"
 cp LICENSE "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST

@@ -1,0 +1,4166 @@
+{
+ "boss_andromeda": {
+  "name_en": "Andromeda",
+  "name_fr": "Andromeda",
+  "title_en": "Weaver of borrowed shapes",
+  "title_fr": "Tisseuse de formes volées"
+ },
+ "boss_antiswarm": {
+  "name_en": "Xel",
+  "name_fr": "Xel",
+  "title_en": "Bane of the gathered host",
+  "title_fr": "Fléau des foules armées"
+ },
+ "boss_borealjuggernaut": {
+  "name_en": "Boreal Juggernaut",
+  "name_fr": "Mastodonte boréal",
+  "title_en": "Rampart of the frozen north",
+  "title_fr": "Rempart du Grand Nord"
+ },
+ "boss_candypanda": {
+  "name_en": "Candy Panda",
+  "name_fr": "Panda des friandises",
+  "title_en": "Sweet-toothed keeper of treats",
+  "title_fr": "Gardien gourmand des douceurs"
+ },
+ "boss_chaosknight": {
+  "name_en": "Cade the Desolator",
+  "name_fr": "Cade le Ravageur",
+  "title_en": "Knight who scatters his foes",
+  "title_fr": "Chevalier qui disperse ses ennemis"
+ },
+ "boss_christmas": {
+  "name_en": "Santaur the Terrible",
+  "name_fr": "Santaur le Terrible",
+  "title_en": "Horned tyrant of frost feasts",
+  "title_fr": "Tyran cornu des fêtes glacées"
+ },
+ "boss_cindera": {
+  "name_en": "Cindera",
+  "name_fr": "Cindera",
+  "title_en": "Restless witch of embers",
+  "title_fr": "Sorcière des braises sans repos"
+ },
+ "boss_city": {
+  "name_en": "Kaero Tower",
+  "name_fr": "Tour de Kaero",
+  "title_en": "Spire that feeds the invader",
+  "title_fr": "Flèche qui nourrit l'envahisseur"
+ },
+ "boss_crystal": {
+  "name_en": "Crystalline Champion",
+  "name_fr": "Champion cristallin",
+  "title_en": "Glass-armored arena victor",
+  "title_fr": "Vainqueur d'arène cuirassé de verre"
+ },
+ "boss_decepticle": {
+  "name_en": "Vorg the Assembler",
+  "name_fr": "Vorg l'Assembleur",
+  "title_en": "Pilot of the walking fortress",
+  "title_fr": "Pilote de la forteresse ambulante"
+ },
+ "boss_decepticlechassis": {
+  "name_en": "Core of Vorgantrix",
+  "name_fr": "Cœur de Vorgantrix",
+  "title_en": "Shielded heart of the machine",
+  "title_fr": "Noyau blindé de la machine"
+ },
+ "boss_decepticlehelm": {
+  "name_en": "Optic of Vorgantrix",
+  "name_fr": "Optique de Vorgantrix",
+  "title_en": "Swift eye of the colossus",
+  "title_fr": "Œil rapide du colosse"
+ },
+ "boss_decepticleprime": {
+  "name_en": "Vorgantrix",
+  "name_fr": "Vorgantrix",
+  "title_en": "Iron colossus made whole",
+  "title_fr": "Colosse de fer réassemblé"
+ },
+ "boss_decepticlesword": {
+  "name_en": "Blade of Vorgantrix",
+  "name_fr": "Lame de Vorgantrix",
+  "title_en": "Severed arm that still strikes",
+  "title_fr": "Bras tranché qui frappe encore"
+ },
+ "boss_decepticlewings": {
+  "name_en": "Thrusters of Vorgantrix",
+  "name_fr": "Propulseurs de Vorgantrix",
+  "title_en": "Roaring wings of the colossus",
+  "title_fr": "Ailes grondantes du colosse"
+ },
+ "boss_dissonance": {
+  "name_en": "Dissonance",
+  "name_fr": "Dissonance",
+  "title_en": "Discord that turns allegiances",
+  "title_fr": "Discorde qui retourne les camps"
+ },
+ "boss_emp": {
+  "name_en": "Automaton 8",
+  "name_fr": "Automate 8",
+  "title_en": "Golem gunner of scattering blasts",
+  "title_fr": "Golem canonnier aux salves dévastatrices"
+ },
+ "boss_gol": {
+  "name_en": "Archmagus Vol",
+  "name_fr": "Archimage Vol",
+  "title_en": "Sorcerer of sweeping ruin",
+  "title_fr": "Sorcier de la ruine balayante"
+ },
+ "boss_grym": {
+  "name_en": "Grym the Vengeful",
+  "name_fr": "Grym le Rancunier",
+  "title_en": "Avenger of fallen allies",
+  "title_fr": "Vengeur des alliés tombés"
+ },
+ "boss_harmony": {
+  "name_en": "Harmony",
+  "name_fr": "Harmonie",
+  "title_en": "Spirit of effortless summons",
+  "title_fr": "Esprit des appels sans effort"
+ },
+ "boss_invader": {
+  "name_en": "The Invader",
+  "name_fr": "L'Envahisseur",
+  "title_en": "Raider from beyond the sky",
+  "title_fr": "Pillard venu d'au-delà du ciel"
+ },
+ "boss_kane": {
+  "name_en": "Zane Nightlance",
+  "name_fr": "Zane Nightlance",
+  "title_en": "Wayward lancer with a will",
+  "title_fr": "Lancier rétif à toute loi"
+ },
+ "boss_kron": {
+  "name_en": "Kron the Jailer",
+  "name_fr": "Kron le Geôlier",
+  "title_en": "Warden of a thousand prisoners",
+  "title_fr": "Gardien de mille prisonniers"
+ },
+ "boss_legion": {
+  "name_en": "Legion",
+  "name_fr": "Légion",
+  "title_en": "Many bodies, one will",
+  "title_fr": "Mille corps, une volonté"
+ },
+ "boss_malyk": {
+  "name_en": "Malyk",
+  "name_fr": "Malyk",
+  "title_en": "Lord of the spilling ooze",
+  "title_fr": "Seigneur du limon débordant"
+ },
+ "boss_manaman": {
+  "name_en": "Archonis",
+  "name_fr": "Archonis",
+  "title_en": "Collector of unspent power",
+  "title_fr": "Percepteur du pouvoir inemployé"
+ },
+ "boss_orias": {
+  "name_en": "Orias the Heretic",
+  "name_fr": "Orias l'Hérétique",
+  "title_en": "Blasphemer fed by wounds",
+  "title_fr": "Blasphémateur nourri de blessures"
+ },
+ "boss_oriasidol": {
+  "name_en": "Idol of Invigoration",
+  "name_fr": "Idole de vigueur",
+  "title_en": "Shrine that hastens the summoned",
+  "title_fr": "Autel qui hâte les appelés"
+ },
+ "boss_paragon": {
+  "name_en": "Paragon of Light",
+  "name_fr": "Parangon de lumière",
+  "title_en": "Radiance hardened by its wounds",
+  "title_fr": "Éclat endurci par ses blessures"
+ },
+ "boss_protector": {
+  "name_en": "Protector",
+  "name_fr": "Protecteur",
+  "title_en": "Guardian fed by fallen foes",
+  "title_fr": "Gardien nourri des ennemis tombés"
+ },
+ "boss_sandpanther": {
+  "name_en": "Nahlgol",
+  "name_fr": "Nahlgol",
+  "title_en": "Panther of the exhumed sands",
+  "title_fr": "Panthère des sables exhumés"
+ },
+ "boss_serpenti": {
+  "name_en": "Megapenti",
+  "name_fr": "Megapenti",
+  "title_en": "Mother of endless serpents",
+  "title_fr": "Mère des serpents sans fin"
+ },
+ "boss_shadowlord": {
+  "name_en": "Shadow Lord",
+  "name_fr": "Seigneur des ombres",
+  "title_en": "Master of the hidden knives",
+  "title_fr": "Maître des couteaux cachés"
+ },
+ "boss_shinkagezendo": {
+  "name_en": "Shinkage Zendo",
+  "name_fr": "Shinkage Zendo",
+  "title_en": "Puppeteer of rival commanders",
+  "title_fr": "Marionnettiste des chefs rivaux"
+ },
+ "boss_skurge": {
+  "name_en": "Skurge",
+  "name_fr": "Skurge",
+  "title_en": "Archer burned by his fury",
+  "title_fr": "Archer brûlé par sa rage"
+ },
+ "boss_skyfalltyrant": {
+  "name_en": "Skyfall Tyrant",
+  "name_fr": "Tyran des cieux tombants",
+  "title_en": "Unmoving lord in frost armor",
+  "title_fr": "Seigneur immobile cuirassé de givre"
+ },
+ "boss_solfist": {
+  "name_en": "Solfist",
+  "name_fr": "Solfist",
+  "title_en": "Burning fist without rest",
+  "title_fr": "Poing ardent sans repos"
+ },
+ "boss_soulstealer": {
+  "name_en": "Soulstealer",
+  "name_fr": "Voleur d'âmes",
+  "title_en": "Parasite who trades bodies",
+  "title_fr": "Parasite qui change de corps"
+ },
+ "boss_spelleater": {
+  "name_en": "Kahlmar the Spell Eater",
+  "name_fr": "Kahlmar le Mangeur de sorts",
+  "title_en": "Glutton for hostile magic",
+  "title_fr": "Glouton de magie ennemie"
+ },
+ "boss_taskmaster": {
+  "name_en": "Taskmaster Beatrix",
+  "name_fr": "Contremaîtresse Beatrix",
+  "title_en": "Unbending tamer of armies",
+  "title_fr": "Dompteuse d'armées inflexible"
+ },
+ "boss_treatdemon": {
+  "name_en": "Corporeal Haunt",
+  "name_fr": "Spectre charnel",
+  "title_en": "Spirit that taxes the living",
+  "title_fr": "Esprit qui taxe les vivants"
+ },
+ "boss_treatdrake": {
+  "name_en": "Material Haunt",
+  "name_fr": "Spectre matériel",
+  "title_en": "Spirit that taxes every relic",
+  "title_fr": "Esprit qui taxe les reliques"
+ },
+ "boss_treatoni": {
+  "name_en": "Enchanted Haunt",
+  "name_fr": "Spectre enchanté",
+  "title_en": "Spirit that taxes every spell",
+  "title_fr": "Esprit qui taxe les sortilèges"
+ },
+ "boss_umbra": {
+  "name_en": "Umbra",
+  "name_fr": "Umbra",
+  "title_en": "Shade that mirrors each summoning",
+  "title_fr": "Ombre qui imite chaque invocation"
+ },
+ "boss_unhallowed": {
+  "name_en": "Unhallowed",
+  "name_fr": "L'Impie",
+  "title_en": "Bleeding source of haunts",
+  "title_fr": "Source blessée des spectres"
+ },
+ "boss_valiant": {
+  "name_en": "Valiant",
+  "name_fr": "Vaillant",
+  "title_en": "Shield that draws the arrows",
+  "title_fr": "Bouclier qui attire les flèches"
+ },
+ "boss_vampire": {
+  "name_en": "Scion of the Void",
+  "name_fr": "Rejeton du Néant",
+  "title_en": "Winged drinker of wounds",
+  "title_fr": "Buveur ailé de blessures"
+ },
+ "boss_wolfpunch": {
+  "name_en": "Wolfpunch",
+  "name_fr": "Wolfpunch",
+  "title_en": "Brawler who calls the foxes",
+  "title_fr": "Bagarreur qui appelle les renards"
+ },
+ "boss_wraith": {
+  "name_en": "Rin the Shadowsworn",
+  "name_fr": "Rin du Serment d'ombre",
+  "title_en": "Wraith whose wounds breed shades",
+  "title_fr": "Spectre aux plaies peuplées d'ombres"
+ },
+ "boss_wujin": {
+  "name_en": "Wu'jin the Trickster",
+  "name_fr": "Wu'jin le Fourbe",
+  "title_en": "Winged master of decoys",
+  "title_fr": "Maître ailé des leurres"
+ },
+ "critter_1": {
+  "name_en": "Glub",
+  "name_fr": "Glub",
+  "title_en": "Little swamp gulper",
+  "title_fr": "Petit glouton des marais"
+ },
+ "critter_2": {
+  "name_en": "Binky",
+  "name_fr": "Binky",
+  "title_en": "Fluttering little healer",
+  "title_fr": "Petit soigneur voletant"
+ },
+ "f1_3rdgeneral": {
+  "name_en": "Brome Warcrest",
+  "name_fr": "Brome Warcrest",
+  "title_en": "Rallying shield of the crestfallen",
+  "title_fr": "Bouclier qui relève les vaincus"
+ },
+ "f1_altgeneral": {
+  "name_en": "Zir'An Sunforge",
+  "name_fr": "Zir'An Sunforge",
+  "title_en": "Healer raised by the sun",
+  "title_fr": "Guérisseuse élevée par le soleil"
+ },
+ "f1_altgeneraltier2": {
+  "name_en": "Zir'An of the Radiant Mantle",
+  "name_fr": "Zir'An au Manteau radieux",
+  "title_en": "Royal ward in radiant mail",
+  "title_fr": "Pupille royale en maille radieuse"
+ },
+ "f1_archdeacon": {
+  "name_en": "Sunrise Cleric",
+  "name_fr": "Clerc de l'aurore",
+  "title_en": "Priest who blesses the ground",
+  "title_fr": "Prêtre qui bénit le sol"
+ },
+ "f1_auroralioness": {
+  "name_en": "Auroara",
+  "name_fr": "Auroara",
+  "title_en": "Lioness of the dawn light",
+  "title_fr": "Lionne de la lumière d'aube"
+ },
+ "f1_azuritelion": {
+  "name_en": "Azurite Lion",
+  "name_fr": "Lion d'azurite",
+  "title_en": "Swift blue-maned beast",
+  "title_fr": "Bête rapide à crinière bleue"
+ },
+ "f1_baastchampion": {
+  "name_en": "Windcliffe Alarmist",
+  "name_fr": "Alarmiste de Windcliffe",
+  "title_en": "Bugler who summons the guard",
+  "title_fr": "Clairon qui appelle la garde"
+ },
+ "f1_backlinearcher": {
+  "name_en": "Solpiercer",
+  "name_fr": "Perce-Soleil",
+  "title_en": "Archer of the rear guard",
+  "title_fr": "Archère de l'arrière-garde"
+ },
+ "f1_bromemk2": {
+  "name_en": "Brome the Unbowed",
+  "name_fr": "Brome l'Inflexible",
+  "title_en": "Warcrest captain in gilded plate",
+  "title_fr": "Capitaine en armure dorée"
+ },
+ "f1_buildcommon": {
+  "name_en": "Vigilator",
+  "name_fr": "Vigilateur",
+  "title_en": "Watchtower that steels its allies",
+  "title_fr": "Tour de guet qui endurcit"
+ },
+ "f1_buildminion": {
+  "name_en": "Sunstone Scaffold",
+  "name_fr": "Échafaudage de pierre solaire",
+  "title_en": "Holy work still rising",
+  "title_fr": "Ouvrage sacré en chantier"
+ },
+ "f1_caliber-o": {
+  "name_en": "Calibero 2.0",
+  "name_fr": "Calibero 2.0",
+  "title_en": "Arsenal that arms itself",
+  "title_fr": "Arsenal qui s'arme seul"
+ },
+ "f1_caster": {
+  "name_en": "Lightchaser",
+  "name_fr": "Chasse-Lumière",
+  "title_en": "Mage who feeds on healing",
+  "title_fr": "Mage nourri par les soins"
+ },
+ "f1_elyxstormblade": {
+  "name_en": "Elyx Stormblade",
+  "name_fr": "Elyx Stormblade",
+  "title_en": "Swift captain of the charge",
+  "title_fr": "Capitaine véloce de la charge"
+ },
+ "f1_elyxstormblademk2": {
+  "name_en": "Elyx of the Gilded Gale",
+  "name_fr": "Elyx du Vent doré",
+  "title_en": "Captain in parade armor",
+  "title_fr": "Capitaine en armure de parade"
+ },
+ "f1_excelsious": {
+  "name_en": "Excelsious",
+  "name_fr": "Excelsious",
+  "title_en": "Colossus grown by mercy",
+  "title_fr": "Colosse grandi par la clémence"
+ },
+ "f1_fiz": {
+  "name_en": "Fiz",
+  "name_fr": "Fiz",
+  "title_en": "Tiny mender on four paws",
+  "title_fr": "Petit soigneur à quatre pattes"
+ },
+ "f1_friendsguard": {
+  "name_en": "Windcliffe Protector",
+  "name_fr": "Protecteur de Windcliffe",
+  "title_en": "Loyal wall of the cliffs",
+  "title_fr": "Mur fidèle des falaises"
+ },
+ "f1_general": {
+  "name_en": "Argeon Highmayne",
+  "name_fr": "Argeon Highmayne",
+  "title_en": "Sovereign of the dawn host",
+  "title_fr": "Souverain de l'armée de l'aube"
+ },
+ "f1_grandmasterzir": {
+  "name_en": "Grandmaster Z'ir",
+  "name_fr": "Grand maître Z'ir",
+  "title_en": "Elder who takes up command",
+  "title_fr": "Aîné qui reprend le commandement"
+ },
+ "f1_groundbreaker": {
+  "name_en": "Alabaster Titan",
+  "name_fr": "Titan d'albâtre",
+  "title_en": "Giant clad in full harness",
+  "title_fr": "Géant en harnois complet"
+ },
+ "f1_gryphinox": {
+  "name_en": "Gryphon Fledgling",
+  "name_fr": "Jeune griffon",
+  "title_en": "Eager wings of the vanguard",
+  "title_fr": "Ailes ardentes de l'avant-garde"
+ },
+ "f1_invincibuddy": {
+  "name_en": "Invulnar",
+  "name_fr": "Invulnar",
+  "title_en": "Living fortress of the king",
+  "title_fr": "Forteresse vivante du roi"
+ },
+ "f1_ironcliffeguardian": {
+  "name_en": "Ironcliffe Guardian",
+  "name_fr": "Gardien d'Ironcliffe",
+  "title_en": "Sentinel dropped from the cliffs",
+  "title_fr": "Sentinelle tombée des falaises"
+ },
+ "f1_ironcliffemonument": {
+  "name_en": "Ironcliffe Monument",
+  "name_fr": "Monument d'Ironcliffe",
+  "title_en": "Stone that forges guardians",
+  "title_fr": "Pierre qui forge des gardiens"
+ },
+ "f1_kaisergladiator": {
+  "name_en": "Legionnaire of the Crest",
+  "name_fr": "Légionnaire de la Crête",
+  "title_en": "Tireless soldier of the ranks",
+  "title_fr": "Soldat infatigable des rangs"
+ },
+ "f1_kingsguard": {
+  "name_en": "Decorated Enlistee",
+  "name_fr": "Recrue décorée",
+  "title_en": "Proud soldier in full health",
+  "title_fr": "Fier soldat en pleine forme"
+ },
+ "f1_leovoyant": {
+  "name_en": "War Exorcist",
+  "name_fr": "Exorciste de guerre",
+  "title_en": "Purifier of the wounded",
+  "title_fr": "Purificateur des blessés"
+ },
+ "f1_mech": {
+  "name_en": "Oakenheart",
+  "name_fr": "Cœur-de-Chêne",
+  "title_en": "Wooden engine of the crest",
+  "title_fr": "Automate de bois blasonné"
+ },
+ "f1_melee": {
+  "name_en": "Windblade Adept",
+  "name_fr": "Adepte de la Lame-Vent",
+  "title_en": "Swordsman sharpened by zeal",
+  "title_fr": "Bretteur aiguisé par le zèle"
+ },
+ "f1_peacekeeper": {
+  "name_en": "Peacekeeper",
+  "name_fr": "Gardien de la paix",
+  "title_en": "Armored golem of order",
+  "title_fr": "Golem cuirassé de l'ordre"
+ },
+ "f1_peacekeeper2": {
+  "name_en": "War Judicator",
+  "name_fr": "Juge de guerre",
+  "title_en": "Shield against hostile magic",
+  "title_fr": "Bouclier contre la magie ennemie"
+ },
+ "f1_radiantdragoon": {
+  "name_en": "Radiant Dragoon",
+  "name_fr": "Cavalier radieux",
+  "title_en": "Mounted bearer of blessings",
+  "title_fr": "Porteur monté de bénédictions"
+ },
+ "f1_ranged": {
+  "name_en": "Rogue Warden",
+  "name_fr": "Garde sans bannière",
+  "title_en": "Lone watch of the wilds",
+  "title_fr": "Vigie solitaire des terres sauvages"
+ },
+ "f1_rightfulheir": {
+  "name_en": "Grand Strategos",
+  "name_fr": "Grand stratège",
+  "title_en": "Commander who promotes the loyal",
+  "title_fr": "Chef qui élève les fidèles"
+ },
+ "f1_scintilla": {
+  "name_en": "Scintilla",
+  "name_fr": "Scintilla",
+  "title_en": "Spark that mends the king",
+  "title_fr": "Étincelle qui soigne le roi"
+ },
+ "f1_shieldforger": {
+  "name_en": "Surgeforger",
+  "name_fr": "Forge-Élan",
+  "title_en": "Smith who strengthens pairs",
+  "title_fr": "Forgeron qui renforce les duos"
+ },
+ "f1_silverguardsquire": {
+  "name_en": "Silverguard Squire",
+  "name_fr": "Écuyer de la Garde d'argent",
+  "title_en": "Oathbound shield of the dawn",
+  "title_fr": "Bouclier juré de l'aube"
+ },
+ "f1_silvermanevanguard": {
+  "name_en": "Lysian Brawler",
+  "name_fr": "Bagarreur lysien",
+  "title_en": "Quick fists of the vanguard",
+  "title_fr": "Poings vifs de l'avant-garde"
+ },
+ "f1_sinergyunit": {
+  "name_en": "Crestfallen",
+  "name_fr": "Crête-Déchue",
+  "title_en": "Fallen soldier still standing",
+  "title_fr": "Soldat tombé toujours debout"
+ },
+ "f1_sister": {
+  "name_en": "Sun Sister Sterope",
+  "name_fr": "Sœur solaire Sterope",
+  "title_en": "Oracle of the healing light",
+  "title_fr": "Oracle de la lumière guérisseuse"
+ },
+ "f1_slo": {
+  "name_en": "Slo",
+  "name_fr": "Slo",
+  "title_en": "Patient shell of the line",
+  "title_fr": "Carapace patiente de la ligne"
+ },
+ "f1_solarius": {
+  "name_en": "Solarius",
+  "name_fr": "Solarius",
+  "title_en": "Radiant scholar of zeal",
+  "title_fr": "Érudit radieux du zèle"
+ },
+ "f1_solpontiff": {
+  "name_en": "Sol Pontiff",
+  "name_fr": "Pontife solaire",
+  "title_en": "High priest of the golems",
+  "title_fr": "Grand prêtre des golems"
+ },
+ "f1_special": {
+  "name_en": "Arclyte Sentinel",
+  "name_fr": "Sentinelle arclyte",
+  "title_en": "Life given for might",
+  "title_fr": "Vie offerte pour la force"
+ },
+ "f1_spellbladeadept": {
+  "name_en": "Pureblade Enforcer",
+  "name_fr": "Exécuteur à la lame pure",
+  "title_en": "Hunter of hostile spells",
+  "title_fr": "Chasseur des sorts ennemis"
+ },
+ "f1_sunbreaker": {
+  "name_en": "Sunbreaker",
+  "name_fr": "Brise-Soleil",
+  "title_en": "Tempest-calling shield bearer",
+  "title_fr": "Porte-bouclier qui appelle la tempête"
+ },
+ "f1_sunbreakguardian": {
+  "name_en": "Prominence",
+  "name_fr": "Proéminence",
+  "title_en": "Herald of the silver knights",
+  "title_fr": "Héraut des chevaliers d'argent"
+ },
+ "f1_sunforgelancer": {
+  "name_en": "Sunforge Lancer",
+  "name_fr": "Lancier de Sunforge",
+  "title_en": "Lance blessed by healing",
+  "title_fr": "Lance bénie par les soins"
+ },
+ "f1_sunriser": {
+  "name_en": "Sunriser",
+  "name_fr": "Lève-Soleil",
+  "title_en": "Burst of dawn fire",
+  "title_fr": "Éclat du feu de l'aube"
+ },
+ "f1_sunstonemaiden": {
+  "name_en": "Sarlac the Eternal",
+  "name_fr": "Sarlac l'Éternelle",
+  "title_en": "Warrior who always returns",
+  "title_fr": "Guerrière qui revient toujours"
+ },
+ "f1_sunstonetemplar": {
+  "name_en": "Sunstone Templar",
+  "name_fr": "Templier de pierre solaire",
+  "title_en": "Breaker of enchantments",
+  "title_fr": "Briseur d'enchantements"
+ },
+ "f1_sunwisp": {
+  "name_en": "Sun Wisp",
+  "name_fr": "Feu follet solaire",
+  "title_en": "Bright spark of insight",
+  "title_fr": "Étincelle de clairvoyance"
+ },
+ "f1_support": {
+  "name_en": "Suntide Maiden",
+  "name_fr": "Demoiselle de la marée solaire",
+  "title_en": "Healer renewed each dusk",
+  "title_fr": "Guérisseuse renouvelée chaque soir"
+ },
+ "f1_tank": {
+  "name_en": "Silverguard Knight",
+  "name_fr": "Chevalier de la Garde d'argent",
+  "title_en": "Steadfast wall of the guard",
+  "title_fr": "Mur inébranlable de la garde"
+ },
+ "f1_tier2general": {
+  "name_en": "Argeon the Crowned",
+  "name_fr": "Argeon le Couronné",
+  "title_en": "King in his war regalia",
+  "title_fr": "Roi en tenue de guerre"
+ },
+ "f1_warblade": {
+  "name_en": "Warblade",
+  "name_fr": "Lame de guerre",
+  "title_en": "Golem who lifts the line",
+  "title_fr": "Golem qui soutient la ligne"
+ },
+ "f1_windbladecommander": {
+  "name_en": "Second Sun",
+  "name_fr": "Second Soleil",
+  "title_en": "Blazing blade of zeal",
+  "title_fr": "Lame flamboyante du zèle"
+ },
+ "f1_xylestormblade": {
+  "name_en": "Xyla Brightgale",
+  "name_fr": "Xyla Brightgale",
+  "title_en": "Leaping blade of the gale",
+  "title_fr": "Lame bondissante de la bourrasque"
+ },
+ "f2_3rdgeneral": {
+  "name_en": "Shidai Stormblossom",
+  "name_fr": "Shidai Stormblossom",
+  "title_en": "Spellsword of blossom storms",
+  "title_fr": "Bretteuse de la tempête fleurie"
+ },
+ "f2_ace": {
+  "name_en": "Ace",
+  "name_fr": "Ace",
+  "title_en": "Little sharpshooter pet",
+  "title_fr": "Petit compagnon tireur"
+ },
+ "f2_altgeneral": {
+  "name_en": "Reva Eventide",
+  "name_fr": "Reva Eventide",
+  "title_en": "Huntress of the twilight hour",
+  "title_fr": "Chasseresse de l'heure du soir"
+ },
+ "f2_altgeneraltier2": {
+  "name_en": "Reva of the Spirit Dragon",
+  "name_fr": "Reva du Dragon-Esprit",
+  "title_en": "Huntress bound to a dragon",
+  "title_fr": "Chasseresse liée à un dragon"
+ },
+ "f2_buildcommon": {
+  "name_en": "Manakite Drifter",
+  "name_fr": "Cerf-volant de mana",
+  "title_en": "Paper wing of stored power",
+  "title_fr": "Papier ailé gorgé de mana"
+ },
+ "f2_buildlegendary": {
+  "name_en": "Penumbraxx",
+  "name_fr": "Penumbraxx",
+  "title_en": "Shrine that strikes from behind",
+  "title_fr": "Sanctuaire qui frappe en traître"
+ },
+ "f2_buildminion": {
+  "name_en": "Bamboo Frame",
+  "name_fr": "Charpente de bambou",
+  "title_en": "Shrine still being raised",
+  "title_fr": "Sanctuaire encore en chantier"
+ },
+ "f2_caligrapher": {
+  "name_en": "Calligrapher",
+  "name_fr": "Calligraphe",
+  "title_en": "Brush that writes in spells",
+  "title_fr": "Pinceau qui écrit en sortilèges"
+ },
+ "f2_caster": {
+  "name_en": "Heartseeker",
+  "name_fr": "Cherche-Cœur",
+  "title_en": "Seeker of distant hearts",
+  "title_fr": "Traqueur des cœurs lointains"
+ },
+ "f2_chakriavatar": {
+  "name_en": "Chakri Avatar",
+  "name_fr": "Avatar chakri",
+  "title_en": "Spirit grown by every spell",
+  "title_fr": "Esprit nourri par chaque sort"
+ },
+ "f2_deathphantom": {
+  "name_en": "Celestial Phantom",
+  "name_fr": "Fantôme céleste",
+  "title_en": "Ghost whose touch is final",
+  "title_fr": "Spectre au toucher fatal"
+ },
+ "f2_demononi": {
+  "name_en": "Mind-Cage Oni",
+  "name_fr": "Oni Cage-Esprit",
+  "title_en": "Thief of the enemy's spells",
+  "title_fr": "Voleur des sorts ennemis"
+ },
+ "f2_eclipseasura": {
+  "name_en": "Coalfist",
+  "name_fr": "Poing-de-Charbon",
+  "title_en": "Ember-knuckled brawler",
+  "title_fr": "Bagarreur aux poings de braise"
+ },
+ "f2_eternitypainter": {
+  "name_en": "Eternity Painter",
+  "name_fr": "Peintre de l'éternité",
+  "title_en": "Artist who paints foes harmless",
+  "title_fr": "Artiste qui peint l'ennemi inoffensif"
+ },
+ "f2_firewyrm": {
+  "name_en": "Flamewreath",
+  "name_fr": "Couronne-de-Flammes",
+  "title_en": "Serpent of wandering fire",
+  "title_fr": "Serpent de feu errant"
+ },
+ "f2_flareslinger": {
+  "name_en": "Xenkai Cannoneer",
+  "name_fr": "Canonnier xenkai",
+  "title_en": "Master of the swift volley",
+  "title_fr": "Maître de la salve rapide"
+ },
+ "f2_general": {
+  "name_en": "Kaleos Xaan",
+  "name_fr": "Kaleos Xaan",
+  "title_en": "Shadow who steps between places",
+  "title_fr": "Ombre qui franchit l'espace"
+ },
+ "f2_geomancer": {
+  "name_en": "Geomancer",
+  "name_fr": "Géomancien",
+  "title_en": "Caller of the phoenix flame",
+  "title_fr": "Invocateur du feu du phénix"
+ },
+ "f2_godpalmblacktiger": {
+  "name_en": "Wildfire Tenketsu",
+  "name_fr": "Tenketsu Feu-Sauvage",
+  "title_en": "Fighter of the eight gates",
+  "title_fr": "Combattant des huit portes"
+ },
+ "f2_grandmasterzendo": {
+  "name_en": "Grandmaster Zendo",
+  "name_fr": "Grand maître Zendo",
+  "title_en": "Mind that moves the enemy",
+  "title_fr": "Esprit qui meut l'ennemi"
+ },
+ "f2_hammonnladeseeker": {
+  "name_en": "Hamon Bladeseeker",
+  "name_fr": "Hamon Bladeseeker",
+  "title_en": "Blade that wounds its master",
+  "title_fr": "Lame qui blesse son maître"
+ },
+ "f2_heartofthesonghai": {
+  "name_en": "Hideatsu the Ebon Ox",
+  "name_fr": "Hideatsu le Bœuf d'ébène",
+  "title_en": "Keeper of many trials",
+  "title_fr": "Gardien des mille épreuves"
+ },
+ "f2_katara": {
+  "name_en": "Kirasa",
+  "name_fr": "Kirasa",
+  "title_en": "Knife in the quiet hour",
+  "title_fr": "Couteau de l'heure muette"
+ },
+ "f2_keshraifanblade": {
+  "name_en": "Keshrai Fanblade",
+  "name_fr": "Lame-Éventail keshrai",
+  "title_en": "Fan that stifles the spells",
+  "title_fr": "Éventail qui étouffe les sorts"
+ },
+ "f2_kibeholder": {
+  "name_en": "Ki Seer",
+  "name_fr": "Voyant du ki",
+  "title_en": "Gaze that pins the foe",
+  "title_fr": "Regard qui cloue l'ennemi"
+ },
+ "f2_kindling": {
+  "name_en": "Kindling",
+  "name_fr": "Brindille",
+  "title_en": "Spark that feeds the casters",
+  "title_fr": "Étincelle qui nourrit les mages"
+ },
+ "f2_lanternfox": {
+  "name_en": "Lantern Fox",
+  "name_fr": "Renard-Lanterne",
+  "title_en": "Fox who burns when struck",
+  "title_fr": "Renard qui s'embrase aux coups"
+ },
+ "f2_mage4winds": {
+  "name_en": "Four Winds Magi",
+  "name_fr": "Mage des Quatre Vents",
+  "title_en": "Voice of the balanced winds",
+  "title_fr": "Voix des vents équilibrés"
+ },
+ "f2_masteroftaikwai": {
+  "name_en": "Mizuchi",
+  "name_fr": "Mizuchi",
+  "title_en": "River dragon of the shrine",
+  "title_fr": "Dragon fluvial du sanctuaire"
+ },
+ "f2_mech": {
+  "name_en": "Dusk Rigger",
+  "name_fr": "Gréeur du crépuscule",
+  "title_en": "Tinker of unseen strikes",
+  "title_fr": "Bricoleur à la frappe invisible"
+ },
+ "f2_melee": {
+  "name_en": "Kaido Assassin",
+  "name_fr": "Assassin kaido",
+  "title_en": "Silent blade from behind",
+  "title_fr": "Lame muette dans le dos"
+ },
+ "f2_ogremonk02": {
+  "name_en": "Jade Monk",
+  "name_fr": "Moine de jade",
+  "title_en": "Ogre who answers pain",
+  "title_fr": "Ogre qui rend la douleur"
+ },
+ "f2_onnabugeisha": {
+  "name_en": "Suzumebachi",
+  "name_fr": "Suzumebachi",
+  "title_en": "Hornet warrior of the court",
+  "title_fr": "Guerrière-frelon de la cour"
+ },
+ "f2_onyxjaguar": {
+  "name_en": "Onyx Jaguar",
+  "name_fr": "Jaguar d'onyx",
+  "title_en": "Hunter hardened by motion",
+  "title_fr": "Fauve endurci par le mouvement"
+ },
+ "f2_orizuru": {
+  "name_en": "Orizuru",
+  "name_fr": "Orizuru",
+  "title_en": "Folded crane of the winds",
+  "title_fr": "Grue pliée des vents"
+ },
+ "f2_pandabear": {
+  "name_en": "Ironhide Panda",
+  "name_fr": "Panda cuirassé",
+  "title_en": "Old guard of the temple",
+  "title_fr": "Vieille garde du temple"
+ },
+ "f2_pandabear02": {
+  "name_en": "Battle Panddo",
+  "name_fr": "Panddo de combat",
+  "title_en": "Panda who hits back",
+  "title_fr": "Panda qui rend les coups"
+ },
+ "f2_panddo": {
+  "name_en": "Panddo",
+  "name_fr": "Panddo",
+  "title_en": "Harmless ball of fluff",
+  "title_fr": "Boule de poils inoffensive"
+ },
+ "f2_paperdropper": {
+  "name_en": "Bakezori",
+  "name_fr": "Bakezori",
+  "title_en": "Sandal spirit of luck",
+  "title_fr": "Esprit-sandale de fortune"
+ },
+ "f2_ranged": {
+  "name_en": "Nightstring",
+  "name_fr": "Corde-de-Nuit",
+  "title_en": "Archer of the long shadow",
+  "title_fr": "Archer de l'ombre longue"
+ },
+ "f2_seenoevil": {
+  "name_en": "Kaido Expert",
+  "name_fr": "Expert kaido",
+  "title_en": "Teacher of the back strike",
+  "title_fr": "Maître du coup sournois"
+ },
+ "f2_sekitori": {
+  "name_en": "Hundred-Handed Rakushi",
+  "name_fr": "Rakushi aux cent mains",
+  "title_en": "Wrestler of the hidden trap",
+  "title_fr": "Lutteur du piège caché"
+ },
+ "f2_sepukku": {
+  "name_en": "Whiplash",
+  "name_fr": "Coup-de-Fouet",
+  "title_en": "Lash that stings the foe",
+  "title_fr": "Fouet qui cingle l'ennemi"
+ },
+ "f2_shidaimk2": {
+  "name_en": "Shidai of the Crimson Bloom",
+  "name_fr": "Shidai de la Floraison pourpre",
+  "title_en": "Spellsword in ceremonial armor",
+  "title_fr": "Bretteuse en armure d'apparat"
+ },
+ "f2_sister": {
+  "name_en": "Storm Sister Alkyone",
+  "name_fr": "Sœur des tempêtes Alkyone",
+  "title_en": "Oracle of the sharpened spell",
+  "title_fr": "Oracle du sort aiguisé"
+ },
+ "f2_songhaisentinel": {
+  "name_en": "Watchful Sentinel",
+  "name_fr": "Sentinelle vigilante",
+  "title_en": "Statue waiting for its cue",
+  "title_fr": "Statue qui guette son heure"
+ },
+ "f2_sparrowhawk": {
+  "name_en": "Sparrowhawk",
+  "name_fr": "Épervier",
+  "title_en": "Messenger of the mist dragon",
+  "title_fr": "Messager du dragon des brumes"
+ },
+ "f2_special": {
+  "name_en": "Tusk Boar",
+  "name_fr": "Sanglier à défenses",
+  "title_en": "Charging beast that retreats",
+  "title_fr": "Bête qui charge puis recule"
+ },
+ "f2_spellthief": {
+  "name_en": "Scroll Bandit",
+  "name_fr": "Bandit des parchemins",
+  "title_en": "Thief of hidden scrolls",
+  "title_fr": "Voleur de rouleaux cachés"
+ },
+ "f2_stormkage": {
+  "name_en": "Storm Kage",
+  "name_fr": "Kage des tempêtes",
+  "title_en": "Shadow who calls lightning",
+  "title_fr": "Ombre qui appelle la foudre"
+ },
+ "f2_supekuta": {
+  "name_en": "Massacre Artist",
+  "name_fr": "Artiste du massacre",
+  "title_en": "Masked spectre of the duel",
+  "title_fr": "Spectre masqué du duel"
+ },
+ "f2_support": {
+  "name_en": "Scarlet Viper",
+  "name_fr": "Vipère écarlate",
+  "title_en": "Winged serpent of ambush",
+  "title_fr": "Serpent ailé de l'embuscade"
+ },
+ "f2_synergyunit": {
+  "name_en": "Second-sword Sarugi",
+  "name_fr": "Sarugi Seconde-Lame",
+  "title_en": "Monkey master of light spells",
+  "title_fr": "Maître singe des sorts légers"
+ },
+ "f2_tank": {
+  "name_en": "Gore Horn",
+  "name_fr": "Corne-Sanglante",
+  "title_en": "Horned brute of sly charges",
+  "title_fr": "Brute cornue aux charges sournoises"
+ },
+ "f2_tier2general": {
+  "name_en": "Kaleos of the Twilight Mist",
+  "name_fr": "Kaleos de la Brume du soir",
+  "title_en": "Twin scythes in ornate armor",
+  "title_fr": "Faux jumelles en armure ornée"
+ },
+ "f2_twilightfox": {
+  "name_en": "Twilight Fox",
+  "name_fr": "Renard crépusculaire",
+  "title_en": "Trickster who drags foes",
+  "title_fr": "Farceur qui entraîne l'ennemi"
+ },
+ "f2_xho": {
+  "name_en": "Xho",
+  "name_fr": "Xho",
+  "title_en": "Small keeper of scrolls",
+  "title_fr": "Petit gardien des parchemins"
+ },
+ "f3_3rdgeneral": {
+  "name_en": "Ciphyron Ascendant",
+  "name_fr": "Ciphyron Ascendant",
+  "title_en": "Construct who saps the will",
+  "title_fr": "Automate qui sape la volonté"
+ },
+ "f3_allomancer": {
+  "name_en": "Glyphwright",
+  "name_fr": "Glyphiste",
+  "title_en": "Mage who leaves a monument",
+  "title_fr": "Mage qui laisse un monument"
+ },
+ "f3_altgeneral": {
+  "name_en": "Scioness Sajj",
+  "name_fr": "Scioness Sajj",
+  "title_en": "Champion of the twin strike",
+  "title_fr": "Championne du double coup"
+ },
+ "f3_altgeneraltier2": {
+  "name_en": "Sajj of the Living Shield",
+  "name_fr": "Sajj au Bouclier vivant",
+  "title_en": "Duelist in a sandshield",
+  "title_fr": "Duelliste au bouclier de sable"
+ },
+ "f3_anubis": {
+  "name_en": "Oserix",
+  "name_fr": "Oserix",
+  "title_en": "Winged lord of the tomb",
+  "title_fr": "Seigneur ailé du tombeau"
+ },
+ "f3_aymarahealer": {
+  "name_en": "Aymara Healer",
+  "name_fr": "Guérisseur d'Aymara",
+  "title_en": "Mender who punishes the foe",
+  "title_fr": "Soigneur qui punit l'ennemi"
+ },
+ "f3_badlandsscout": {
+  "name_en": "Skyppy",
+  "name_fr": "Skyppy",
+  "title_en": "Scout of the badlands",
+  "title_fr": "Éclaireur des terres arides"
+ },
+ "f3_bobble": {
+  "name_en": "Sandswirl Reader",
+  "name_fr": "Lecteur de Tourbisable",
+  "title_en": "Diviner of drifting sands",
+  "title_fr": "Devin des sables mouvants"
+ },
+ "f3_buildcommon": {
+  "name_en": "Barren Shrike",
+  "name_fr": "Pie-grièche des landes",
+  "title_en": "Blasting bird of the waste",
+  "title_fr": "Oiseau foudroyant du désert"
+ },
+ "f3_buildminion": {
+  "name_en": "Sandstone Footing",
+  "name_fr": "Fondation de grès",
+  "title_en": "Unfinished spire of the dunes",
+  "title_fr": "Flèche des dunes inachevée"
+ },
+ "f3_ciphyronmk2": {
+  "name_en": "Ciphyron the Gilded Mind",
+  "name_fr": "Ciphyron l'Esprit doré",
+  "title_en": "Construct in gleaming brass",
+  "title_fr": "Automate de laiton étincelant"
+ },
+ "f3_curseddervish": {
+  "name_en": "Dustdrinker",
+  "name_fr": "Buveur de poussière",
+  "title_en": "Thirsting spirit of dry winds",
+  "title_fr": "Esprit assoiffé des vents secs"
+ },
+ "f3_deathobelysk": {
+  "name_en": "Soulburn Obelysk",
+  "name_fr": "Obélisque brûle-âme",
+  "title_en": "Stone that burns attackers",
+  "title_fr": "Pierre qui brûle ses agresseurs"
+ },
+ "f3_dervish": {
+  "name_en": "Wind Dervish",
+  "name_fr": "Derviche du vent",
+  "title_en": "Fleeting spirit of the gale",
+  "title_fr": "Esprit fugace de la bourrasque"
+ },
+ "f3_desertspirit": {
+  "name_en": "Wasteland Wraith",
+  "name_fr": "Spectre des terres désolées",
+  "title_en": "Ghost that clears the field",
+  "title_fr": "Fantôme qui vide le champ"
+ },
+ "f3_dreamshaper": {
+  "name_en": "Dreamshaper",
+  "name_fr": "Façonneur de rêves",
+  "title_en": "Golem of shared visions",
+  "title_fr": "Golem des visions partagées"
+ },
+ "f3_dunecaster": {
+  "name_en": "Orb Weaver",
+  "name_fr": "Tisseur d'orbes",
+  "title_en": "Dervish who weaves a twin",
+  "title_fr": "Derviche qui tisse un double"
+ },
+ "f3_duskweaver": {
+  "name_en": "Duskweaver",
+  "name_fr": "Tisse-Crépuscule",
+  "title_en": "Spirit carrying a wish",
+  "title_fr": "Esprit porteur d'un vœu"
+ },
+ "f3_endlessobelysk": {
+  "name_en": "Simulacra Obelysk",
+  "name_fr": "Obélisque simulacre",
+  "title_en": "Monument that builds itself",
+  "title_fr": "Monument qui se bâtit seul"
+ },
+ "f3_eurus": {
+  "name_en": "Gust",
+  "name_fr": "Rafale",
+  "title_en": "Wind that calls dervishes",
+  "title_fr": "Vent qui appelle les derviches"
+ },
+ "f3_falcius": {
+  "name_en": "Falcius",
+  "name_fr": "Falcius",
+  "title_en": "Falcon who shields the lord",
+  "title_fr": "Faucon qui protège le seigneur"
+ },
+ "f3_general": {
+  "name_en": "Zirix Starstrider",
+  "name_fr": "Zirix Starstrider",
+  "title_en": "Stargazing lord of the sands",
+  "title_fr": "Seigneur stellaire des sables"
+ },
+ "f3_glassmirage": {
+  "name_en": "Mirage Master",
+  "name_fr": "Maître des mirages",
+  "title_en": "Shapeshifter of glass",
+  "title_fr": "Métamorphe de verre"
+ },
+ "f3_grandmasternoshrak": {
+  "name_en": "Grandmaster Nosh-Rak",
+  "name_fr": "Grand maître Nosh-Rak",
+  "title_en": "Winged doom of generals",
+  "title_fr": "Fléau ailé des généraux"
+ },
+ "f3_incinera": {
+  "name_en": "Incinera",
+  "name_fr": "Incinera",
+  "title_en": "Flame who speeds the march",
+  "title_fr": "Flamme qui presse la marche"
+ },
+ "f3_insightcaster": {
+  "name_en": "Fate Watcher",
+  "name_fr": "Guetteur du destin",
+  "title_en": "Seer who learns from foes",
+  "title_fr": "Voyant qui apprend de l'ennemi"
+ },
+ "f3_irondervish": {
+  "name_en": "Iron Dervish",
+  "name_fr": "Derviche de fer",
+  "title_en": "Small spinning iron guard",
+  "title_fr": "Petit gardien de fer tournoyant"
+ },
+ "f3_ishtarhunter": {
+  "name_en": "Atom Klinger",
+  "name_fr": "Atom Klinger",
+  "title_en": "Hunter who feeds on relics",
+  "title_fr": "Chasseur nourri de reliques"
+ },
+ "f3_keeperofages": {
+  "name_en": "Notion of Starless Eternity",
+  "name_fr": "Notion de l'éternité sans étoiles",
+  "title_en": "Thought older than the stars",
+  "title_fr": "Pensée plus ancienne qu'aucun astre"
+ },
+ "f3_lavastormobelysk": {
+  "name_en": "Lavastorm Obelysk",
+  "name_fr": "Obélisque de tempête de lave",
+  "title_en": "Monolith of rolling lava",
+  "title_fr": "Monolithe de la lave déferlante"
+ },
+ "f3_mech": {
+  "name_en": "Silica Weaver",
+  "name_fr": "Tisseur de silice",
+  "title_en": "Glass-spinning engine builder",
+  "title_fr": "Bâtisseur de machines de verre"
+ },
+ "f3_miniscarab": {
+  "name_en": "Scarabyte",
+  "name_fr": "Scarabyte",
+  "title_en": "Tiny swift scarab",
+  "title_fr": "Minuscule scarabée rapide"
+ },
+ "f3_nimbus": {
+  "name_en": "Nimbus",
+  "name_fr": "Nimbus",
+  "title_en": "Storm cloud that raises stones",
+  "title_fr": "Nuée qui dresse des pierres"
+ },
+ "f3_obelyskduskwind": {
+  "name_en": "Windstorm Obelysk",
+  "name_fr": "Obélisque de la tempête",
+  "title_en": "Stone that steels the dervishes",
+  "title_fr": "Pierre qui endurcit les derviches"
+ },
+ "f3_obelyskgoldenflame": {
+  "name_en": "Fireblaze Obelysk",
+  "name_fr": "Obélisque flamboyant",
+  "title_en": "Stone that sharpens the dervishes",
+  "title_fr": "Pierre qui aiguise les derviches"
+ },
+ "f3_obelyskredsand": {
+  "name_en": "Ethereal Obelysk",
+  "name_fr": "Obélisque éthéré",
+  "title_en": "Gate for the dune spirits",
+  "title_fr": "Porte des esprits des dunes"
+ },
+ "f3_onyxpantheran": {
+  "name_en": "Pantheran",
+  "name_fr": "Panthéran",
+  "title_en": "Great cat of the wishes",
+  "title_fr": "Grand félin des vœux"
+ },
+ "f3_orbweaver": {
+  "name_en": "Dunecaster",
+  "name_fr": "Lanceur de dunes",
+  "title_en": "Binder of the dervishes",
+  "title_fr": "Lieur des derviches"
+ },
+ "f3_palacetrinketeer": {
+  "name_en": "Imperial Mechanyst",
+  "name_fr": "Mécaniste impérial",
+  "title_en": "Restorer of worn relics",
+  "title_fr": "Restaurateur des reliques usées"
+ },
+ "f3_pax": {
+  "name_en": "Pax",
+  "name_fr": "Pax",
+  "title_en": "Small herald of dervishes",
+  "title_fr": "Petit héraut des derviches"
+ },
+ "f3_plague_totem": {
+  "name_en": "Bloodfire Totem",
+  "name_fr": "Totem de feu de sang",
+  "title_en": "Cursed pillar of the sands",
+  "title_fr": "Pilier maudit des sables"
+ },
+ "f3_pyromancer": {
+  "name_en": "Pyromancer",
+  "name_fr": "Pyromancien",
+  "title_en": "Caster of the blazing line",
+  "title_fr": "Lanceur de la ligne ardente"
+ },
+ "f3_rae": {
+  "name_en": "Rae",
+  "name_fr": "Rae",
+  "title_en": "Little breaker of spells",
+  "title_fr": "Petit briseur de sorts"
+ },
+ "f3_rehorah": {
+  "name_en": "Khanuum-ka",
+  "name_fr": "Khanuum-ka",
+  "title_en": "Winged dervish reborn",
+  "title_fr": "Derviche ailé renaissant"
+ },
+ "f3_sakkak": {
+  "name_en": "Fifth Canopic",
+  "name_fr": "Cinquième Canope",
+  "title_en": "Jar that seals the blood",
+  "title_fr": "Vase qui scelle le sang"
+ },
+ "f3_sandhowler": {
+  "name_en": "Sand Howler",
+  "name_fr": "Hurleur des sables",
+  "title_en": "Dervish untouched by spells",
+  "title_fr": "Derviche insensible aux sorts"
+ },
+ "f3_scarabtera": {
+  "name_en": "Swarmking Scarab",
+  "name_fr": "Scarabée roi de l'essaim",
+  "title_en": "Monarch of the blasting swarm",
+  "title_fr": "Monarque de l'essaim foudroyant"
+ },
+ "f3_sinergyunit": {
+  "name_en": "Grapnel Paradigm",
+  "name_fr": "Paradigme du grappin",
+  "title_en": "Hook that seizes the weak",
+  "title_fr": "Crochet qui saisit les faibles"
+ },
+ "f3_sirocco": {
+  "name_en": "Sirocco",
+  "name_fr": "Sirocco",
+  "title_en": "Golem of the hot wind",
+  "title_fr": "Golem du vent brûlant"
+ },
+ "f3_sister": {
+  "name_en": "Sand Sister Saon",
+  "name_fr": "Sœur des sables Saon",
+  "title_en": "Oracle who arms her lord",
+  "title_fr": "Oracle qui arme son seigneur"
+ },
+ "f3_starfirescarab": {
+  "name_en": "Starfire Scarab",
+  "name_fr": "Scarabée de feu stellaire",
+  "title_en": "Beetle of piercing light",
+  "title_fr": "Insecte à la lumière perçante"
+ },
+ "f3_tier2general": {
+  "name_en": "Zirix the Scarred Star",
+  "name_fr": "Zirix l'Étoile balafrée",
+  "title_en": "Lord of the seared mask",
+  "title_fr": "Seigneur au masque brûlé"
+ },
+ "f3_trifectaperfecta": {
+  "name_en": "Trygon Obelysk",
+  "name_fr": "Obélisque trigone",
+  "title_en": "Triple gate of the dervishes",
+  "title_fr": "Triple porte des derviches"
+ },
+ "f3_windgiver": {
+  "name_en": "Orbrider",
+  "name_fr": "Chevaucheur d'orbe",
+  "title_en": "Rider who recalls allies",
+  "title_fr": "Cavalier qui rappelle les alliés"
+ },
+ "f3_windshriek": {
+  "name_en": "Wind Shrike",
+  "name_fr": "Pie-grièche du vent",
+  "title_en": "Swift bird of good tidings",
+  "title_fr": "Oiseau vif des bonnes nouvelles"
+ },
+ "f3_windslicer": {
+  "name_en": "Wind Slicer",
+  "name_fr": "Tranche-Vent",
+  "title_en": "Blade that speeds the builders",
+  "title_fr": "Lame qui presse les bâtisseurs"
+ },
+ "f3_windstriker": {
+  "name_en": "Wind Striker",
+  "name_fr": "Frappe-Vent",
+  "title_en": "Flying golem with a staff",
+  "title_fr": "Golem volant au bâton"
+ },
+ "f3_zephyr": {
+  "name_en": "Zephyr",
+  "name_fr": "Zéphyr",
+  "title_en": "Breeze that stirs the fury",
+  "title_fr": "Brise qui éveille la fureur"
+ },
+ "f3_zirixfestive": {
+  "name_en": "Zirix of the Winter Feast",
+  "name_fr": "Zirix des Fêtes d'hiver",
+  "title_en": "Sand lord wrapped for winter",
+  "title_fr": "Seigneur des sables emmitouflé"
+ },
+ "f3_zodiac": {
+  "name_en": "Astrolabe Warden",
+  "name_fr": "Gardien astrolabe",
+  "title_en": "Brass keeper of the heavens",
+  "title_fr": "Veilleur de laiton des cieux"
+ },
+ "f3_zodiac02": {
+  "name_en": "Portal Guardian",
+  "name_fr": "Gardien du portail",
+  "title_en": "Sentinel grown by each arrival",
+  "title_fr": "Sentinelle grandie par chaque venue"
+ },
+ "f4_3rdgeneral": {
+  "name_en": "Maehv Skinsolder",
+  "name_fr": "Maehv Skinsolder",
+  "title_en": "Flesh-welder of the abyss",
+  "title_fr": "Soudeur de chair de l'abîme"
+ },
+ "f4_abomination": {
+  "name_en": "Abomination",
+  "name_fr": "Abomination",
+  "title_en": "Stitched horror of the deep",
+  "title_fr": "Horreur cousue des profondeurs"
+ },
+ "f4_abyssiansentinel": {
+  "name_en": "Veiled Sentinel",
+  "name_fr": "Sentinelle voilée",
+  "title_en": "Shadow waiting to wake",
+  "title_fr": "Ombre qui attend son réveil"
+ },
+ "f4_altgeneral": {
+  "name_en": "Cassyva Soulreaper",
+  "name_fr": "Cassyva Soulreaper",
+  "title_en": "Mistress of the creeping dark",
+  "title_fr": "Maîtresse des ténèbres rampantes"
+ },
+ "f4_altgeneraltier2": {
+  "name_en": "Cassyva of the Five Fans",
+  "name_fr": "Cassyva des Cinq Éventails",
+  "title_en": "Eldest of the fanblades",
+  "title_fr": "Doyenne des lames-éventails"
+ },
+ "f4_arachne": {
+  "name_en": "Nekomata",
+  "name_fr": "Nekomata",
+  "title_en": "Cat spirit of last wishes",
+  "title_fr": "Esprit félin des derniers vœux"
+ },
+ "f4_arcanedevourer": {
+  "name_en": "Arcane Devourer",
+  "name_fr": "Dévoreur arcanique",
+  "title_en": "Hunger that eases summons",
+  "title_fr": "Faim qui facilite les appels"
+ },
+ "f4_blacksolus": {
+  "name_en": "Black Solus",
+  "name_fr": "Solus noir",
+  "title_en": "Dark star of the wraiths",
+  "title_fr": "Astre sombre des spectres"
+ },
+ "f4_bloodbaronette": {
+  "name_en": "Blood Baronette",
+  "name_fr": "Baronnette de sang",
+  "title_en": "Noble who doubles her thralls",
+  "title_fr": "Noble qui double ses serviteurs"
+ },
+ "f4_bloodmoon": {
+  "name_en": "Bloodtide Priestess",
+  "name_fr": "Prêtresse de la marée de sang",
+  "title_en": "Voice of the red moon",
+  "title_fr": "Voix de la lune rouge"
+ },
+ "f4_buildcommon": {
+  "name_en": "Void Talon",
+  "name_fr": "Serre du néant",
+  "title_en": "Claw risen from the void",
+  "title_fr": "Griffe surgie du néant"
+ },
+ "f4_buildlegendary": {
+  "name_en": "Gate to the Undervault",
+  "name_fr": "Porte du Sous-Caveau",
+  "title_en": "Unbreakable door to the demons",
+  "title_fr": "Seuil inviolable des démons"
+ },
+ "f4_buildminion": {
+  "name_en": "Bone Scaffold",
+  "name_fr": "Échafaudage d'os",
+  "title_en": "Dark work still rising",
+  "title_fr": "Ouvrage obscur en chantier"
+ },
+ "f4_crawler": {
+  "name_en": "Abyssal Crawler",
+  "name_fr": "Rampant abyssal",
+  "title_en": "Spreader of the creeping dark",
+  "title_fr": "Semeur des ténèbres rampantes"
+ },
+ "f4_creepmangler": {
+  "name_en": "Nightshroud",
+  "name_fr": "Linceul-de-Nuit",
+  "title_en": "Caster who drains the foe",
+  "title_fr": "Mage qui draine l'ennemi"
+ },
+ "f4_creepydemon": {
+  "name_en": "Abyssal Tormentor",
+  "name_fr": "Tourmenteur abyssal",
+  "title_en": "Lord of the living shadow",
+  "title_fr": "Seigneur de l'ombre vivante"
+ },
+ "f4_daemondeep": {
+  "name_en": "Deepfire Devourer",
+  "name_fr": "Dévoreur du feu profond",
+  "title_en": "Demon who eats his kin",
+  "title_fr": "Démon qui dévore les siens"
+ },
+ "f4_daemongate": {
+  "name_en": "Vorpal Reaver",
+  "name_fr": "Faucheur vorpal",
+  "title_en": "Demon who releases a swarm",
+  "title_fr": "Démon qui libère une nuée"
+ },
+ "f4_daemonvoid": {
+  "name_en": "Spectral Revenant",
+  "name_fr": "Revenant spectral",
+  "title_en": "Ghost who strikes the lord",
+  "title_fr": "Fantôme qui frappe le seigneur"
+ },
+ "f4_darkspine": {
+  "name_en": "Darkspine Elemental",
+  "name_fr": "Élémentaire Échine-Noire",
+  "title_en": "Spirit that deepens the dark",
+  "title_fr": "Esprit qui épaissit les ténèbres"
+ },
+ "f4_deathknell": {
+  "name_en": "Death Knell",
+  "name_fr": "Glas funèbre",
+  "title_en": "Bell that wakes dead casters",
+  "title_fr": "Cloche des mages ressuscités"
+ },
+ "f4_demonofeternity": {
+  "name_en": "Underlord Xor'Xuul",
+  "name_fr": "Archidémon Xor'Xuul",
+  "title_en": "Undying master of the fallen",
+  "title_fr": "Maître immortel des morts"
+ },
+ "f4_desolater": {
+  "name_en": "Desolator",
+  "name_fr": "Dévastateur",
+  "title_en": "Drinker of the enemy's life",
+  "title_fr": "Buveur de la vie ennemie"
+ },
+ "f4_engulfingshadow": {
+  "name_en": "Shadow Watcher",
+  "name_fr": "Guetteur d'ombre",
+  "title_en": "Shade that feeds on deaths",
+  "title_fr": "Ombre nourrie par les morts"
+ },
+ "f4_fallenaspect": {
+  "name_en": "Hexclaw",
+  "name_fr": "Griffe-Maudite",
+  "title_en": "Curse that outlives its claw",
+  "title_fr": "Malédiction qui lui survit"
+ },
+ "f4_furosa": {
+  "name_en": "Vesperra",
+  "name_fr": "Vesperra",
+  "title_en": "Rallying voice of the wraiths",
+  "title_fr": "Voix qui rallie les spectres"
+ },
+ "f4_general": {
+  "name_en": "Lilithe Blightchaser",
+  "name_fr": "Lilithe Blightchaser",
+  "title_en": "Mother of the shadow host",
+  "title_fr": "Mère de l'armée des ombres"
+ },
+ "f4_gloomchaser": {
+  "name_en": "Gloomchaser",
+  "name_fr": "Chasse-Pénombre",
+  "title_en": "Hunter trailed by a shade",
+  "title_fr": "Chasseur suivi d'une ombre"
+ },
+ "f4_gor": {
+  "name_en": "Gor",
+  "name_fr": "Gor",
+  "title_en": "Stubborn pet of the corners",
+  "title_fr": "Compagnon têtu des recoins"
+ },
+ "f4_grandmastervariax": {
+  "name_en": "Grandmaster Variax",
+  "name_fr": "Grand maître Variax",
+  "title_en": "Master of the great curse",
+  "title_fr": "Maître de la grande malédiction"
+ },
+ "f4_horror": {
+  "name_en": "Horror",
+  "name_fr": "Horreur",
+  "title_en": "Shape of pure dread",
+  "title_fr": "Forme de pure terreur"
+ },
+ "f4_horrorburster": {
+  "name_en": "Horror Burster",
+  "name_fr": "Éclate-Horreur",
+  "title_en": "Carrier of a hidden horror",
+  "title_fr": "Porteur d'une horreur cachée"
+ },
+ "f4_husk": {
+  "name_en": "Husk",
+  "name_fr": "Enveloppe",
+  "title_en": "Hollow body raised again",
+  "title_fr": "Corps creux relevé"
+ },
+ "f4_juggernaut": {
+  "name_en": "Abyssal Juggernaut",
+  "name_fr": "Mastodonte abyssal",
+  "title_en": "Brute fed by dark ground",
+  "title_fr": "Brute nourrie du sol noir"
+ },
+ "f4_klaxon": {
+  "name_en": "Klaxon",
+  "name_fr": "Klaxon",
+  "title_en": "Herald of spreading shadow",
+  "title_fr": "Héraut de l'ombre qui s'étend"
+ },
+ "f4_limbodweller": {
+  "name_en": "Cacophynos",
+  "name_fr": "Cacophynos",
+  "title_en": "Dweller between worlds",
+  "title_fr": "Habitant de l'entre-deux-mondes"
+ },
+ "f4_maehvmk2": {
+  "name_en": "Maehv the Grafted",
+  "name_fr": "Maehv le Greffé",
+  "title_en": "Flesh-welder in bone armor",
+  "title_fr": "Soudeur de chair cuirassé d'os"
+ },
+ "f4_mech": {
+  "name_en": "Nightmare Operant",
+  "name_fr": "Opérant cauchemar",
+  "title_en": "Engine of bad dreams",
+  "title_fr": "Machine des mauvais rêves"
+ },
+ "f4_megafiend": {
+  "name_en": "Xerroloth",
+  "name_fr": "Xerroloth",
+  "title_en": "Demon who mocks spellcasters",
+  "title_fr": "Démon qui raille les mages"
+ },
+ "f4_miniminion": {
+  "name_en": "Gibbet",
+  "name_fr": "Gibet",
+  "title_en": "Little hangman of the abyss",
+  "title_fr": "Petit bourreau de l'abîme"
+ },
+ "f4_mistressofcommands": {
+  "name_en": "Bound Tormentor",
+  "name_fr": "Tourmenteur lié",
+  "title_en": "Shade bound to mimicry",
+  "title_fr": "Ombre liée à l'imitation"
+ },
+ "f4_moonrider": {
+  "name_en": "Moonrider",
+  "name_fr": "Cavalier lunaire",
+  "title_en": "Rider who calls the fiends",
+  "title_fr": "Chevaucheur qui appelle les démons"
+ },
+ "f4_nightfiend": {
+  "name_en": "Night Fiend",
+  "name_fr": "Démon de la nuit",
+  "title_en": "Terror of the dark ground",
+  "title_fr": "Terreur du sol obscur"
+ },
+ "f4_nightsorrow": {
+  "name_en": "Nightsorrow Assassin",
+  "name_fr": "Assassin du Chagrin nocturne",
+  "title_en": "Killer of the weak",
+  "title_fr": "Tueur des faibles"
+ },
+ "f4_nocturn": {
+  "name_en": "Nocturne",
+  "name_fr": "Nocturne",
+  "title_en": "Twin voice of the dark",
+  "title_fr": "Double voix des ténèbres"
+ },
+ "f4_ooz": {
+  "name_en": "Ooz",
+  "name_fr": "Ooz",
+  "title_en": "Spreading puddle of shadow",
+  "title_fr": "Flaque d'ombre envahissante"
+ },
+ "f4_phantasm": {
+  "name_en": "Phantasm",
+  "name_fr": "Fantasme",
+  "title_en": "Spirit that sharpens the hand",
+  "title_fr": "Esprit qui aiguise la main"
+ },
+ "f4_pitstrider": {
+  "name_en": "Chittering Tiller",
+  "name_fr": "Laboureur stridulant",
+  "title_en": "Burrower who drags the lord",
+  "title_fr": "Fouisseur qui entraîne le seigneur"
+ },
+ "f4_plaguedr": {
+  "name_en": "Carrion Collector",
+  "name_fr": "Collecteur de charognes",
+  "title_en": "Plague doctor of the dead",
+  "title_fr": "Médecin de peste des morts"
+ },
+ "f4_reaperninemoons": {
+  "name_en": "Reaper of the Nine Moons",
+  "name_fr": "Faucheur des Neuf Lunes",
+  "title_en": "Winged thief of souls",
+  "title_fr": "Voleur ailé d'âmes"
+ },
+ "f4_remora": {
+  "name_en": "Fiend",
+  "name_fr": "Démon",
+  "title_en": "Lesser demon of the pit",
+  "title_fr": "Créature mineure de la fosse"
+ },
+ "f4_shadowdancer": {
+  "name_en": "Shadowdancer",
+  "name_fr": "Danseuse d'ombre",
+  "title_en": "Graceful taker of last breaths",
+  "title_fr": "Gracieuse voleuse de derniers souffles"
+ },
+ "f4_sinergyunit": {
+  "name_en": "Stygian Observer",
+  "name_fr": "Observateur stygien",
+  "title_en": "Eye that blesses the waiting",
+  "title_fr": "Œil qui bénit l'attente"
+ },
+ "f4_siren": {
+  "name_en": "Blood Siren",
+  "name_fr": "Sirène de sang",
+  "title_en": "Song that weakens the blade",
+  "title_fr": "Chant qui affaiblit la lame"
+ },
+ "f4_sister": {
+  "name_en": "Shadow Sister Kelaino",
+  "name_fr": "Sœur d'ombre Kelaino",
+  "title_en": "Oracle fed by suffering",
+  "title_fr": "Oracle nourri de souffrance"
+ },
+ "f4_skullcaster": {
+  "name_en": "Skullprophet",
+  "name_fr": "Prophète au crâne",
+  "title_en": "Seer who saps the enemy",
+  "title_fr": "Voyant qui affaiblit l'ennemi"
+ },
+ "f4_tier2general": {
+  "name_en": "Lilithe of House Khaleem",
+  "name_fr": "Lilithe de la maison Khaleem",
+  "title_en": "Four centuries of shadow",
+  "title_fr": "Quatre siècles d'ombre"
+ },
+ "f4_underworldbrute": {
+  "name_en": "Bonecrusher",
+  "name_fr": "Broyeur d'os",
+  "title_en": "Brute of rising fury",
+  "title_fr": "Brute à la fureur montante"
+ },
+ "f5_3rdgeneral": {
+  "name_en": "Ragnora the Relentless",
+  "name_fr": "Ragnora l'Implacable",
+  "title_en": "Mother of the ripper brood",
+  "title_fr": "Mère de la couvée vorace"
+ },
+ "f5_altgeneral": {
+  "name_en": "Starhorn the Seeker",
+  "name_fr": "Starhorn le Chercheur",
+  "title_en": "Singer of the dream dance",
+  "title_fr": "Chanteur de la danse onirique"
+ },
+ "f5_altgeneraltier2": {
+  "name_en": "Starhorn the Dreamweaver",
+  "name_fr": "Starhorn le Tisseur de rêves",
+  "title_en": "Cantor of the hidden peak",
+  "title_fr": "Chantre du pic caché"
+ },
+ "f5_ankylos": {
+  "name_en": "Oropsisaur",
+  "name_fr": "Oropsisaure",
+  "title_en": "Armored nurturer of growth",
+  "title_fr": "Gardien cuirassé de la croissance"
+ },
+ "f5_armada": {
+  "name_en": "Armada",
+  "name_fr": "Armada",
+  "title_en": "Living siege of the reef",
+  "title_fr": "Siège vivant du récif"
+ },
+ "f5_brundlbeast": {
+  "name_en": "Haruspex",
+  "name_fr": "Haruspice",
+  "title_en": "Seer who reads wounds",
+  "title_fr": "Devin qui lit les blessures"
+ },
+ "f5_buildcommon": {
+  "name_en": "Biomimetic Hulk",
+  "name_fr": "Colosse biomimétique",
+  "title_en": "Grown shell of a giant",
+  "title_fr": "Carapace d'un géant en croissance"
+ },
+ "f5_buildminion": {
+  "name_en": "Primal Cairn",
+  "name_fr": "Cairn primitif",
+  "title_en": "Wild work still growing",
+  "title_fr": "Ouvrage sauvage en croissance"
+ },
+ "f5_catalystquillbeast": {
+  "name_en": "Catalyst Quillbeast",
+  "name_fr": "Hérisseur catalyseur",
+  "title_en": "Spines that answer magic",
+  "title_fr": "Piquants éveillés par la magie"
+ },
+ "f5_dreadnaught": {
+  "name_en": "Dreadnought",
+  "name_fr": "Cuirassé",
+  "title_en": "Guardian of the clutch",
+  "title_fr": "Gardien de la couvée"
+ },
+ "f5_drogon": {
+  "name_en": "Pyrrhodon",
+  "name_fr": "Pyrrhodon",
+  "title_en": "Fire-throated king lizard",
+  "title_fr": "Roi lézard à gorge ardente"
+ },
+ "f5_earthwalker": {
+  "name_en": "Earth Walker",
+  "name_fr": "Arpenteur de la terre",
+  "title_en": "Patient giant who grows",
+  "title_fr": "Géant patient qui grandit"
+ },
+ "f5_egg": {
+  "name_en": "Chrysalis Egg",
+  "name_fr": "Œuf chrysalide",
+  "title_en": "Shell of a waking brood",
+  "title_fr": "Coquille d'une couvée en éveil"
+ },
+ "f5_firebreather": {
+  "name_en": "Mortar-maw",
+  "name_fr": "Gueule-Mortier",
+  "title_en": "Beast of scattering fire",
+  "title_fr": "Bête aux gerbes de feu"
+ },
+ "f5_flumposaur": {
+  "name_en": "Terradon",
+  "name_fr": "Terradon",
+  "title_en": "Plodding dinosaur of the plains",
+  "title_fr": "Dinosaure lent des plaines"
+ },
+ "f5_general": {
+  "name_en": "Vaath the Immortal",
+  "name_fr": "Vaath l'Immortel",
+  "title_en": "Founder of the amber citadel",
+  "title_fr": "Fondateur de la citadelle d'ambre"
+ },
+ "f5_genesis": {
+  "name_en": "Rizen",
+  "name_fr": "Rizen",
+  "title_en": "Mirror of every newcomer",
+  "title_fr": "Miroir de chaque nouveau venu"
+ },
+ "f5_gibblegup": {
+  "name_en": "Ripper",
+  "name_fr": "Éventreur",
+  "title_en": "Tiny reborn biter",
+  "title_fr": "Petit mordeur renaissant"
+ },
+ "f5_grandmasterkraigon": {
+  "name_en": "Grandmaster Kraigon",
+  "name_fr": "Grand maître Kraigon",
+  "title_en": "Titan who shares his growth",
+  "title_fr": "Titan qui partage sa croissance"
+ },
+ "f5_grimrock": {
+  "name_en": "Grimrock",
+  "name_fr": "Grimrock",
+  "title_en": "Stone hide that keeps growing",
+  "title_fr": "Peau de pierre toujours croissante"
+ },
+ "f5_gro": {
+  "name_en": "Gro",
+  "name_fr": "Gro",
+  "title_en": "Little sprout of a beast",
+  "title_fr": "Petite pousse de bête"
+ },
+ "f5_juggernaut": {
+  "name_en": "Juggernaut",
+  "name_fr": "Juggernaut",
+  "title_en": "Golem who sows its eggs",
+  "title_fr": "Golem qui sème ses œufs"
+ },
+ "f5_kolossus": {
+  "name_en": "Kolossus",
+  "name_fr": "Kolossus",
+  "title_en": "Ever-growing mountain beast",
+  "title_fr": "Bête-montagne qui grandit sans fin"
+ },
+ "f5_kujata": {
+  "name_en": "Kujata",
+  "name_fr": "Kujata",
+  "title_en": "Bull who lightens the call",
+  "title_fr": "Taureau qui allège l'appel"
+ },
+ "f5_lavalasher": {
+  "name_en": "Lavaslasher",
+  "name_fr": "Fouette-Lave",
+  "title_en": "Golem who seeks the duel",
+  "title_fr": "Golem qui cherche le duel"
+ },
+ "f5_magma": {
+  "name_en": "Magma",
+  "name_fr": "Magma",
+  "title_en": "Molten spawn of the peak",
+  "title_fr": "Rejeton en fusion du pic"
+ },
+ "f5_mandrake": {
+  "name_en": "Mandrake",
+  "name_fr": "Mandragore",
+  "title_en": "Root that waits its turn",
+  "title_fr": "Racine qui attend son heure"
+ },
+ "f5_mankatorwarbeast": {
+  "name_en": "Makantor Warbeast",
+  "name_fr": "Bête de guerre makantor",
+  "title_en": "Raging beast of the charge",
+  "title_fr": "Fauve enragé de la charge"
+ },
+ "f5_mech": {
+  "name_en": "Seismoid",
+  "name_fr": "Séismoïde",
+  "title_en": "Tremor engine of knowledge",
+  "title_fr": "Machine sismique du savoir"
+ },
+ "f5_megabrontodon": {
+  "name_en": "Katastrophosaurus",
+  "name_fr": "Katastrophosaure",
+  "title_en": "Titan of the trampling end",
+  "title_fr": "Titan du grand piétinement"
+ },
+ "f5_minibeast": {
+  "name_en": "Warpup",
+  "name_fr": "Warpup",
+  "title_en": "Small furious bundle of war",
+  "title_fr": "Petite boule de rage guerrière"
+ },
+ "f5_molokihuntress": {
+  "name_en": "Moloki Huntress",
+  "name_fr": "Chasseresse moloki",
+  "title_en": "Keeper of endless growth",
+  "title_fr": "Gardienne de la croissance éternelle"
+ },
+ "f5_mythronquest": {
+  "name_en": "Hatefurnace",
+  "name_fr": "Fournaise-de-Haine",
+  "title_en": "Forge of boundless fury",
+  "title_fr": "Forge de la fureur infinie"
+ },
+ "f5_omniseer": {
+  "name_en": "Omniseer",
+  "name_fr": "Omnivoyant",
+  "title_en": "Seer of the flourishing ground",
+  "title_fr": "Voyant du sol florissant"
+ },
+ "f5_orphanoftheaspect": {
+  "name_en": "Beastclad Hunter",
+  "name_fr": "Chasseur vêtu de bêtes",
+  "title_en": "Orphan in a beast's hide",
+  "title_fr": "Orphelin en peau de bête"
+ },
+ "f5_oxalaia": {
+  "name_en": "Krater",
+  "name_fr": "Krater",
+  "title_en": "Hothead who burns everything",
+  "title_fr": "Tête brûlée qui brûle tout"
+ },
+ "f5_primordialgazer": {
+  "name_en": "Primordial Gazer",
+  "name_fr": "Contemplateur primordial",
+  "title_en": "Ancient eye of blessing",
+  "title_fr": "Œil ancien de bénédiction"
+ },
+ "f5_pteryx": {
+  "name_en": "Angered Okkadok",
+  "name_fr": "Okkadok en colère",
+  "title_en": "Winged lizard of rising wrath",
+  "title_fr": "Lézard ailé au courroux montant"
+ },
+ "f5_ragebinder": {
+  "name_en": "Ragebinder",
+  "name_fr": "Lieur de rage",
+  "title_en": "Golem who soothes the lord",
+  "title_fr": "Golem qui apaise le seigneur"
+ },
+ "f5_ragnoramk2": {
+  "name_en": "Ragnora the Unyielding",
+  "name_fr": "Ragnora l'Indomptable",
+  "title_en": "Brood mother in war plate",
+  "title_fr": "Mère de couvée cuirassée"
+ },
+ "f5_rancour": {
+  "name_en": "Rancour",
+  "name_fr": "Rancœur",
+  "title_en": "Beast fed by shared pain",
+  "title_fr": "Bête nourrie de la douleur"
+ },
+ "f5_rex": {
+  "name_en": "Rex",
+  "name_fr": "Rex",
+  "title_en": "Little king who returns",
+  "title_fr": "Petit roi qui revient"
+ },
+ "f5_silitharelder": {
+  "name_en": "Silithar Elder",
+  "name_fr": "Ancien silithar",
+  "title_en": "Patriarch of the endless clutch",
+  "title_fr": "Patriarche de la couvée éternelle"
+ },
+ "f5_silitharveteran": {
+  "name_en": "Veteran Silithar",
+  "name_fr": "Silithar vétéran",
+  "title_en": "Scarred hunter who returns",
+  "title_fr": "Chasseur balafré qui revient"
+ },
+ "f5_silitharyoung": {
+  "name_en": "Young Silithar",
+  "name_fr": "Jeune silithar",
+  "title_en": "Eager hatchling of the pack",
+  "title_fr": "Petit ardent de la meute"
+ },
+ "f5_sinergyunit": {
+  "name_en": "Progenitor",
+  "name_fr": "Progéniteur",
+  "title_en": "Father of many clutches",
+  "title_fr": "Père de nombreuses couvées"
+ },
+ "f5_sister": {
+  "name_en": "Earth Sister Taygete",
+  "name_fr": "Sœur de la terre Taygete",
+  "title_en": "Oracle who returns every blow",
+  "title_fr": "Oracle qui rend chaque coup"
+ },
+ "f5_spiritharvester": {
+  "name_en": "Spirit Harvester",
+  "name_fr": "Moissonneur d'esprits",
+  "title_en": "Reaper of the weak",
+  "title_fr": "Faucheur des faibles"
+ },
+ "f5_support": {
+  "name_en": "Elucidator",
+  "name_fr": "Élucidateur",
+  "title_en": "Zealot who pays in blood",
+  "title_fr": "Fanatique qui paie en sang"
+ },
+ "f5_tank": {
+  "name_en": "Phalanxar",
+  "name_fr": "Phalanxar",
+  "title_en": "Shield wall on legs",
+  "title_fr": "Mur de boucliers sur pattes"
+ },
+ "f5_thraex": {
+  "name_en": "Thraex",
+  "name_fr": "Thraex",
+  "title_en": "Gladiator who rallies the brood",
+  "title_fr": "Gladiateur qui rallie la meute"
+ },
+ "f5_tier2general": {
+  "name_en": "Vaath the Amberhorn",
+  "name_fr": "Vaath Corne-d'Ambre",
+  "title_en": "Builder king in war plate",
+  "title_fr": "Roi bâtisseur en armure"
+ },
+ "f5_unstableflump": {
+  "name_en": "Erratic Raptyr",
+  "name_fr": "Raptyr erratique",
+  "title_en": "Hunter forever reborn",
+  "title_fr": "Chasseur sans cesse renaissant"
+ },
+ "f5_unstableleviathan": {
+  "name_en": "Unstable Leviathan",
+  "name_fr": "Léviathan instable",
+  "title_en": "Wild giant of blind ruin",
+  "title_fr": "Géant sauvage aux ravages aveugles"
+ },
+ "f5_upgradizon": {
+  "name_en": "Gigaloth",
+  "name_fr": "Gigaloth",
+  "title_en": "Titan who empowers the pack",
+  "title_fr": "Titan qui renforce la meute"
+ },
+ "f5_valknu": {
+  "name_en": "Spirit of Valknu",
+  "name_fr": "Esprit de Valknu",
+  "title_en": "Lingering soul of a giant",
+  "title_fr": "Âme errante d'un géant"
+ },
+ "f5_vindicator": {
+  "name_en": "Vindicator",
+  "name_fr": "Vindicateur",
+  "title_en": "Avenger of the foe's insight",
+  "title_fr": "Vengeur du savoir ennemi"
+ },
+ "f5_visionar": {
+  "name_en": "Visionar",
+  "name_fr": "Visionar",
+  "title_en": "Seer grown by all knowledge",
+  "title_fr": "Voyant grandi par tout savoir"
+ },
+ "f5_wildinceptor": {
+  "name_en": "Wild Inceptor",
+  "name_fr": "Incubateur sauvage",
+  "title_en": "Keeper of the hatching",
+  "title_fr": "Gardien de l'éclosion"
+ },
+ "f6_3rdgeneral": {
+  "name_en": "Ilena Cryobyte",
+  "name_fr": "Ilena Cryobyte",
+  "title_en": "Freezing spark of the north",
+  "title_fr": "Étincelle glaçante du nord"
+ },
+ "f6_altgeneral": {
+  "name_en": "Kara Winterblade",
+  "name_fr": "Kara Winterblade",
+  "title_en": "Bearer of the winter blade",
+  "title_fr": "Porteuse de la lame d'hiver"
+ },
+ "f6_altgeneraltier2": {
+  "name_en": "Kara the Secretkeeper",
+  "name_fr": "Kara la Gardienne du secret",
+  "title_en": "Protector of the mythic blade",
+  "title_fr": "Protectrice de la lame mythique"
+ },
+ "f6_arcticrhyno": {
+  "name_en": "Frosthorn Rhyno",
+  "name_fr": "Rhyno Corne-de-Givre",
+  "title_en": "Charger of the ice fields",
+  "title_fr": "Fonceur des champs de glace"
+ },
+ "f6_auroraguardian": {
+  "name_en": "Crystal Arbiter",
+  "name_fr": "Arbitre de cristal",
+  "title_en": "Sentinel of the waiting hour",
+  "title_fr": "Sentinelle de l'heure d'attente"
+ },
+ "f6_blazingspines": {
+  "name_en": "Blazing Spines",
+  "name_fr": "Épines ardentes",
+  "title_en": "Wall of burning thorns",
+  "title_fr": "Mur d'épines brûlantes"
+ },
+ "f6_bloodsurge": {
+  "name_en": "Hydrogarm",
+  "name_fr": "Hydrogarm",
+  "title_en": "Wave that stuns the line",
+  "title_fr": "Vague qui étourdit la ligne"
+ },
+ "f6_bonechillbarrier": {
+  "name_en": "Bonechill Barrier",
+  "name_fr": "Barrière Glace-Os",
+  "title_en": "Wall that numbs attackers",
+  "title_fr": "Mur qui engourdit les assaillants"
+ },
+ "f6_buildcommon": {
+  "name_en": "Protosensor",
+  "name_fr": "Protosenseur",
+  "title_en": "Watcher dropped from the sky",
+  "title_fr": "Guetteur tombé du ciel"
+ },
+ "f6_buildlegendary": {
+  "name_en": "Draugar Eyolith",
+  "name_fr": "Eyolithe draugar",
+  "title_en": "Monolith that slows all",
+  "title_fr": "Monolithe qui ralentit tout"
+ },
+ "f6_buildminion": {
+  "name_en": "Frost Scaffold",
+  "name_fr": "Échafaudage de givre",
+  "title_en": "Icy work still rising",
+  "title_fr": "Ouvrage glacé en chantier"
+ },
+ "f6_bur": {
+  "name_en": "Bur",
+  "name_fr": "Bur",
+  "title_en": "Pet of many forms",
+  "title_fr": "Compagnon aux mille formes"
+ },
+ "f6_circulus": {
+  "name_en": "Circulus",
+  "name_fr": "Circulus",
+  "title_en": "Mage of endless illusions",
+  "title_fr": "Mage aux illusions sans fin"
+ },
+ "f6_crystalbeetle": {
+  "name_en": "Crystal Cloaker",
+  "name_fr": "Voile-de-Cristal",
+  "title_en": "Hidden striker behind the lines",
+  "title_fr": "Frappeur caché derrière les lignes"
+ },
+ "f6_doofybear": {
+  "name_en": "Ursaplomb",
+  "name_fr": "Ursaplomb",
+  "title_en": "Clumsy bear of good will",
+  "title_fr": "Ours maladroit de bonne volonté"
+ },
+ "f6_draugarlord": {
+  "name_en": "Draugar Lord",
+  "name_fr": "Seigneur draugar",
+  "title_en": "King who returns as drake",
+  "title_fr": "Roi qui renaît en dragon"
+ },
+ "f6_eldersaberspine": {
+  "name_en": "Saberspine Alpha",
+  "name_fr": "Alpha Échine-Sabre",
+  "title_en": "Leader of the fanged pack",
+  "title_fr": "Chef de meute aux crocs"
+ },
+ "f6_elklodon": {
+  "name_en": "Meltwater Moose",
+  "name_fr": "Élan des eaux de fonte",
+  "title_en": "Slow giant of the thaw",
+  "title_fr": "Géant lent du dégel"
+ },
+ "f6_evilcrystalwisp": {
+  "name_en": "Malicious Wisp",
+  "name_fr": "Feu follet malveillant",
+  "title_en": "Thief of borrowed power",
+  "title_fr": "Voleur de puissance empruntée"
+ },
+ "f6_explodingwall": {
+  "name_en": "Luminous Charge",
+  "name_fr": "Charge lumineuse",
+  "title_en": "Wall that bursts in light",
+  "title_fr": "Mur qui éclate en lumière"
+ },
+ "f6_faiefestive": {
+  "name_en": "Faie of the Frost Lanterns",
+  "name_fr": "Faie des Lanternes de givre",
+  "title_en": "Rider in holiday furs",
+  "title_fr": "Cavalière en fourrures de fête"
+ },
+ "f6_fenrirwarmaster": {
+  "name_en": "Fenrir Warmaster",
+  "name_fr": "Chef de guerre Fenrir",
+  "title_en": "Wolf with a ghostly pack",
+  "title_fr": "Loup à la meute spectrale"
+ },
+ "f6_fenrirwerewolf": {
+  "name_en": "Fenrir Berserker",
+  "name_fr": "Berserker Fenrir",
+  "title_en": "Fury that wakes the warlord",
+  "title_fr": "Furie qui réveille le chef"
+ },
+ "f6_freeblade": {
+  "name_en": "Freeblade",
+  "name_fr": "Lame-Libre",
+  "title_en": "Mercenary who swaps places",
+  "title_fr": "Mercenaire qui change de place"
+ },
+ "f6_frostbitehawker": {
+  "name_en": "Denadoro",
+  "name_fr": "Denadoro",
+  "title_en": "Guide of the silent advance",
+  "title_fr": "Guide de l'avancée silencieuse"
+ },
+ "f6_frostdrake": {
+  "name_en": "Ice Drake",
+  "name_fr": "Dragonnet de glace",
+  "title_en": "Frozen wyrm of the north",
+  "title_fr": "Vouivre gelée du nord"
+ },
+ "f6_frostiva": {
+  "name_en": "Frostiva",
+  "name_fr": "Frostiva",
+  "title_en": "Queen of the night howlers",
+  "title_fr": "Reine des hurleurs nocturnes"
+ },
+ "f6_general": {
+  "name_en": "Faie Bloodwing",
+  "name_fr": "Faie Bloodwing",
+  "title_en": "First rider of the hawkwolf",
+  "title_fr": "Première cavalière du loup-faucon"
+ },
+ "f6_ghostseraphim": {
+  "name_en": "Ghost Seraphim",
+  "name_fr": "Séraphin fantôme",
+  "title_en": "Angel of the eased spell",
+  "title_fr": "Ange du sort allégé"
+ },
+ "f6_grandmasterembla": {
+  "name_en": "Grandmaster Embla",
+  "name_fr": "Grande maîtresse Embla",
+  "title_en": "Mistress of the ice prison",
+  "title_fr": "Maîtresse des prisons de glace"
+ },
+ "f6_gravitywell": {
+  "name_en": "Gravity Well",
+  "name_fr": "Puits de gravité",
+  "title_en": "Pull of the frozen deep",
+  "title_fr": "Attraction des profondeurs gelées"
+ },
+ "f6_greatwhitenorth": {
+  "name_en": "Moonlit Basilysk",
+  "name_fr": "Basilysk lunaire",
+  "title_en": "Serpent that feeds on spells",
+  "title_fr": "Serpent qui dévore les sorts"
+ },
+ "f6_huldra": {
+  "name_en": "Huldra",
+  "name_fr": "Huldra",
+  "title_en": "Forest spirit who hastens",
+  "title_fr": "Esprit des bois qui presse"
+ },
+ "f6_icedryad": {
+  "name_en": "Iceblade Dryad",
+  "name_fr": "Dryade Lame-de-Glace",
+  "title_en": "Spirit who gives wings",
+  "title_fr": "Esprit qui donne des ailes"
+ },
+ "f6_icehornet": {
+  "name_en": "Shivers",
+  "name_fr": "Frissons",
+  "title_en": "Hornet who steals warmth",
+  "title_fr": "Frelon qui vole la chaleur"
+ },
+ "f6_icy": {
+  "name_en": "Icy",
+  "name_fr": "Glaçon",
+  "title_en": "Little freezer of foes",
+  "title_fr": "Petit glaceur d'ennemis"
+ },
+ "f6_ilenamk2": {
+  "name_en": "Ilena the Glacial Spark",
+  "name_fr": "Ilena l'Étincelle glaciale",
+  "title_en": "Frost tinker in crystal armor",
+  "title_fr": "Artificière en armure de cristal"
+ },
+ "f6_justice": {
+  "name_en": "Hearth-Sister",
+  "name_fr": "Sœur du foyer",
+  "title_en": "Keeper who trades places",
+  "title_fr": "Gardienne qui échange les places"
+ },
+ "f6_kindredhunter": {
+  "name_en": "Kindred Hunter",
+  "name_fr": "Chasseur fraternel",
+  "title_en": "Hunter with a howling friend",
+  "title_fr": "Chasseur au compagnon hurlant"
+ },
+ "f6_mech": {
+  "name_en": "Echo Deliverant",
+  "name_fr": "Délivreur d'écho",
+  "title_en": "Engine that doubles engines",
+  "title_fr": "Machine qui double les machines"
+ },
+ "f6_minitreant": {
+  "name_en": "Treant",
+  "name_fr": "Tréant",
+  "title_en": "Small walking sapling",
+  "title_fr": "Petit arbre marcheur"
+ },
+ "f6_motherofdrakes": {
+  "name_en": "Drake Dowager",
+  "name_fr": "Douairière des dragonnets",
+  "title_en": "Matriarch of the drake brood",
+  "title_fr": "Matriarche de la couvée ailée"
+ },
+ "f6_myriad": {
+  "name_en": "Myriad",
+  "name_fr": "Myriade",
+  "title_en": "Builder of sudden walls",
+  "title_fr": "Bâtisseur de murs soudains"
+ },
+ "f6_mythronquest": {
+  "name_en": "Oak in the Nemeton",
+  "name_fr": "Chêne du Nemeton",
+  "title_en": "Sacred tree of the grove",
+  "title_fr": "Arbre sacré du bosquet"
+ },
+ "f6_perfectreflection": {
+  "name_en": "Matron Elveiti",
+  "name_fr": "Matrone Elveiti",
+  "title_en": "Mirror that guards the lord",
+  "title_fr": "Miroir qui garde le seigneur"
+ },
+ "f6_ravager": {
+  "name_en": "Fox Ravager",
+  "name_fr": "Renard ravageur",
+  "title_en": "Wild hunter of the raid",
+  "title_fr": "Fauve sauvage du raid"
+ },
+ "f6_seismicelemental": {
+  "name_en": "Seismic Elemental",
+  "name_fr": "Élémentaire sismique",
+  "title_en": "Living tremor of the ice",
+  "title_fr": "Secousse vivante de la glace"
+ },
+ "f6_sentinel": {
+  "name_en": "Razorback",
+  "name_fr": "Dos-Rasoir",
+  "title_en": "Beast who rouses the pack",
+  "title_fr": "Bête qui exalte la meute"
+ },
+ "f6_shadowvespyr": {
+  "name_en": "Night Howler",
+  "name_fr": "Hurleur nocturne",
+  "title_en": "Wolf of the dark snow",
+  "title_fr": "Loup de la neige sombre"
+ },
+ "f6_sinergyunit": {
+  "name_en": "Cryoblade",
+  "name_fr": "Cryolame",
+  "title_en": "Blade for the frozen foe",
+  "title_fr": "Lame pour l'ennemi gelé"
+ },
+ "f6_sister": {
+  "name_en": "Wind Sister Maia",
+  "name_fr": "Sœur du vent Maia",
+  "title_en": "Oracle of the hidden path",
+  "title_fr": "Oracle du sentier caché"
+ },
+ "f6_sleetdasher": {
+  "name_en": "Sleet Dasher",
+  "name_fr": "Fonceur de grésil",
+  "title_en": "Runner who never tires",
+  "title_fr": "Coureur infatigable"
+ },
+ "f6_snowchaser": {
+  "name_en": "Snow Chaser",
+  "name_fr": "Coureur des neiges",
+  "title_en": "Spirit who always comes back",
+  "title_fr": "Esprit qui revient toujours"
+ },
+ "f6_snowchasermk2": {
+  "name_en": "Frostfire Snowchaser",
+  "name_fr": "Coureur des neiges festif",
+  "title_en": "Festive archer of the snows",
+  "title_fr": "Archer festif des neiges"
+ },
+ "f6_snowman": {
+  "name_en": "Glacial Elemental",
+  "name_fr": "Élémentaire glaciaire",
+  "title_en": "Snow spirit guarding the pack",
+  "title_fr": "Gardien neigeux de la meute"
+ },
+ "f6_snowrippler": {
+  "name_en": "Snow Rippler",
+  "name_fr": "Ondoyeur des neiges",
+  "title_en": "Burrower who fetches pets",
+  "title_fr": "Fouisseur qui ramène des compagnons"
+ },
+ "f6_snowwyvern": {
+  "name_en": "Arctic Displacer",
+  "name_fr": "Déplaceur arctique",
+  "title_en": "Wyvern dropped from the storm",
+  "title_fr": "Vouivre tombée de la tempête"
+ },
+ "f6_spiritwolf": {
+  "name_en": "Ghost Wolf",
+  "name_fr": "Loup fantôme",
+  "title_en": "Pale hunter of the dead",
+  "title_fr": "Chasseur pâle des morts"
+ },
+ "f6_tier2general": {
+  "name_en": "Faie the Hawkwolf Queen",
+  "name_fr": "Faie, reine du loup-faucon",
+  "title_en": "First of the bloodbound",
+  "title_fr": "Première du sang lié"
+ },
+ "f6_treant": {
+  "name_en": "Ancient Grove",
+  "name_fr": "Bosquet ancien",
+  "title_en": "Elder tree of many saplings",
+  "title_fr": "Arbre ancien aux mille pousses"
+ },
+ "f6_tundraguardian": {
+  "name_en": "Thicket Augur",
+  "name_fr": "Augure des fourrés",
+  "title_en": "Seer who plants the guard",
+  "title_fr": "Voyant qui plante la garde"
+ },
+ "f6_vanarsentinel": {
+  "name_en": "Rime Sentinel",
+  "name_fr": "Sentinelle de givre",
+  "title_en": "Frozen watcher in waiting",
+  "title_fr": "Guetteur gelé en attente"
+ },
+ "f6_voiceofthewind": {
+  "name_en": "Voice of the Wind",
+  "name_fr": "Voix du vent",
+  "title_en": "Herald of the winter maids",
+  "title_fr": "Héraut des dames d'hiver"
+ },
+ "f6_waterbear": {
+  "name_en": "Borean Bear",
+  "name_fr": "Ours boréen",
+  "title_en": "Bear stirred by its kin",
+  "title_fr": "Fauve stimulé par les siens"
+ },
+ "f6_waterelemental": {
+  "name_en": "Winter Maerid",
+  "name_fr": "Maeride d'hiver",
+  "title_en": "Maid of the frozen spring",
+  "title_fr": "Dame de la source gelée"
+ },
+ "f6_whitewyvern": {
+  "name_en": "Whyte Drake",
+  "name_fr": "Dragonnet blanc",
+  "title_en": "Pale wings over the snow",
+  "title_fr": "Ailes pâles sur la neige"
+ },
+ "f6_wolfraven": {
+  "name_en": "Wolfraven",
+  "name_fr": "Loup-Corbeau",
+  "title_en": "Winged wolf of the raid",
+  "title_fr": "Loup ailé du raid"
+ },
+ "f6_ynuyttracker": {
+  "name_en": "Cloudcaller",
+  "name_fr": "Appelle-Nuées",
+  "title_en": "Shaman of the water spell",
+  "title_fr": "Chaman du sort de l'eau"
+ },
+ "f6_ynuytunleashed": {
+  "name_en": "Yggdra's Voracity",
+  "name_fr": "Voracité d'Yggdra",
+  "title_en": "Hunger freed by the frost",
+  "title_fr": "Faim libérée par le gel"
+ },
+ "f6_ynuytwarlock": {
+  "name_en": "Disciple of Yggdra",
+  "name_fr": "Disciple d'Yggdra",
+  "title_en": "Warlock awaiting the frost",
+  "title_fr": "Sorcier qui attend le gel"
+ },
+ "neutral_abjudicator": {
+  "name_en": "Abjudicator",
+  "name_fr": "Abjudicateur",
+  "title_en": "Arbiter of lighter spells",
+  "title_fr": "Arbitre des sorts allégés"
+ },
+ "neutral_aer": {
+  "name_en": "Aer Pridebeak",
+  "name_fr": "Aer Pridebeak",
+  "title_en": "Proud bird who mends lords",
+  "title_fr": "Fier oiseau guérisseur des seigneurs"
+ },
+ "neutral_aethermaster": {
+  "name_en": "Aethermaster",
+  "name_fr": "Maître de l'éther",
+  "title_en": "Sage of second chances",
+  "title_fr": "Sage des secondes chances"
+ },
+ "neutral_alterrexx": {
+  "name_en": "Alter Rexx",
+  "name_fr": "Alter Rexx",
+  "title_en": "Engineer of the great mech",
+  "title_fr": "Ingénieur de la grande machine"
+ },
+ "neutral_amu": {
+  "name_en": "Amu",
+  "name_fr": "Amu",
+  "title_en": "Gentle little companion",
+  "title_fr": "Petit compagnon paisible"
+ },
+ "neutral_arakiheadhunter": {
+  "name_en": "Araki Headhunter",
+  "name_fr": "Chasseur de têtes araki",
+  "title_en": "Hunter of bold beginnings",
+  "title_fr": "Chasseur des entrées audacieuses"
+ },
+ "neutral_arrowwhistler": {
+  "name_en": "Arrow Whistler",
+  "name_fr": "Siffleur de flèches",
+  "title_en": "Captain of the archers",
+  "title_fr": "Capitaine des archers"
+ },
+ "neutral_artificer": {
+  "name_en": "Lost Artificer",
+  "name_fr": "Artificier perdu",
+  "title_en": "Wanderer who mends relics",
+  "title_fr": "Errant qui répare les reliques"
+ },
+ "neutral_artificereshaper": {
+  "name_en": "Matter Shaper",
+  "name_fr": "Façonneur de matière",
+  "title_en": "Breaker who remakes relics",
+  "title_fr": "Briseur qui refait les reliques"
+ },
+ "neutral_ashmephyt": {
+  "name_en": "Ash Mephyt",
+  "name_fr": "Méphyte de cendre",
+  "title_en": "Imp who comes in threes",
+  "title_fr": "Diablotin qui vient par trois"
+ },
+ "neutral_astralcrusader": {
+  "name_en": "Astral Crusader",
+  "name_fr": "Croisé astral",
+  "title_en": "Knight who returns stronger",
+  "title_fr": "Chevalier qui revient plus fort"
+ },
+ "neutral_astralprime": {
+  "name_en": "Riftwalker",
+  "name_fr": "Arpenteur de failles",
+  "title_en": "Traveler who shakes the ground",
+  "title_fr": "Voyageur qui ébranle le sol"
+ },
+ "neutral_azureherald": {
+  "name_en": "Azure Herald",
+  "name_fr": "Héraut d'azur",
+  "title_en": "Messenger of soothing news",
+  "title_fr": "Messager des nouvelles apaisantes"
+ },
+ "neutral_bastion": {
+  "name_en": "Bastion",
+  "name_fr": "Bastion",
+  "title_en": "Tower that shelters all",
+  "title_fr": "Tour qui abrite chacun"
+ },
+ "neutral_beastcavern": {
+  "name_en": "Komodo Charger",
+  "name_fr": "Komodo chargeur",
+  "title_en": "Lizard of the cave charge",
+  "title_fr": "Lézard des charges souterraines"
+ },
+ "neutral_beastdarkharbinger": {
+  "name_en": "Blaze Hound",
+  "name_fr": "Molosse ardent",
+  "title_en": "Hound who shares the hunt",
+  "title_fr": "Molosse qui partage la chasse"
+ },
+ "neutral_beastmaster": {
+  "name_en": "Beastbound Savage",
+  "name_fr": "Sauvage lié aux bêtes",
+  "title_en": "Wild fighter of two blows",
+  "title_fr": "Combattant sauvage aux deux coups"
+ },
+ "neutral_beastmirkwooddevourer": {
+  "name_en": "Mirkblood Devourer",
+  "name_fr": "Dévoreur du Sang-Noir",
+  "title_en": "Beast who nurtures the young",
+  "title_fr": "Bête protectrice des petits"
+ },
+ "neutral_beastphasehound": {
+  "name_en": "Planar Scout",
+  "name_fr": "Éclaireur planaire",
+  "title_en": "Hound between the planes",
+  "title_fr": "Chien entre les plans"
+ },
+ "neutral_beastrepulsion": {
+  "name_en": "Repulsor Beast",
+  "name_fr": "Bête répulsive",
+  "title_en": "Brute who shoves aside",
+  "title_fr": "Brute qui repousse tout"
+ },
+ "neutral_beastsaberspinetiger": {
+  "name_en": "Saberspine Tiger",
+  "name_fr": "Tigre Échine-Sabre",
+  "title_en": "Striped hunter of first leaps",
+  "title_fr": "Chasseur rayé du premier bond"
+ },
+ "neutral_beastswamp": {
+  "name_en": "Swamp Entangler",
+  "name_fr": "Entraveur des marais",
+  "title_en": "Coiled guard of the bog",
+  "title_fr": "Gardien enroulé du marécage"
+ },
+ "neutral_blacklocust": {
+  "name_en": "Black Locust",
+  "name_fr": "Criquet noir",
+  "title_en": "Swarm that follows itself",
+  "title_fr": "Essaim qui se suit lui-même"
+ },
+ "neutral_blisteringscorn": {
+  "name_en": "Blistering Skorn",
+  "name_fr": "Skorn cloquant",
+  "title_en": "Burning wretch who hurts all",
+  "title_fr": "Misérable brûlant qui blesse tout"
+ },
+ "neutral_bloodletter": {
+  "name_en": "Decimus",
+  "name_fr": "Decimus",
+  "title_en": "Punisher of greedy minds",
+  "title_fr": "Châtieur des esprits avides"
+ },
+ "neutral_bloodstonealchemist": {
+  "name_en": "Bloodtear Alchemist",
+  "name_fr": "Alchimiste aux larmes de sang",
+  "title_en": "Brewer of stinging drops",
+  "title_fr": "Distillateur de gouttes cuisantes"
+ },
+ "neutral_blueconjurer": {
+  "name_en": "Blue Conjurer",
+  "name_fr": "Conjurateur bleu",
+  "title_en": "Caller of fellow casters",
+  "title_fr": "Invocateur de mages amis"
+ },
+ "neutral_bonereaper": {
+  "name_en": "Bonereaper",
+  "name_fr": "Faucheur d'os",
+  "title_en": "Grim harvester of the near",
+  "title_fr": "Moissonneur sinistre des proches"
+ },
+ "neutral_boulderbreach": {
+  "name_en": "Boulder Breacher",
+  "name_fr": "Brise-Rocher",
+  "title_en": "Golem who breaks defenses",
+  "title_fr": "Golem qui brise les défenses"
+ },
+ "neutral_boulderhurler": {
+  "name_en": "Rokadoptera",
+  "name_fr": "Rokadoptera",
+  "title_en": "Winged thrower of boulders",
+  "title_fr": "Lanceur ailé de rochers"
+ },
+ "neutral_buildcommon": {
+  "name_en": "Rescue-RX",
+  "name_fr": "Secours-RX",
+  "title_en": "Mending machine of the lord",
+  "title_fr": "Machine soignante du seigneur"
+ },
+ "neutral_buildepic": {
+  "name_en": "Architect-T2K5",
+  "name_fr": "Architecte-T2K5",
+  "title_en": "Builder that rewards building",
+  "title_fr": "Bâtisseur qui récompense l'ouvrage"
+ },
+ "neutral_buildminion": {
+  "name_en": "Iron Framework",
+  "name_fr": "Ossature de fer",
+  "title_en": "Iron work still rising",
+  "title_fr": "Ouvrage de fer en chantier"
+ },
+ "neutral_calculator": {
+  "name_en": "Calculator",
+  "name_fr": "Calculateur",
+  "title_en": "Mind that tallies the pets",
+  "title_fr": "Esprit qui compte les compagnons"
+ },
+ "neutral_capriciouswarrior": {
+  "name_en": "Capricious Marauder",
+  "name_fr": "Maraudeur capricieux",
+  "title_en": "Turncoat of the losing side",
+  "title_fr": "Renégat du camp perdant"
+ },
+ "neutral_captainhankheart": {
+  "name_en": "Captain Hank Hart",
+  "name_fr": "Capitaine Hank Hart",
+  "title_en": "Pirate healed by plunder",
+  "title_fr": "Pirate soigné par ses pillages"
+ },
+ "neutral_celebrant": {
+  "name_en": "Celebrant",
+  "name_fr": "Célébrant",
+  "title_en": "Golem of the mana spring",
+  "title_fr": "Golem de la source magique"
+ },
+ "neutral_chakkram": {
+  "name_en": "Chakkram",
+  "name_fr": "Chakkram",
+  "title_en": "Spinning blade of revenge",
+  "title_fr": "Lame tournoyante de vengeance"
+ },
+ "neutral_chaoselemental": {
+  "name_en": "Chaos Elemental",
+  "name_fr": "Élémentaire du chaos",
+  "title_en": "Spirit that flees each blow",
+  "title_fr": "Esprit qui fuit chaque coup"
+ },
+ "neutral_chloroara": {
+  "name_en": "Araras Prophet",
+  "name_fr": "Prophète d'Araras",
+  "title_en": "Seer of the brilliant plume",
+  "title_fr": "Voyant de la plume brillante"
+ },
+ "neutral_contentiousbrute": {
+  "name_en": "Redsteel Minos",
+  "name_fr": "Minos d'acier rouge",
+  "title_en": "Bull who swells with blood",
+  "title_fr": "Taureau gonflé par le sang"
+ },
+ "neutral_crimsonmystic": {
+  "name_en": "Fizzling Mystic",
+  "name_fr": "Mystique crépitant",
+  "title_en": "Healer of uncertain sparks",
+  "title_fr": "Guérisseur aux étincelles incertaines"
+ },
+ "neutral_critterc": {
+  "name_en": "Moro",
+  "name_fr": "Moro",
+  "title_en": "Little friend of the woods",
+  "title_fr": "Petit ami des bois"
+ },
+ "neutral_critterd": {
+  "name_en": "Zetta",
+  "name_fr": "Zetta",
+  "title_en": "Tiny frenzied critter",
+  "title_fr": "Minuscule bestiole frénétique"
+ },
+ "neutral_cryptographer": {
+  "name_en": "Cryptographer",
+  "name_fr": "Cryptographe",
+  "title_en": "Reader of the blood codes",
+  "title_fr": "Lecteur des codes de sang"
+ },
+ "neutral_dagona": {
+  "name_en": "Sanguinar",
+  "name_fr": "Sanguinar",
+  "title_en": "Priest of the costless rite",
+  "title_fr": "Prêtre du rite sans prix"
+ },
+ "neutral_dagonafish": {
+  "name_en": "Dagona",
+  "name_fr": "Dagona",
+  "title_en": "Abyssal fish who swallows whole",
+  "title_fr": "Poisson abyssal qui avale tout"
+ },
+ "neutral_darknemesis": {
+  "name_en": "Dark Nemesis",
+  "name_fr": "Némésis obscure",
+  "title_en": "Doom that grows each dawn",
+  "title_fr": "Fléau qui grandit chaque aube"
+ },
+ "neutral_daywatcher": {
+  "name_en": "Day Watcher",
+  "name_fr": "Guetteur du jour",
+  "title_en": "Ally of every strike",
+  "title_fr": "Allié de chaque frappe"
+ },
+ "neutral_deathblighter": {
+  "name_en": "Deathblighter",
+  "name_fr": "Flétrisseur",
+  "title_en": "Blight that bursts outward",
+  "title_fr": "Fléau qui éclate autour"
+ },
+ "neutral_deceptib0t": {
+  "name_en": "Rivetfang",
+  "name_fr": "Rivetfang",
+  "title_en": "Scrap hunter of the mechs",
+  "title_fr": "Chasseur de ferraille mécanique"
+ },
+ "neutral_dex": {
+  "name_en": "Puka",
+  "name_fr": "Puka",
+  "title_en": "Small stubborn guard",
+  "title_fr": "Petit gardien têtu"
+ },
+ "neutral_diamondgolem": {
+  "name_en": "Diamond Golem",
+  "name_fr": "Golem de diamant",
+  "title_en": "Glittering stone guardian",
+  "title_fr": "Gardien de pierre scintillant"
+ },
+ "neutral_dilotas_attack": {
+  "name_en": "Dioltas",
+  "name_fr": "Dioltas",
+  "title_en": "Knight who leaves a gravestone",
+  "title_fr": "Chevalier qui laisse une tombe"
+ },
+ "neutral_dreamgazer": {
+  "name_en": "Dreamgazer",
+  "name_fr": "Contemple-Rêves",
+  "title_en": "Dreamer who leaps in",
+  "title_fr": "Rêveur qui surgit"
+ },
+ "neutral_dustwailer": {
+  "name_en": "Dust Wailer",
+  "name_fr": "Gémisseur de poussière",
+  "title_en": "Howling wind of the line",
+  "title_fr": "Vent hurlant de la ligne"
+ },
+ "neutral_eclipse": {
+  "name_en": "Eclipse",
+  "name_fr": "Éclipse",
+  "title_en": "Pain returned to sender",
+  "title_fr": "Douleur rendue à l'envoyeur"
+ },
+ "neutral_emp": {
+  "name_en": "EMP",
+  "name_fr": "IEM",
+  "title_en": "Golem that silences all",
+  "title_fr": "Golem qui fait tout taire"
+ },
+ "neutral_envybaer": {
+  "name_en": "Prismpaw",
+  "name_fr": "Patte-Prisme",
+  "title_en": "Bear of the rainbow fist",
+  "title_fr": "Ours au poing arc-en-ciel"
+ },
+ "neutral_exun": {
+  "name_en": "E'Xun",
+  "name_fr": "E'Xun",
+  "title_en": "Shielded scholar of battle",
+  "title_fr": "Érudit abrité du combat"
+ },
+ "neutral_feralu": {
+  "name_en": "Feralu",
+  "name_fr": "Feralu",
+  "title_en": "Kin of every tribe",
+  "title_fr": "Allié de toutes les tribus"
+ },
+ "neutral_firestarter": {
+  "name_en": "Firestarter",
+  "name_fr": "Boutefeu",
+  "title_en": "Mage of the spark swarm",
+  "title_fr": "Mage de l'essaim d'étincelles"
+ },
+ "neutral_fog": {
+  "name_en": "Fog",
+  "name_fr": "Brume",
+  "title_en": "Little cloud of a pet",
+  "title_fr": "Petit nuage de compagnie"
+ },
+ "neutral_gambler": {
+  "name_en": "Bloodsworn Gambler",
+  "name_fr": "Joueur lié par le sang",
+  "title_en": "Archer who bets twice",
+  "title_fr": "Archer qui mise deux fois"
+ },
+ "neutral_gauntletmaster": {
+  "name_en": "Primus Fist",
+  "name_fr": "Poing de Primus",
+  "title_en": "Trainer who sharpens fists",
+  "title_fr": "Entraîneur qui aiguise les poings"
+ },
+ "neutral_geargrinder": {
+  "name_en": "Q'orrhlma'a",
+  "name_fr": "Q'orrhlma'a",
+  "title_en": "Purger of small things",
+  "title_fr": "Purgeur des petites choses"
+ },
+ "neutral_ghostlynx": {
+  "name_en": "Ghost Lynx",
+  "name_fr": "Lynx fantôme",
+  "title_en": "Cat who sends things away",
+  "title_fr": "Félin qui envoie au loin"
+ },
+ "neutral_ghoulie": {
+  "name_en": "Ghoulie",
+  "name_fr": "Ghoulie",
+  "title_en": "Little ghoul of every kin",
+  "title_fr": "Petite goule de toute race"
+ },
+ "neutral_giantcrab": {
+  "name_en": "Carcynus",
+  "name_fr": "Carcynus",
+  "title_en": "Armored giant of the shore",
+  "title_fr": "Géant cuirassé du rivage"
+ },
+ "neutral_gnasher": {
+  "name_en": "Gnasher",
+  "name_fr": "Grince-Dents",
+  "title_en": "Beast who bites in death",
+  "title_fr": "Bête qui mord en mourant"
+ },
+ "neutral_goldenhammer": {
+  "name_en": "Reliquarian",
+  "name_fr": "Reliquarien",
+  "title_en": "Smith who forges allies",
+  "title_fr": "Artisan qui forge ses alliés"
+ },
+ "neutral_goldenjusticar": {
+  "name_en": "Golden Justicar",
+  "name_fr": "Justicier doré",
+  "title_en": "Swift leader of the shields",
+  "title_fr": "Chef véloce des boucliers"
+ },
+ "neutral_goldenmantella": {
+  "name_en": "Golden Mantella",
+  "name_fr": "Mantelle dorée",
+  "title_en": "Frog who brings a friend",
+  "title_fr": "Grenouille qui amène un ami"
+ },
+ "neutral_golem_crossbones": {
+  "name_en": "Crossbones",
+  "name_fr": "Tibias croisés",
+  "title_en": "Hunter of the far archers",
+  "title_fr": "Chasseur des archers lointains"
+ },
+ "neutral_golembloodshard": {
+  "name_en": "Bloodshard Golem",
+  "name_fr": "Golem d'éclat de sang",
+  "title_en": "Crimson crystal hulk",
+  "title_fr": "Masse de cristal pourpre"
+ },
+ "neutral_golemdragonbone": {
+  "name_en": "Drybone Golem",
+  "name_fr": "Golem d'os sec",
+  "title_en": "Bone-dry desert guardian",
+  "title_fr": "Gardien du désert aride"
+ },
+ "neutral_golemice": {
+  "name_en": "Hailstone Golem",
+  "name_fr": "Golem de grêle",
+  "title_en": "Frozen hulk of the peaks",
+  "title_fr": "Masse gelée des sommets"
+ },
+ "neutral_golemnature": {
+  "name_en": "Brightmoss Golem",
+  "name_fr": "Golem de mousse claire",
+  "title_en": "Mossy guardian of the glade",
+  "title_fr": "Gardien moussu de la clairière"
+ },
+ "neutral_golemrunesand": {
+  "name_en": "Skyrock Golem",
+  "name_fr": "Golem de roc céleste",
+  "title_en": "Rune-carved stone giant",
+  "title_fr": "Géant de pierre runique"
+ },
+ "neutral_golemsteel": {
+  "name_en": "Golem Metallurgist",
+  "name_fr": "Métallurgiste golem",
+  "title_en": "Smith of the golem forge",
+  "title_fr": "Maître forgeron des golems"
+ },
+ "neutral_golemstone": {
+  "name_en": "Golem Vanquisher",
+  "name_fr": "Vainqueur golem",
+  "title_en": "Commander of the stone wall",
+  "title_fr": "Chef du mur de pierre"
+ },
+ "neutral_golemstormmetal": {
+  "name_en": "Stormmetal Golem",
+  "name_fr": "Golem de métal-tempête",
+  "title_en": "Thunder-forged iron hulk",
+  "title_fr": "Masse de fer forgée d'orage"
+ },
+ "neutral_grablackhole": {
+  "name_en": "Lodestar",
+  "name_fr": "Étoile-Aimant",
+  "title_en": "Star that pulls all near",
+  "title_fr": "Astre qui attire tout"
+ },
+ "neutral_grimes": {
+  "name_en": "Grimes",
+  "name_fr": "Grimes",
+  "title_en": "Caller of strange tribes",
+  "title_fr": "Invocateur de tribus étranges"
+ },
+ "neutral_grincher": {
+  "name_en": "Skeezle",
+  "name_fr": "Skeezle",
+  "title_en": "Imp astride a golden blade",
+  "title_fr": "Diablotin chevauchant une lame d'or"
+ },
+ "neutral_gro": {
+  "name_en": "Grubb",
+  "name_fr": "Grubb",
+  "title_en": "First friend of new recruits",
+  "title_fr": "Premier ami des recrues"
+ },
+ "neutral_hatred": {
+  "name_en": "Recombobulus",
+  "name_fr": "Recombobulus",
+  "title_en": "Jumbler of positions",
+  "title_fr": "Brouilleur des positions"
+ },
+ "neutral_healingmystic": {
+  "name_en": "Healing Mystic",
+  "name_fr": "Mystique guérisseur",
+  "title_en": "Wandering mender of wounds",
+  "title_fr": "Soigneur errant des blessures"
+ },
+ "neutral_healingmysticbandainamco": {
+  "name_en": "Amber Mystic",
+  "name_fr": "Mystique d'ambre",
+  "title_en": "Healer in sunset robes",
+  "title_fr": "Guérisseur en robe de couchant"
+ },
+ "neutral_healingmystictwitch": {
+  "name_en": "Violet Mystic",
+  "name_fr": "Mystique violet",
+  "title_en": "Healer in twilight robes",
+  "title_fr": "Guérisseur en robe crépusculaire"
+ },
+ "neutral_highhand": {
+  "name_en": "The High Hand",
+  "name_fr": "La Haute Main",
+  "title_en": "Gambler who reads the table",
+  "title_fr": "Joueur qui lit l'adversaire"
+ },
+ "neutral_hollowgrovekeeper": {
+  "name_en": "Hollow Grovekeeper",
+  "name_fr": "Gardien du bosquet creux",
+  "title_en": "Hunter of the stubborn",
+  "title_fr": "Chasseur des obstinés"
+ },
+ "neutral_hsuku": {
+  "name_en": "Hsuku",
+  "name_fr": "Hsuku",
+  "title_en": "Trickster of random gifts",
+  "title_fr": "Farceur aux dons aléatoires"
+ },
+ "neutral_hydrax": {
+  "name_en": "Hydrax",
+  "name_fr": "Hydrax",
+  "title_en": "Keeper of fallen pets",
+  "title_fr": "Gardien des compagnons tombés"
+ },
+ "neutral_incindy": {
+  "name_en": "Mnemovore",
+  "name_fr": "Mnémovore",
+  "title_en": "Eater of memories",
+  "title_fr": "Mangeur de souvenirs"
+ },
+ "neutral_inquisitorkron": {
+  "name_en": "Inquisitor Kron",
+  "name_fr": "Inquisiteur Kron",
+  "title_en": "Judge who frees prisoners",
+  "title_fr": "Juge qui libère les prisonniers"
+ },
+ "neutral_ion": {
+  "name_en": "Ion",
+  "name_fr": "Ion",
+  "title_en": "Spark that bites lords",
+  "title_fr": "Étincelle qui mord les seigneurs"
+ },
+ "neutral_ironclad": {
+  "name_en": "Ironclad",
+  "name_fr": "Bardé-de-Fer",
+  "title_en": "Iron knight of cleansing",
+  "title_fr": "Chevalier de fer purificateur"
+ },
+ "neutral_jaxi": {
+  "name_en": "Jaxi",
+  "name_fr": "Jaxi",
+  "title_en": "Little one with hidden friends",
+  "title_fr": "Petit à l'ami caché"
+ },
+ "neutral_jaxtruesight": {
+  "name_en": "Jax Truesight",
+  "name_fr": "Jax Truesight",
+  "title_en": "Eye of the four corners",
+  "title_fr": "Œil des quatre coins"
+ },
+ "neutral_keeperofthevale": {
+  "name_en": "Keeper of the Vale",
+  "name_fr": "Gardien du Val",
+  "title_en": "Shepherd of the fallen",
+  "title_fr": "Berger des disparus"
+ },
+ "neutral_keeperofthevalue": {
+  "name_en": "Gilded Valekeeper",
+  "name_fr": "Gardien doré du Val",
+  "title_en": "Shepherd in golden finery",
+  "title_fr": "Berger en parure dorée"
+ },
+ "neutral_khymera": {
+  "name_en": "Khymera",
+  "name_fr": "Khymera",
+  "title_en": "Beast of many shapes",
+  "title_fr": "Bête aux mille formes"
+ },
+ "neutral_kin": {
+  "name_en": "Kin",
+  "name_fr": "Kin",
+  "title_en": "Small cousin of the wilds",
+  "title_fr": "Petit cousin des terres sauvages"
+ },
+ "neutral_koi": {
+  "name_en": "Koi",
+  "name_fr": "Koï",
+  "title_en": "Lucky fish of the pond",
+  "title_fr": "Poisson porte-bonheur de l'étang"
+ },
+ "neutral_komodokin": {
+  "name_en": "Komodo Hunter",
+  "name_fr": "Chasseur de komodos",
+  "title_en": "Hunter who brings gifts",
+  "title_fr": "Chasseur qui apporte des présents"
+ },
+ "neutral_ladylocke": {
+  "name_en": "Lady Locke",
+  "name_fr": "Dame Locke",
+  "title_en": "Leader of the steadfast line",
+  "title_fr": "Meneuse de la ligne inébranlable"
+ },
+ "neutral_letigress": {
+  "name_en": "Letigress",
+  "name_fr": "Letigress",
+  "title_en": "Mother of the hunting pack",
+  "title_fr": "Mère de la meute chasseresse"
+ },
+ "neutral_letigresscub": {
+  "name_en": "Saberspine Cub",
+  "name_fr": "Petit Échine-Sabre",
+  "title_en": "Eager cub of the pack",
+  "title_fr": "Fauve impatient de la meute"
+ },
+ "neutral_loreweaver": {
+  "name_en": "Loreweaver",
+  "name_fr": "Tisse-Savoir",
+  "title_en": "Scribe of doubled spells",
+  "title_fr": "Scribe des sorts doublés"
+ },
+ "neutral_luxignis": {
+  "name_en": "Lux Ignis",
+  "name_fr": "Lux Ignis",
+  "title_en": "Gentle flame that mends",
+  "title_fr": "Douce flamme qui soigne"
+ },
+ "neutral_mageswarm": {
+  "name_en": "Magesworn",
+  "name_fr": "Lié-aux-Mages",
+  "title_en": "Silencer of petty spells",
+  "title_fr": "Bâillon des petits sorts"
+ },
+ "neutral_masteroftheseven": {
+  "name_en": "Sellsoul",
+  "name_fr": "Vend-l'Âme",
+  "title_en": "Bargainer with his own life",
+  "title_fr": "Marchand de sa propre vie"
+ },
+ "neutral_maw": {
+  "name_en": "Maw",
+  "name_fr": "Gueule",
+  "title_en": "Hungry mouth of the deep",
+  "title_fr": "Bouche affamée des profondeurs"
+ },
+ "neutral_mechaz0rcannon": {
+  "name_en": "Cannon of MECHAZ0R",
+  "name_fr": "Canon de MECHAZ0R",
+  "title_en": "Gun arm of the titan",
+  "title_fr": "Bras-canon du titan"
+ },
+ "neutral_mechaz0rchassis": {
+  "name_en": "Chassis of MECHAZ0R",
+  "name_fr": "Châssis de MECHAZ0R",
+  "title_en": "Shielded frame of the titan",
+  "title_fr": "Carcasse blindée du titan"
+ },
+ "neutral_mechaz0rhelm": {
+  "name_en": "Helm of MECHAZ0R",
+  "name_fr": "Heaume de MECHAZ0R",
+  "title_en": "Thinking head of the titan",
+  "title_fr": "Tête pensante du titan"
+ },
+ "neutral_mechaz0rsuper": {
+  "name_en": "MECHAZ0R",
+  "name_fr": "MECHAZ0R",
+  "title_en": "Titan made whole at last",
+  "title_fr": "Titan enfin assemblé"
+ },
+ "neutral_mechaz0rsword": {
+  "name_en": "Sword of MECHAZ0R",
+  "name_fr": "Épée de MECHAZ0R",
+  "title_en": "Blade arm of the titan",
+  "title_fr": "Bras-lame du titan"
+ },
+ "neutral_mechaz0rwing": {
+  "name_en": "Wings of MECHAZ0R",
+  "name_fr": "Ailes de MECHAZ0R",
+  "title_en": "Flight engine of the titan",
+  "title_fr": "Moteur d'envol du titan"
+ },
+ "neutral_meltdown": {
+  "name_en": "Meltdown",
+  "name_fr": "Fusion",
+  "title_en": "Molten wrath unleashed",
+  "title_fr": "Courroux en fusion déchaîné"
+ },
+ "neutral_mercarcanelimiter": {
+  "name_en": "Lightbender",
+  "name_fr": "Plie-Lumière",
+  "title_en": "Cleanser of the ground",
+  "title_fr": "Purificateur du terrain"
+ },
+ "neutral_mercarchonspellbinder": {
+  "name_en": "Archon Spellbinder",
+  "name_fr": "Archonte lieur de sorts",
+  "title_en": "Taxer of hostile magic",
+  "title_fr": "Percepteur de la magie adverse"
+ },
+ "neutral_mercazurehorn": {
+  "name_en": "Azure Horn Shaman",
+  "name_fr": "Chaman de la Corne d'azur",
+  "title_en": "Shaman who shields in death",
+  "title_fr": "Chaman qui protège en mourant"
+ },
+ "neutral_merccaster1": {
+  "name_en": "Toiling Vassal",
+  "name_fr": "Vassal laborieux",
+  "title_en": "Weary caster in chains",
+  "title_fr": "Mage las et enchaîné"
+ },
+ "neutral_mercdaggerkiri": {
+  "name_en": "Dagger Kiri",
+  "name_fr": "Kiri la Dague",
+  "title_en": "Quick double blade",
+  "title_fr": "Double lame rapide"
+ },
+ "neutral_mercflamebloodwarlock": {
+  "name_en": "Flameblood Warlock",
+  "name_fr": "Sorcier au sang de flamme",
+  "title_en": "Warlock who burns both sides",
+  "title_fr": "Mage qui brûle chaque camp"
+ },
+ "neutral_mercfrostbonenaga": {
+  "name_en": "Frostbone Naga",
+  "name_fr": "Naga d'os gelé",
+  "title_en": "Serpent of the cold burst",
+  "title_fr": "Serpent de l'éclat glacé"
+ },
+ "neutral_mercgambitgirl": {
+  "name_en": "Sojourner",
+  "name_fr": "Voyageuse",
+  "title_en": "Wanderer who learns by fighting",
+  "title_fr": "Errante qui apprend en combattant"
+ },
+ "neutral_mercgrenadier": {
+  "name_en": "Fire Spitter",
+  "name_fr": "Crache-Feu",
+  "title_en": "Bomb thrower for hire",
+  "title_fr": "Lanceur de bombes à gages"
+ },
+ "neutral_mercmelee1": {
+  "name_en": "Varro the Delver",
+  "name_fr": "Varro le Fouisseur",
+  "title_en": "Hooded pick for hire",
+  "title_fr": "Piocheur encapuchonné à louer"
+ },
+ "neutral_mercmelee2": {
+  "name_en": "Chainscarred Freedman",
+  "name_fr": "Affranchi aux chaînes brisées",
+  "title_en": "Freed man who stands guard",
+  "title_fr": "Homme libre en sentinelle"
+ },
+ "neutral_mercmelee3": {
+  "name_en": "Facestriker",
+  "name_fr": "Frappe-Visage",
+  "title_en": "Brawler who hunts the chief",
+  "title_fr": "Bagarreur qui traque le chef"
+ },
+ "neutral_mercmelee4": {
+  "name_en": "Gorrick the Cleaver",
+  "name_fr": "Gorrick le Fendoir",
+  "title_en": "Masked brute with a saw",
+  "title_fr": "Brute masquée à la scie"
+ },
+ "neutral_mercmindwarper": {
+  "name_en": "Mindwarper",
+  "name_fr": "Tord-Esprit",
+  "title_en": "Thief of enemy thoughts",
+  "title_fr": "Voleur de pensées ennemies"
+ },
+ "neutral_mercneedler": {
+  "name_en": "Thorn Needler",
+  "name_fr": "Piqueur d'épines",
+  "title_en": "Quick-handed thorn thrower",
+  "title_fr": "Lanceur d'épines aux mains vives"
+ },
+ "neutral_mercowlbearmage": {
+  "name_en": "Owlbeast Sage",
+  "name_fr": "Sage Bête-Hibou",
+  "title_en": "Feathered mentor of casters",
+  "title_fr": "Mentor emplumé des mages"
+ },
+ "neutral_mercpirate": {
+  "name_en": "Silvertongue Corsair",
+  "name_fr": "Corsaire Langue-d'Argent",
+  "title_en": "Smooth-talking sea rover",
+  "title_fr": "Écumeur des mers beau parleur"
+ },
+ "neutral_mercpiratebeast": {
+  "name_en": "Squawkbeak",
+  "name_fr": "Bec-Criard",
+  "title_en": "Loud parrot of the pirates",
+  "title_fr": "Perroquet bruyant des pirates"
+ },
+ "neutral_mercranged1": {
+  "name_en": "Tamsin Quickflint",
+  "name_fr": "Tamsin Quickflint",
+  "title_en": "Stone slinger for hire",
+  "title_fr": "Frondeuse à gages"
+ },
+ "neutral_mercshieldoracle": {
+  "name_en": "Wind Stopper",
+  "name_fr": "Brise-Vent",
+  "title_en": "Oracle who catches arrows",
+  "title_fr": "Oracle qui attrape les flèches"
+ },
+ "neutral_mercsightlessfarseer": {
+  "name_en": "Alcuin Loremaster",
+  "name_fr": "Alcuin le Maître du savoir",
+  "title_en": "Blind seer of echoed spells",
+  "title_fr": "Voyant aveugle des sorts répétés"
+ },
+ "neutral_mercsongweaver": {
+  "name_en": "Songweaver",
+  "name_fr": "Tisse-Chant",
+  "title_en": "Bard who lifts the spirit",
+  "title_fr": "Barde qui élève l'esprit"
+ },
+ "neutral_mercsunseer": {
+  "name_en": "Sun Seer",
+  "name_fr": "Voyant du soleil",
+  "title_en": "Caster who heals by striking",
+  "title_fr": "Mage qui soigne en frappant"
+ },
+ "neutral_mercswornavanger": {
+  "name_en": "Sworn Avenger",
+  "name_fr": "Vengeur juré",
+  "title_en": "Archer stirred by harm",
+  "title_fr": "Archer attisé par les blessures"
+ },
+ "neutral_mercsworndefender": {
+  "name_en": "Sworn Defender",
+  "name_fr": "Défenseur juré",
+  "title_en": "Guard renewed by loyalty",
+  "title_fr": "Garde renouvelé par la loyauté"
+ },
+ "neutral_merctwilightmage": {
+  "name_en": "Twilight Sorcerer",
+  "name_fr": "Sorcier du crépuscule",
+  "title_en": "Keeper of spells past",
+  "title_fr": "Gardien des sorts passés"
+ },
+ "neutral_merctwinbladewarmonger": {
+  "name_en": "Venom Toth",
+  "name_fr": "Venom Toth",
+  "title_en": "Twin blades of punishment",
+  "title_fr": "Lames jumelles du châtiment"
+ },
+ "neutral_metaltooth": {
+  "name_en": "Metaltooth",
+  "name_fr": "Dent-de-Fer",
+  "title_en": "Mech that hunts in packs",
+  "title_fr": "Machine qui chasse en bande"
+ },
+ "neutral_minijax": {
+  "name_en": "Mini-Jax",
+  "name_fr": "Mini-Jax",
+  "title_en": "Tiny archer of the corners",
+  "title_fr": "Petit archer des coins"
+ },
+ "neutral_mirrormancer": {
+  "name_en": "Mirrorrim",
+  "name_fr": "Mirrorrim",
+  "title_en": "Maker of many reflections",
+  "title_fr": "Créateur de mille reflets"
+ },
+ "neutral_moebius": {
+  "name_en": "Moebius",
+  "name_fr": "Moebius",
+  "title_en": "Mage of the turning loop",
+  "title_fr": "Mage de la boucle tournante"
+ },
+ "neutral_mogwai": {
+  "name_en": "Scurrikin",
+  "name_fr": "Scurrikin",
+  "title_en": "Curious wanderer who learns",
+  "title_fr": "Petit curieux qui apprend"
+ },
+ "neutral_moltengolem": {
+  "name_en": "Worldcore Golem",
+  "name_fr": "Golem du cœur du monde",
+  "title_en": "Molten heart of the earth",
+  "title_fr": "Cœur brûlant de la terre"
+ },
+ "neutral_monster_explodingdemon": {
+  "name_en": "Cinderback",
+  "name_fr": "Dos-de-Braise",
+  "title_en": "Spiny beast that bursts",
+  "title_fr": "Bête épineuse qui explose"
+ },
+ "neutral_monsterartifacthunter": {
+  "name_en": "Manaforger",
+  "name_fr": "Forge-Mana",
+  "title_en": "Smith of the first spell",
+  "title_fr": "Forgeron du premier sort"
+ },
+ "neutral_monsterblacksandburrower": {
+  "name_en": "Sand Burrower",
+  "name_fr": "Fouisseur des sables",
+  "title_en": "Digger who slips away",
+  "title_fr": "Fuyard des sables"
+ },
+ "neutral_monstercoiledcrawler": {
+  "name_en": "Rust Crawler",
+  "name_fr": "Rampeur de rouille",
+  "title_en": "Devourer of enemy relics",
+  "title_fr": "Dévoreur de reliques ennemies"
+ },
+ "neutral_monstercrystalwisp": {
+  "name_en": "Crystal Wisp",
+  "name_fr": "Feu follet de cristal",
+  "title_en": "Spark of lasting power",
+  "title_fr": "Étincelle de puissance durable"
+ },
+ "neutral_monsterdancingblades": {
+  "name_en": "Dancing Blades",
+  "name_fr": "Lames dansantes",
+  "title_en": "Whirl of cutting steel",
+  "title_fr": "Tourbillon d'acier tranchant"
+ },
+ "neutral_monsterdarkharbinger": {
+  "name_en": "Fireblazer",
+  "name_fr": "Embraseur",
+  "title_en": "Burning guard of the line",
+  "title_fr": "Gardien ardent de la ligne"
+ },
+ "neutral_monsterdragonhawk": {
+  "name_en": "Dragonlark",
+  "name_fr": "Alouette-Dragon",
+  "title_en": "Small winged drake of song",
+  "title_fr": "Petit dragon ailé chanteur"
+ },
+ "neutral_monsterdreamoracle": {
+  "name_en": "Ephemeral Shroud",
+  "name_fr": "Linceul éphémère",
+  "title_en": "Veil that undoes magic",
+  "title_fr": "Voile qui défait la magie"
+ },
+ "neutral_monsterexplodingdemon": {
+  "name_en": "Rock Pulverizer",
+  "name_fr": "Pulvérisateur de roc",
+  "title_en": "Stone guard of the pass",
+  "title_fr": "Gardien de pierre du col"
+ },
+ "neutral_monsterflamewing": {
+  "name_en": "Young Flamewing",
+  "name_fr": "Jeune Aile-de-Flamme",
+  "title_en": "Fledgling fire drake",
+  "title_fr": "Jeune dragon de feu"
+ },
+ "neutral_monsterlightningbeetle": {
+  "name_en": "Storm Aratha",
+  "name_fr": "Aratha des tempêtes",
+  "title_en": "Lightning beetle of the sky",
+  "title_fr": "Coléoptère de foudre céleste"
+ },
+ "neutral_monsteroculus": {
+  "name_en": "Crimson Oculus",
+  "name_fr": "Oculus pourpre",
+  "title_en": "Eye that grows on arrivals",
+  "title_fr": "Œil grandi par chaque venue"
+ },
+ "neutral_monsteronyxscorpion": {
+  "name_en": "Bluetip Scorpion",
+  "name_fr": "Scorpion à pointe bleue",
+  "title_en": "Bane of lesser beasts",
+  "title_fr": "Fléau des bêtes mineures"
+ },
+ "neutral_monsterputridmindflayer": {
+  "name_en": "Putrid Dreadflayer",
+  "name_fr": "Écorcheur putride",
+  "title_en": "Rotting horror on the wing",
+  "title_fr": "Horreur pourrissante ailée"
+ },
+ "neutral_monsterredsynja": {
+  "name_en": "Red Synja",
+  "name_fr": "Synja rouge",
+  "title_en": "Avenger of the wounded lord",
+  "title_fr": "Vengeur du seigneur blessé"
+ },
+ "neutral_monstershreddingmantis": {
+  "name_en": "Piercing Mantis",
+  "name_fr": "Mante perçante",
+  "title_en": "Mantis of many cuts",
+  "title_fr": "Insecte aux mille coupures"
+ },
+ "neutral_monsterwhistlingblade": {
+  "name_en": "Whistling Blade",
+  "name_fr": "Lame sifflante",
+  "title_en": "Singing guard of steel",
+  "title_fr": "Gardien d'acier chantant"
+ },
+ "neutral_moonlitsorcerer": {
+  "name_en": "Alcuin Fugitive",
+  "name_fr": "Alcuin le Fugitif",
+  "title_en": "Runaway keeper of echoes",
+  "title_fr": "Gardien fugitif des échos"
+ },
+ "neutral_mrgoldmclover": {
+  "name_en": "Orbo the Ostentatious",
+  "name_fr": "Orbo le Fastueux",
+  "title_en": "Showman of golden fortune",
+  "title_fr": "Bonimenteur de la fortune dorée"
+ },
+ "neutral_mystery": {
+  "name_en": "Monolith Guardian",
+  "name_fr": "Gardien du monolithe",
+  "title_en": "Stone that absorbs the fallen",
+  "title_fr": "Pierre qui absorbe les vaincus"
+ },
+ "neutral_nightwatcher": {
+  "name_en": "Night Watcher",
+  "name_fr": "Guetteur de nuit",
+  "title_en": "Warden against the rush",
+  "title_fr": "Rempart contre la ruée"
+ },
+ "neutral_nip": {
+  "name_en": "Dex",
+  "name_fr": "Dex",
+  "title_en": "Swift little runner",
+  "title_fr": "Petit coureur rapide"
+ },
+ "neutral_oni": {
+  "name_en": "Oni",
+  "name_fr": "Oni",
+  "title_en": "Small shielded demon pet",
+  "title_fr": "Petit démon de compagnie protégé"
+ },
+ "neutral_owlshadescholar": {
+  "name_en": "Bloodbound Mentor",
+  "name_fr": "Mentor lié par le sang",
+  "title_en": "Owl scholar of blood rites",
+  "title_fr": "Érudit hibou des rites sanglants"
+ },
+ "neutral_paddo": {
+  "name_en": "Paddo",
+  "name_fr": "Paddo",
+  "title_en": "Mushroom that scatters all",
+  "title_fr": "Champignon qui disperse tout"
+ },
+ "neutral_pandora": {
+  "name_en": "Pandora",
+  "name_fr": "Pandora",
+  "title_en": "Mother of the spirit wolves",
+  "title_fr": "Mère des loups-esprits"
+ },
+ "neutral_pandoraminioncelerity": {
+  "name_en": "Envy",
+  "name_fr": "Envie",
+  "title_en": "Wolf of the far bite",
+  "title_fr": "Loup à la morsure lointaine"
+ },
+ "neutral_pandoraminionfly": {
+  "name_en": "Serenity",
+  "name_fr": "Sérénité",
+  "title_en": "Wolf of the calm sky",
+  "title_fr": "Loup du ciel paisible"
+ },
+ "neutral_pandoraminionfrenzy": {
+  "name_en": "Wrath",
+  "name_fr": "Courroux",
+  "title_en": "Wolf of the double strike",
+  "title_fr": "Loup du double coup"
+ },
+ "neutral_pandoraminionprovoke": {
+  "name_en": "Fear",
+  "name_fr": "Peur",
+  "title_en": "Wolf who holds the line",
+  "title_fr": "Loup qui tient la ligne"
+ },
+ "neutral_pandoraminionrush": {
+  "name_en": "Rage",
+  "name_fr": "Rage",
+  "title_en": "Wolf of the wild swipe",
+  "title_fr": "Loup au coup sauvage"
+ },
+ "neutral_partyelf": {
+  "name_en": "Spriggin",
+  "name_fr": "Spriggin",
+  "title_en": "Host of the forest party",
+  "title_fr": "Hôte des fêtes sylvestres"
+ },
+ "neutral_pennyarcade01": {
+  "name_en": "Shellmane",
+  "name_fr": "Crinière-Carapace",
+  "title_en": "Red-maned armored guardian",
+  "title_fr": "Gardien cuirassé à crinière rouge"
+ },
+ "neutral_pennyarcade02": {
+  "name_en": "Antlerwing",
+  "name_fr": "Aile-Ramée",
+  "title_en": "Antlered owl of omens",
+  "title_fr": "Hibou à ramure des présages"
+ },
+ "neutral_pennyarcade03": {
+  "name_en": "Leafmane",
+  "name_fr": "Crinière-de-Feuilles",
+  "title_en": "Lion who shelters his lord",
+  "title_fr": "Lion qui abrite son seigneur"
+ },
+ "neutral_pennyarcade04": {
+  "name_en": "Riddlewing",
+  "name_fr": "Aile-Énigme",
+  "title_en": "Winged keeper of riddles",
+  "title_fr": "Gardien ailé des énigmes"
+ },
+ "neutral_primusshieldmaster": {
+  "name_en": "Primus Shieldmaster",
+  "name_fr": "Maître-bouclier de Primus",
+  "title_en": "Veteran of the shield wall",
+  "title_fr": "Vétéran du mur de boucliers"
+ },
+ "neutral_prismaticillusionist": {
+  "name_en": "Prismatic Illusionist",
+  "name_fr": "Illusionniste prismatique",
+  "title_en": "Weaver of bright phantoms",
+  "title_fr": "Tisseur de fantômes éclatants"
+ },
+ "neutral_prismaticillusionistminion": {
+  "name_en": "Illusion",
+  "name_fr": "Illusion",
+  "title_en": "Brief shimmer of light",
+  "title_fr": "Bref miroitement de lumière"
+ },
+ "neutral_prongbok": {
+  "name_en": "Prongbok",
+  "name_fr": "Prongbok",
+  "title_en": "Fleet-footed antelope",
+  "title_fr": "Antilope au pied léger"
+ },
+ "neutral_prophetwhitepalm": {
+  "name_en": "Prophet of the White Palm",
+  "name_fr": "Prophète de la Paume blanche",
+  "title_en": "Warder against spellfire",
+  "title_fr": "Protecteur contre les sorts"
+ },
+ "neutral_purgatos": {
+  "name_en": "Purgatos, the Realmkeeper",
+  "name_fr": "Purgatos, le Gardien des royaumes",
+  "title_en": "Judge of punishment and mercy",
+  "title_fr": "Juge entre châtiment et grâce"
+ },
+ "neutral_quahog": {
+  "name_en": "Quahog",
+  "name_fr": "Quahog",
+  "title_en": "Clam who sends foes home",
+  "title_fr": "Palourde qui renvoie l'ennemi"
+ },
+ "neutral_quartermastergauj": {
+  "name_en": "Quartermaster Gauj",
+  "name_fr": "Intendant Gauj",
+  "title_en": "Untouchable keeper of stores",
+  "title_fr": "Gardien intouchable des réserves"
+ },
+ "neutral_rawr": {
+  "name_en": "Rawr",
+  "name_fr": "Rawr",
+  "title_en": "Pet who calls more pets",
+  "title_fr": "Compagnon qui appelle des compagnons"
+ },
+ "neutral_razorcraggolem": {
+  "name_en": "Razorcrag Golem",
+  "name_fr": "Golem de roc tranchant",
+  "title_en": "Jagged cliff on legs",
+  "title_fr": "Falaise acérée sur pattes"
+ },
+ "neutral_rejuvenator": {
+  "name_en": "Emerald Rejuvenator",
+  "name_fr": "Régénérateur émeraude",
+  "title_en": "Healer of both sides",
+  "title_fr": "Guérisseur des deux camps"
+ },
+ "neutral_replicator": {
+  "name_en": "Copycog",
+  "name_fr": "Copirouage",
+  "title_en": "Mech who calls its twin",
+  "title_fr": "Machine qui appelle son double"
+ },
+ "neutral_rok": {
+  "name_en": "Rok",
+  "name_fr": "Rok",
+  "title_en": "Rooted little rock pet",
+  "title_fr": "Petit caillou enraciné"
+ },
+ "neutral_rook": {
+  "name_en": "Rook",
+  "name_fr": "Rook",
+  "title_en": "Learner of every craft",
+  "title_fr": "Apprenti de tous les arts"
+ },
+ "neutral_rubyrifter": {
+  "name_en": "Ruby Rifter",
+  "name_fr": "Fendeur de rubis",
+  "title_en": "Fighter fed by wounds",
+  "title_fr": "Combattant nourri de blessures"
+ },
+ "neutral_saberspinemk2": {
+  "name_en": "Frostfire Tiger",
+  "name_fr": "Tigre des fêtes de givre",
+  "title_en": "Festive striped charger",
+  "title_fr": "Fauve rayé des fêtes"
+ },
+ "neutral_sai": {
+  "name_en": "Sai",
+  "name_fr": "Sai",
+  "title_en": "Quiet little companion",
+  "title_fr": "Petit compagnon tranquille"
+ },
+ "neutral_sapphireseer": {
+  "name_en": "Sapphire Seer",
+  "name_fr": "Voyant de saphir",
+  "title_en": "Seer behind a blue shield",
+  "title_fr": "Regard derrière un bouclier bleu"
+ },
+ "neutral_sarlacmk2": {
+  "name_en": "Sarlac the Radiant",
+  "name_fr": "Sarlac la Radieuse",
+  "title_en": "Undying maiden in sunstone",
+  "title_fr": "Guerrière immortelle de pierre solaire"
+ },
+ "neutral_scarzig": {
+  "name_en": "Scarzig",
+  "name_fr": "Scarzig",
+  "title_en": "Feathered knight in waiting",
+  "title_fr": "Chevalier à plumes en devenir"
+ },
+ "neutral_serpenti": {
+  "name_en": "Serpenti",
+  "name_fr": "Serpenti",
+  "title_en": "Coiled double striker",
+  "title_fr": "Serpent au double coup"
+ },
+ "neutral_shadow1": {
+  "name_en": "Wraithling",
+  "name_fr": "Spectrelin",
+  "title_en": "Small shade of the host",
+  "title_fr": "Petite ombre de l'armée"
+ },
+ "neutral_shadow2": {
+  "name_en": "Grinmaw",
+  "name_fr": "Gueule-Rictus",
+  "title_en": "Imp with a crimson grin",
+  "title_fr": "Diablotin au rictus pourpre"
+ },
+ "neutral_shadow3": {
+  "name_en": "Vespergloom",
+  "name_fr": "Vespergloom",
+  "title_en": "Winged shade of cold fire",
+  "title_fr": "Ombre ailée au feu froid"
+ },
+ "neutral_shadowcaster": {
+  "name_en": "Drudging Servant",
+  "name_fr": "Serviteur harassé",
+  "title_en": "Weary winged drudge",
+  "title_fr": "Valet ailé et las"
+ },
+ "neutral_shadowranged": {
+  "name_en": "Blotcoil",
+  "name_fr": "Anneau-d'Encre",
+  "title_en": "Serpent of spilled ink",
+  "title_fr": "Serpent d'encre renversée"
+ },
+ "neutral_shirodogdragon": {
+  "name_en": "Pupwyrm",
+  "name_fr": "Chiot-Vouivre",
+  "title_en": "Puppy with a dragon tail",
+  "title_fr": "Chiot à queue de dragon"
+ },
+ "neutral_shuffler": {
+  "name_en": "Theobule",
+  "name_fr": "Theobule",
+  "title_en": "Dealer of fresh fates",
+  "title_fr": "Donneur de destins neufs"
+ },
+ "neutral_silhouettetracer": {
+  "name_en": "Silhouette Tracer",
+  "name_fr": "Traceur de silhouettes",
+  "title_en": "Guide of the sudden step",
+  "title_fr": "Guide du pas soudain"
+ },
+ "neutral_silverbeak": {
+  "name_en": "Silverbeak",
+  "name_fr": "Bec-d'Argent",
+  "title_en": "Silver-feathered striker",
+  "title_fr": "Frappeur aux plumes d'argent"
+ },
+ "neutral_silvermech": {
+  "name_en": "S.I.L.V.E.R.",
+  "name_fr": "S.I.L.V.E.R.",
+  "title_en": "Mech who shares every gift",
+  "title_fr": "Machine qui partage tout don"
+ },
+ "neutral_singletonmythron": {
+  "name_en": "Mythron Wanderer",
+  "name_fr": "Vagabond de Mythron",
+  "title_en": "Seeker of the unique path",
+  "title_fr": "Chercheur du chemin unique"
+ },
+ "neutral_sinistersilhouette": {
+  "name_en": "Sinister Silhouette",
+  "name_fr": "Silhouette sinistre",
+  "title_en": "Shadow no blade can reach",
+  "title_fr": "Ombre qu'aucune lame n'atteint"
+ },
+ "neutral_sister": {
+  "name_en": "Sworn Sister L'Kian",
+  "name_fr": "Sœur jurée L'Kian",
+  "title_en": "Oracle of borrowed lore",
+  "title_fr": "Oracle du savoir emprunté"
+ },
+ "neutral_skywing": {
+  "name_en": "Skywing",
+  "name_fr": "Aile-du-Ciel",
+  "title_en": "Leader of the flying host",
+  "title_fr": "Chef de l'armée volante"
+ },
+ "neutral_soboro": {
+  "name_en": "Soboro",
+  "name_fr": "Soboro",
+  "title_en": "Slayer of the unaligned",
+  "title_fr": "Tueur des sans-bannière"
+ },
+ "neutral_sol": {
+  "name_en": "Sol",
+  "name_fr": "Sol",
+  "title_en": "Pet who wakes the others",
+  "title_fr": "Compagnon qui réveille les autres"
+ },
+ "neutral_spelljammer": {
+  "name_en": "Lorestorm",
+  "name_fr": "Tempête-de-Savoir",
+  "title_en": "Giver of knowledge to all",
+  "title_fr": "Donneur de savoir à tous"
+ },
+ "neutral_spellsammermk2": {
+  "name_en": "Gloomstorm",
+  "name_fr": "Tempête-d'Ombre",
+  "title_en": "Dark herald of shared lore",
+  "title_fr": "Héraut sombre du savoir partagé"
+ },
+ "neutral_spellspark": {
+  "name_en": "Spellspark",
+  "name_fr": "Étincelle de sort",
+  "title_en": "Quick spark of magic",
+  "title_fr": "Vif éclat de magie"
+ },
+ "neutral_spiritscribe": {
+  "name_en": "Grailmaster",
+  "name_fr": "Maître du Graal",
+  "title_en": "Scribe of random virtues",
+  "title_fr": "Scribe des vertus au hasard"
+ },
+ "neutral_sunelemental": {
+  "name_en": "Sun Elemental",
+  "name_fr": "Élémentaire solaire",
+  "title_en": "Warmth that hardens allies",
+  "title_fr": "Chaleur qui endurcit les alliés"
+ },
+ "neutral_sunsetparagon": {
+  "name_en": "Sunset Paragon",
+  "name_fr": "Parangon du couchant",
+  "title_en": "Mirror of turned blows",
+  "title_fr": "Miroir des coups retournés"
+ },
+ "neutral_sunsteeldefender": {
+  "name_en": "Sunsteel Defender",
+  "name_fr": "Défenseur d'acier solaire",
+  "title_en": "Shield of the first blow",
+  "title_fr": "Bouclier du premier coup"
+ },
+ "neutral_superdoxx": {
+  "name_en": "Chirpuka",
+  "name_fr": "Chirpuka",
+  "title_en": "Mother of the little guards",
+  "title_fr": "Mère des petits gardiens"
+ },
+ "neutral_superscarzig": {
+  "name_en": "Scarzig, Feather Knight",
+  "name_fr": "Scarzig, chevalier de plume",
+  "title_en": "Champion who lifts the flock",
+  "title_fr": "Champion qui élève la volée"
+ },
+ "neutral_swordofakrane": {
+  "name_en": "First Sword of Akrane",
+  "name_fr": "Première Épée d'Akrane",
+  "title_en": "Blade that sharpens the ranks",
+  "title_fr": "Lame qui aiguise les rangs"
+ },
+ "neutral_syvrel": {
+  "name_en": "Syvrel the Exile",
+  "name_fr": "Syvrel l'Exilé",
+  "title_en": "Archer who drags his prey",
+  "title_fr": "Archer qui traîne sa proie"
+ },
+ "neutral_taura": {
+  "name_en": "Blood Taura",
+  "name_fr": "Taura de sang",
+  "title_en": "Bull priced in blood",
+  "title_fr": "Taureau payé en sang"
+ },
+ "neutral_tethermancer": {
+  "name_en": "Tethermancer",
+  "name_fr": "Tethermancien",
+  "title_en": "Guard who unbinds attackers",
+  "title_fr": "Garde qui délie les assaillants"
+ },
+ "neutral_thecollective": {
+  "name_en": "Project Ω",
+  "name_fr": "Projet Ω",
+  "title_en": "Sum of every machine",
+  "title_fr": "Somme de toutes les machines"
+ },
+ "neutral_thegreatprotector": {
+  "name_en": "Impervious Giago",
+  "name_fr": "Giago l'Impassible",
+  "title_en": "Wall angered by blows",
+  "title_fr": "Mur que les coups irritent"
+ },
+ "neutral_thescientist": {
+  "name_en": "Tessarion",
+  "name_fr": "Tessarion",
+  "title_en": "Hooded mage of floating cubes",
+  "title_fr": "Mage encapuchonné aux cubes flottants"
+ },
+ "neutral_thunderhorn": {
+  "name_en": "Thunderhorn",
+  "name_fr": "Corne-Tonnerre",
+  "title_en": "Beast whose strike spreads",
+  "title_fr": "Bête au coup contagieux"
+ },
+ "neutral_timekeeper": {
+  "name_en": "Timekeeper",
+  "name_fr": "Gardien du temps",
+  "title_en": "Hastener of builders",
+  "title_fr": "Accélérateur des chantiers"
+ },
+ "neutral_tombstone": {
+  "name_en": "Tombstone",
+  "name_fr": "Pierre tombale",
+  "title_en": "Grave that guards the way",
+  "title_fr": "Tombe qui garde le passage"
+ },
+ "neutral_tribalcaster": {
+  "name_en": "Necroseer",
+  "name_fr": "Nécrovoyant",
+  "title_en": "Seer who speaks in death",
+  "title_fr": "Voyant qui parle en mourant"
+ },
+ "neutral_tribalmelee1": {
+  "name_en": "Rusk Blackedge",
+  "name_fr": "Rusk Blackedge",
+  "title_en": "Tribal blade with red locks",
+  "title_fr": "Lame tribale aux mèches rouges"
+ },
+ "neutral_tribalmelee2": {
+  "name_en": "Broken Captive",
+  "name_fr": "Captif brisé",
+  "title_en": "Prisoner who runs at once",
+  "title_fr": "Prisonnier qui s'élance aussitôt"
+ },
+ "neutral_tribalmelee3": {
+  "name_en": "Dispirited Prisoner",
+  "name_fr": "Prisonnier abattu",
+  "title_en": "Captive with nothing left",
+  "title_fr": "Captif qui a tout perdu"
+ },
+ "neutral_tribalmelee4": {
+  "name_en": "Tavek Redshield",
+  "name_fr": "Tavek Bouclier-Rouge",
+  "title_en": "Tribal shield and sickle",
+  "title_fr": "Bouclier et faucille tribaux"
+ },
+ "neutral_tribalranged1": {
+  "name_en": "Vale Hunter",
+  "name_fr": "Chasseur du Val",
+  "title_en": "Archer of the hidden valley",
+  "title_fr": "Archer de la vallée cachée"
+ },
+ "neutral_tribalranged2": {
+  "name_en": "Yarrow Hornbow",
+  "name_fr": "Yarrow Hornbow",
+  "title_en": "Horned archer of the plains",
+  "title_fr": "Archer cornu des plaines"
+ },
+ "neutral_trinitywing": {
+  "name_en": "Trinity Wing",
+  "name_fr": "Aile de la Trinité",
+  "title_en": "Dragon of three teachings",
+  "title_fr": "Dragon des trois enseignements"
+ },
+ "neutral_ubo": {
+  "name_en": "Ubo",
+  "name_fr": "Ubo",
+  "title_en": "Little winged companion",
+  "title_fr": "Petit compagnon ailé"
+ },
+ "neutral_unseven": {
+  "name_en": "Unseven",
+  "name_fr": "Unseven",
+  "title_en": "Herald of last wishes",
+  "title_fr": "Héraut des dernières volontés"
+ },
+ "neutral_veteranflamewing": {
+  "name_en": "Emberwyrm",
+  "name_fr": "Wyrm de braise",
+  "title_en": "Seasoned drake of embers",
+  "title_fr": "Dragon aguerri des braises"
+ },
+ "neutral_vex": {
+  "name_en": "Vox",
+  "name_fr": "Vox",
+  "title_en": "Voice of the first lesson",
+  "title_fr": "Voix de la première leçon"
+ },
+ "neutral_voidhunter": {
+  "name_en": "Void Hunter",
+  "name_fr": "Chasseur du néant",
+  "title_en": "Tracker who leaves a clue",
+  "title_fr": "Pisteur qui laisse un indice"
+ },
+ "neutral_wartalon": {
+  "name_en": "War Talon",
+  "name_fr": "Serre de guerre",
+  "title_en": "Clawed guard of two strikes",
+  "title_fr": "Gardien griffu aux deux coups"
+ },
+ "neutral_whitewidow": {
+  "name_en": "Pale Widow",
+  "name_fr": "Veuve pâle",
+  "title_en": "Spider of sudden stings",
+  "title_fr": "Araignée aux piqûres soudaines"
+ },
+ "neutral_wildtahr": {
+  "name_en": "Wild Tahr",
+  "name_fr": "Tahr sauvage",
+  "title_en": "Goat who answers charges",
+  "title_fr": "Chèvre qui répond aux charges"
+ },
+ "neutral_windrunner": {
+  "name_en": "Wind Runner",
+  "name_fr": "Coureur du vent",
+  "title_en": "Runner who lifts the ranks",
+  "title_fr": "Coureur qui relève les rangs"
+ },
+ "neutral_windstopper": {
+  "name_en": "Artifact Hunter",
+  "name_fr": "Chasseur d'artefacts",
+  "title_en": "Seeker of buried relics",
+  "title_fr": "Chercheur de reliques enfouies"
+ },
+ "neutral_wingsofparadise": {
+  "name_en": "Wings of Paradise",
+  "name_fr": "Ailes du paradis",
+  "title_en": "Bird of sudden fury",
+  "title_fr": "Oiseau à la fureur soudaine"
+ },
+ "neutral_xho": {
+  "name_en": "Blazetail",
+  "name_fr": "Queue-de-Flamme",
+  "title_en": "Spirit with a burning tail",
+  "title_fr": "Esprit à queue ardente"
+ },
+ "neutral_xyle01": {
+  "name_en": "Fatesealer",
+  "name_fr": "Scelle-Destin",
+  "title_en": "Sealer of royal fates",
+  "title_fr": "Sceau des destins royaux"
+ },
+ "neutral_xyle02": {
+  "name_en": "Futureshaker",
+  "name_fr": "Secoue-Avenir",
+  "title_en": "Shaker of common futures",
+  "title_fr": "Agitateur des avenirs communs"
+ },
+ "neutral_xyle03": {
+  "name_en": "Fortuneshaper",
+  "name_fr": "Façonne-Fortune",
+  "title_en": "Shaper of rare fortunes",
+  "title_fr": "Sculpteur des fortunes rares"
+ },
+ "neutral_yun": {
+  "name_en": "Yun",
+  "name_fr": "Yun",
+  "title_en": "Cheerful little companion",
+  "title_fr": "Petit compagnon joyeux"
+ },
+ "neutral_z0r": {
+  "name_en": "Z0r",
+  "name_fr": "Z0r",
+  "title_en": "Little mech that leaves parts",
+  "title_fr": "Petite machine semeuse de pièces"
+ },
+ "neutral_zenrui": {
+  "name_en": "Zen'Rui, the Blightspawned",
+  "name_fr": "Zen'Rui, l'Engeance du fléau",
+  "title_en": "Thief of feeble wills",
+  "title_fr": "Voleur des volontés faibles"
+ },
+ "neutral_zukong": {
+  "name_en": "Zukong",
+  "name_fr": "Zukong",
+  "title_en": "Monkey king of the pets",
+  "title_fr": "Roi singe des compagnons"
+ },
+ "neutral_zurael": {
+  "name_en": "Zurael, the Lifegiver",
+  "name_fr": "Zurael, Porte-Vie",
+  "title_en": "Raiser of the newly fallen",
+  "title_fr": "Releveur des morts récents"
+ },
+ "neutral_zyx": {
+  "name_en": "Zyx",
+  "name_fr": "Zyx",
+  "title_en": "Imp who splits in two",
+  "title_fr": "Diablotin qui se dédouble"
+ },
+ "neutral_zyxfestive": {
+  "name_en": "Frostfire Imp",
+  "name_fr": "Diablotin des fêtes",
+  "title_en": "Holiday imp of mischief",
+  "title_fr": "Lutin farceur des fêtes"
+ },
+ "prop_cranewisp": {
+  "name_en": "Rosewisp Crane",
+  "name_fr": "Grue Feu-Follet",
+  "title_en": "Drifting spirit with pink wings",
+  "title_fr": "Esprit errant aux ailes roses"
+ }
+}

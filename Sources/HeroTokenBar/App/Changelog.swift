@@ -19,6 +19,20 @@ struct Changelog: Sendable, Identifiable {
     private static func fixed(_ en: String, _ fr: String) -> Entry { Entry(kind: .fixed, text: Phrase(en, fr)) }
 
     static let all: [Changelog] = [
+        Changelog(version: "3.0.0", date: "2026-12-11", entries: [
+            new("A new game: heroes who fight by themselves on your tokens, turn by turn, with speed, skills and effects.",
+                "Un nouveau jeu : des héros qui combattent seuls grâce à tes tokens, au tour par tour, avec vitesse, compétences et effets."),
+            new("693 heroes, every unit of the art pack, in 13 factions, from common to mythic.",
+                "693 héros, toutes les unités du pack graphique, en 13 factions, de commun à mythique."),
+            new("The steward plays for you: teams, growth, gear, market, rewards. You choose whom to build first and the week's goal.",
+                "L'intendant joue pour toi : équipes, croissance, équipement, marché, récompenses. Tu choisis qui construire et l'objectif de la semaine."),
+            new("Bosses with a mechanic hold your team: the game says why and proposes a team of your heroes that wins.",
+                "Des boss à mécanique bloquent ton équipe : le jeu dit pourquoi et propose une équipe de tes héros qui gagne."),
+            new("When you come back: what happened while you worked, already done for you.",
+                "À ton retour : ce qui s'est passé pendant que tu codais, déjà fait pour toi."),
+            better("A simple, clear look, and a new adventure from the start: your game of before stays untouched in its own file.",
+                   "Un look simple et clair, et une nouvelle aventure dès le début : ta partie d'avant reste intacte dans son propre fichier."),
+        ]),
         Changelog(version: "2.8.1", date: "2026-12-09", entries: [
             fixed("Your team stops four minutes after your last tokens and waits by the lantern, even with the panel open: it used to walk on.", "Ton équipe s'arrête quatre minutes après tes derniers tokens et attend près de la lanterne, même panneau ouvert : elle marchait sans fin."),
             better("While it waits, the place hardly moves, like a camera held by hand.", "Pendant qu'elle attend, le décor bouge à peine, comme une caméra tenue à la main."),
@@ -39,7 +53,7 @@ struct Changelog: Sendable, Identifiable {
             better("The Guild is now the Citadel, and the wish page says what a wish does.", "La Guilde devient la Citadelle, et la page du vœu dit ce qu'un vœu change."),
         ]),
         Changelog(version: "2.6.0", date: "2026-12-08", entries: [
-            new("Updates in one press: the game tells you when a new version is out, installs it and restarts by itself. Your game stays as it is.", "La mise à jour en un clic : le jeu te dit quand une nouvelle version est sortie, l'installe et redémarre tout seul. Ta partie reste telle quelle."),
+            new("Updates in one press: the game tells you when a new version is out, installs it and restarts by itself. Your game is kept.", "La mise à jour en un clic : le jeu te dit quand une nouvelle version est sortie, l'installe et redémarre tout seul. Ta partie reste telle quelle."),
         ]),
         Changelog(version: "2.5.0", date: "2026-12-08", entries: [
             new("A new name: HeroTokenBar. Your game, your settings and opening at login came along by themselves.", "Un nouveau nom : HeroTokenBar. Ta partie, tes réglages et l'ouverture au démarrage ont suivi tout seuls."),

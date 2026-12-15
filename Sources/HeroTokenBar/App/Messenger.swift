@@ -1,4 +1,5 @@
 import AppKit
+import HeroRules
 import UserNotifications
 
 /// Tells the player what is worth an interruption, and nothing else: news of one kind at most once in a while, and a
@@ -8,13 +9,13 @@ final class Messenger: NSObject, UNUserNotificationCenterDelegate {
     enum Destination { case tab(Tab, Page?) }
 
     private let settings: AppSettings
-    private let store: GameStore
+    private let store: AccountStore
     private let onOpen: (Destination) -> Void
     private var last: [String: Date] = [:]
     private var destinations: [String: Destination] = [:]
     private var count = 0
 
-    init(settings: AppSettings, store: GameStore, onOpen: @escaping (Destination) -> Void) {
+    init(settings: AppSettings, store: AccountStore, onOpen: @escaping (Destination) -> Void) {
         self.settings = settings
         self.store = store
         self.onOpen = onOpen
@@ -35,48 +36,34 @@ final class Messenger: NSObject, UNUserNotificationCenterDelegate {
         enum Group { case choice, find, fight }
     }
 
-    static func news(_ notice: Notice, guild: GuildState) -> News? {
-        switch notice {
-        case .boss(let id):
-            guard let boss = Monster.byID[id]?.name else { return nil }
-            return News(kind: "boss", title: tr("\(boss.en) is ahead", "\(boss.fr) est en vue"), body: tr("The team meets it at the end of this step.", "L'équipe l'affronte à la fin de cette étape."), group: .fight, gap: 1800)
-        case .bossBeaten(let id):
-            guard let boss = Monster.byID[id]?.name else { return nil }
-            return News(kind: "beaten", title: tr("\(boss.en) has fallen", "\(boss.fr) est tombé"), body: tr("A region conquered, and the next one opens.", "Une région conquise, et la suivante s'ouvre."), group: .fight, gap: 1800)
-        case .defeat(let floor, let camp):
-            return News(kind: "defeat", title: tr("Beaten in \(Waypoint(floor: floor).text)", "Équipe battue en \(Waypoint(floor: floor).text)"), body: tr("It starts again from the camp in \(Waypoint(floor: camp).text), and wants its revenge: +\(Int(Campaign.revengeDamage))% damage.", "Elle repart du camp en \(Waypoint(floor: camp).text) et veut sa revanche : +\(Int(Campaign.revengeDamage)) % de dégâts."), group: .fight, gap: 3600)
-        case .trained(let id):
-            guard let hero = Cast.byID[id]?.name else { return nil }
-            return News(kind: "trained", title: tr("\(hero.en) has finished training", "\(hero.fr) a fini son entraînement"), body: tr("Level with the team: is there a place for them?", "Au niveau de l'équipe : une place pour ce héros ?"), group: .choice)
-        case .find(let item): return News(kind: "find", title: item.name, body: tr("\(item.rarity.name.en) find in \(guild.biome.name.en).", "Trouvaille de rareté \(item.rarity.name.fr.lowercased()), \(guild.biome.name.fr)."), group: .find)
-        case .rareMonster(let id):
-            guard let monster = Monster.byID[id] else { return nil }
-            return News(kind: "rare", title: monster.name.text, body: tr("A creature few have met. It is in the bestiary.", "Une créature que peu ont croisée. Elle est dans le bestiaire."), group: .find)
-        case .variant(let id, let variant):
-            guard let monster = Monster.byID[id] else { return nil }
-            return News(kind: "variant", title: "\(monster.name.text) (\(variant.name.text.localizedLowercase))", body: variant.line.text + tr(" One in \(Numbers.full(Int(variant.oneIn))).", " Un sur \(Numbers.full(Int(variant.oneIn)))."), group: .find)
-        case .page(let biome, let goal): return News(kind: "page", title: tr("Bestiary: \(goal.name.en.lowercased())", "Bestiaire : \(goal.name.fr.lowercased())"), body: biome.name.text, group: .find)
-        case .relicOffer: return News(kind: "relic", title: tr("Three relics, one to keep", "Trois reliques, une à garder"), body: tr("A bonus for the whole team: choose one.", "Un bonus pour toute l'équipe : choisis-en une."), group: .choice, gap: 1800)
-        case .flame(let grade):
-            guard grade != .plain else { return nil }
-            return News(kind: "flame", title: grade.name.text, body: tr("A hero to summon, rarer than usual.", "Un héros à invoquer, plus rare que d'habitude."), group: .choice, gap: 1800)
-        case .talent(let name): return News(kind: "talent", title: tr("\(name) has a talent to choose", "\(name) a un talent à choisir"), body: tr("One of three, changed whenever you like.", "Un parmi trois, modifiable quand tu veux."), group: .choice, gap: 3600)
-        case .riftEnd(let step, let isBest): return News(kind: "rift", title: tr("The Rift closes at step \(step)", "La Faille se referme au palier \(step)"), body: isBest ? tr("The week's best.", "Le meilleur de la semaine.") : tr("The adventure goes on.", "L'aventure reprend."), group: .fight)
-        case .huntEnd(let biome, let finished): return News(kind: "hunt", title: tr("Back from the hunt", "Retour de chasse"), body: biome.name.text + (finished ? "" : tr(", sooner than planned", ", plus tôt que prévu")), group: .fight)
-        case .fork, .feat, .bounties: return nil
+    static func news(_ entry: Entry) -> News? {
+        func name(_ kind: String) -> String { Roster.byID[kind]?.shortName ?? kind }
+        switch entry.kind {
+        case .summoned(let kind, _):
+            guard let data = Roster.byID[kind] else { return nil }
+            return News(kind: "summon", title: tr("\(data.rarity.name.en) hero: \(data.name.en)", "Héros \(data.rarity.name.fr.lowercased()) : \(data.name.fr)"), body: data.title.text, group: .find)
+        case .ranked(let kind, let stars): return News(kind: "rank", title: tr("\(name(kind)) reaches \(stars) stars", "\(name(kind)) passe à \(stars) étoiles"), body: tr("A new level cap, and much higher stats.", "Un nouveau niveau maximum, et des stats bien plus hautes."), group: .find)
+        case .ascended(let kind, let step): return News(kind: "ascend", title: tr("\(name(kind)) ascends", "\(name(kind)) fait une ascension"), body: tr("Step \(step) of 6.", "Palier \(step) sur 6."), group: .find)
+        case .gear(let rarity, let stars): return News(kind: "gear", title: tr("\(rarity.name.en) gear, \(stars) stars", "Équipement \(rarity.name.fr.lowercased()), \(stars) étoiles"), body: tr("It is in the vault.", "Il est dans le coffre."), group: .find, gap: 1800)
+        case .stage(let label): return News(kind: "stage", title: tr("Chapter cleared: \(label)", "Chapitre terminé : \(label)"), body: tr("The next one opens.", "Le suivant s'ouvre."), group: .fight, gap: 1800)
+        case .league(let league):
+            guard let l = Arena.League(rawValue: league) else { return nil }
+            return News(kind: "league", title: tr("Arena: \(l.name.en) league", "Arène : ligue \(l.name.fr)"), body: tr("Better prizes at the end of the week.", "De meilleurs prix en fin de semaine."), group: .fight)
+        case .mission(let id):
+            guard let mission = Missions.all.first(where: { $0.id == id }) else { return nil }
+            return News(kind: "mission", title: tr("Mission done", "Mission accomplie"), body: mission.text.text, group: .find, gap: 900)
+        case .fused(let kind): return News(kind: "fusion", title: tr("Fusion: \(name(kind))", "Fusion : \(name(kind))"), body: tr("A legendary hero joins you.", "Un héros légendaire te rejoint."), group: .find)
+        case .battle, .leveled, .chest, .quest, .adopted: return nil
         }
     }
 
-    private func destination(_ notice: Notice) -> Destination {
-        switch notice {
-        case .find(let item): .tab(.team, .item(item.id))
-        case .rareMonster(let id), .variant(let id, _): .tab(.collection, .creature(id))
-        case .page(let biome, _): .tab(.collection, .bestiary(biome))
-        case .relicOffer: .tab(.team, .relics)
-        case .flame: .tab(.call, nil)
-        case .trained(let id): .tab(.team, .hero(id))
-        case .talent(let name): .tab(.team, store.guild.heroes.first { $0.name == name }.map { .hero($0.cast) })
-        default: .tab(.descent, nil)
+    private func destination(_ entry: Entry) -> Destination {
+        switch entry.kind {
+        case .summoned, .ranked, .ascended, .fused: .tab(.heroes, nil)
+        case .gear: .tab(.citadel, .gear)
+        case .league: .tab(.places, .arena)
+        case .mission: .tab(.home, .missions)
+        default: .tab(.home, nil)
         }
     }
 
@@ -92,12 +79,12 @@ final class Messenger: NSObject, UNUserNotificationCenterDelegate {
         let alerts = alarm.look(at: limits)
         settings.limitAlarm = alarm
         guard settings.tellsLimits, let worst = alerts.first else { return }
-        send(Messenger.news(worst, tool: names[worst.group.tool] ?? worst.group.tool, now: Date()), .tab(.descent, .tokens))
+        send(Messenger.news(worst, tool: names[worst.group.tool] ?? worst.group.tool, now: Date()), .tab(.home, .tokens))
     }
 
-    func tell(_ notices: [Notice]) {
+    func tell(_ notices: [Entry]) {
         for notice in notices {
-            guard let news = Messenger.news(notice, guild: store.guild) else { continue }
+            guard let news = Messenger.news(notice) else { continue }
             let wanted = switch news.group {
             case .choice: settings.tellsChoices
             case .find: settings.tellsFinds
@@ -129,7 +116,7 @@ final class Messenger: NSObject, UNUserNotificationCenterDelegate {
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let id = response.notification.request.identifier
-        await MainActor.run { if let destination = destinations[id] { onOpen(destination) } else { onOpen(.tab(.descent, nil)) } }
+        await MainActor.run { if let destination = destinations[id] { onOpen(destination) } else { onOpen(.tab(.home, nil)) } }
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions { [.banner] }

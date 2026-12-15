@@ -1,3 +1,4 @@
+import HeroRules
 import XCTest
 @testable import HeroTokenBar
 
@@ -99,14 +100,13 @@ final class TokenBookTests: XCTestCase {
 
     /// What the team does is written on the day it does it, and what was burnt is told by tool.
     @MainActor func testTokensBecomeDeeds() {
-        let store = GameStore(file: nil)
-        store.found(name: "", founders: Founders.all[0], seed: 5)
-        let day = LocalUsageReader.todayKey(), before = store.save.deeds[day]?.rooms ?? 0
-        _ = store.step(store.guild.delve.cost * 3, rooms: 3)
-        XCTAssertGreaterThan(store.save.deeds[day]?.rooms ?? 0, before)
-        XCTAssertEqual(store.take(["codex": [day: 500]]), [:], "seen for the first time on the founding day: it was there before")
-        XCTAssertEqual(store.take(["codex": [day: 1700]]), ["codex": 1200])
-        XCTAssertEqual(store.take(["codex": [day: 1700]]), [:])
+        let store = AccountStore(file: nil)
+        store.found(name: "", starter: Play.starters[0])
+        XCTAssertGreaterThan(store.save.deeds[Moment.of(Date()).day]?.rooms ?? 0, 0, "the founding's energy is spent at once, and counted today")
+        let today = LocalUsageReader.todayKey()
+        XCTAssertEqual(store.take(["codex": [today: 500]]), [:], "seen for the first time on the founding day: it was there before")
+        XCTAssertEqual(store.take(["codex": [today: 1700]]), ["codex": 1200])
+        XCTAssertEqual(store.take(["codex": [today: 1700]]), [:])
     }
 
     @MainActor func testGiftsInARowAreOne() {

@@ -1,11 +1,12 @@
 import AppKit
+import HeroRules
 import Observation
 import SwiftUI
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = AppSettings()
-    private lazy var store = GameStore(file: SaveFile())
+    private lazy var store = AccountStore(file: SaveFile())
     private let meter = TokenMeter.live()
     private let limits = LimitKeeper()
     private let stage = StageModel()
@@ -38,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let item = StatusItem(store: store, meter: meter, limits: limits, settings: settings)
         statusItem = item
         item.onClick = { [weak self] in self?.toggle() }
-        panel.onClose = { [weak self] in self?.store.watchOn(); self?.statusItem?.isLit = false }
+        panel.onClose = { [weak self] in self?.store.markSeen(); self?.statusItem?.isLit = false }
         store.onNotices = { [weak self] in self?.messenger.tell($0) }
         meter.onRead = { [weak self] observed in self?.read(observed) }
         messenger.start()
@@ -53,9 +54,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         limits.start { [weak self] in self?.settings.readsLimits ?? false }
         observe()
         watchLimits()
-        Tour.start(Tour.Guide(store: store, stage: stage, navigator: navigator, open: { [weak self] in self?.open() }, close: { panel.close() },
-                              window: { panel.isVisible ? panel.shown : nil }, button: { item.button }))
-        if Tour.folder == nil { startUpdates() }
+        startUpdates()
+        startClock()
         // A new player has nothing to look for in the menu bar yet. Back from an update, the panel was open.
         if !store.isFounded || settings.returnsFromUpdate {
             settings.returnsFromUpdate = false
@@ -127,9 +127,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func open() {
         guard let panel, let item = statusItem else { return }
-        store.arrive()
+        store.tend()
         refreshPace()
-        stage.begin(store, replaying: store.recap != nil)
+        stage.begin(store, replaying: !store.battles.isEmpty)
         panel.open(under: item.frame)
         item.isLit = true
         Task { await meter.read() }
@@ -152,20 +152,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Rooms crossed while the panel is open go to the stage. The whole save is watched, and every read of the tools
-    /// changes it: this is no sign of tokens, only `GameStore.lastBurn` is.
+    /// Battles fought while the panel is open go to the stage.
     private func observe() {
-        withObservationTracking { _ = store.save.guild.nextEntry } onChange: { [weak self] in
+        withObservationTracking { _ = store.foughtCount } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
                 if self.panel?.isVisible == true, self.store.isFounded {
                     self.refreshPace()
                     self.stage.follow(self.store)
-                    self.store.watchOn()
+                    self.store.markSeen()
                 }
                 self.observe()
             }
         }
+    }
+
+    private var clock: Timer?
+
+    /// Every minute: keys come back, quests renew, the steward spends what came in.
+    private func startClock() {
+        let timer = Timer(timeInterval: 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.store.tend() } }
+        timer.tolerance = 10
+        RunLoop.main.add(timer, forMode: .common)
+        clock = timer
     }
 }
 
@@ -205,6 +214,11 @@ enum EditMenu {
         edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         item.submenu = edit
         menu.addItem(item)
+        // Command-Q quits while the panel is open.
+        let app = NSMenuItem(), quit = NSMenu(title: "HeroTokenBar")
+        quit.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        app.submenu = quit
+        menu.addItem(app)
         return menu
     }
 }

@@ -1,3 +1,4 @@
+import HeroRules
 import SwiftUI
 
 /// What happens between the light and the hero, for those one waits months for. The legendary and the mythic come out of a
@@ -9,11 +10,12 @@ struct Splendor {
     let rarity: Rarity
     let seed: UInt64
 
-    init?(_ called: Called) {
-        guard called.isPrismatic || called.who.rarity >= .legendary else { return nil }
-        kind = called.isPrismatic ? .glass : .pillar
-        rarity = called.who.rarity
-        seed = Dice.hash("splendor:\(called.figure)")
+    /// Legendary and mythic heroes arrive in a pillar of light; a mythic one also breaks the picture.
+    init?(rarity: Rarity, id: String) {
+        guard rarity >= .legendary else { return nil }
+        kind = rarity == .mythic ? .glass : .pillar
+        self.rarity = rarity
+        seed = Dice.hash("splendor:\(id)")
     }
 
     /// Seconds it lasts, until the hero is seen.
@@ -276,7 +278,6 @@ struct PrismBadge: View {
         .foregroundStyle(Ink.pit).padding(.horizontal, isShort ? 4 : 9).frame(height: isShort ? 14 : 22)
         .background(LinearGradient(colors: (0...6).map { Splendor.hue(Double($0) / 7, saturation: 0.42) }, startPoint: .leading, endPoint: .trailing), in: Capsule())
         .fixedSize()
-        .help(tr("Prismatic: one hero in \(Int(1 / Calling.prismaticOdds))", "Prismatique : un héros sur \(Int(1 / Calling.prismaticOdds))"))
         .accessibilityLabel(tr("Prismatic", "Prismatique"))
     }
 }

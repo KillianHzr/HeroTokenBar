@@ -1,146 +1,168 @@
+import HeroRules
 import SwiftUI
 
 /// Every word of the game a newcomer may stumble on, explained the same way: what it is for, how to get some.
 enum Topic: String, CaseIterable, Identifiable {
-    case tokens, boss, revenge, potion, gold, flame, crest, essence
-    case power, teamBonus, training, awakening, prismatic, items, relic
-    case blessing, path, effects, missions, creatures, rift, rebirth, autopilot
+    case tokens, energy, steward, affinity, rarity, role, faction, stars, levels, ascension, skills, masteries, leader
+    case gear, sets, upgrade, hall, index, campaign, dungeons, keeps, colossus, tower, trials, arena
+    case shards, pity, fusion, quests, missions, event, market, training, crystals, gold, medals
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .tokens: tr("Tokens", "Les tokens")
-        case .boss: tr("The campaign", "La campagne")
-        case .revenge: tr("Revenge", "La revanche")
-        case .potion: tr("Potions", "Les potions")
-        case .gold: tr("Gold", "L'or")
-        case .flame: tr("Flames", "Les flammes")
-        case .crest: tr("Crests", "Les écussons")
-        case .essence: tr("Essence", "L'essence")
-        case .power: tr("Team power", "La puissance de l'équipe")
-        case .teamBonus: tr("Team bonus", "Le bonus d'équipe")
+        case .energy: tr("Energy", "L'énergie")
+        case .steward: tr("The steward", "L'intendant")
+        case .affinity: tr("Affinities", "Les affinités")
+        case .rarity: tr("Rarity", "La rareté")
+        case .role: tr("Roles", "Les rôles")
+        case .faction: tr("Factions", "Les factions")
+        case .stars: tr("Stars", "Les étoiles")
+        case .levels: tr("Levels", "Les niveaux")
+        case .ascension: tr("Ascension", "L'ascension")
+        case .skills: tr("Skills and books", "Compétences et grimoires")
+        case .masteries: tr("Masteries", "Les maîtrises")
+        case .leader: tr("The leader", "Le chef d'équipe")
+        case .gear: tr("Gear", "L'équipement")
+        case .sets: tr("Gear sets", "Les sets")
+        case .upgrade: tr("Upgrading gear", "Améliorer l'équipement")
+        case .hall: tr("The hall", "Le hall")
+        case .index: tr("The index", "L'index")
+        case .campaign: tr("The campaign", "La campagne")
+        case .dungeons: tr("Dungeons", "Les donjons")
+        case .keeps: tr("Keeps", "Les sanctuaires")
+        case .colossus: tr("The Colossus", "Le Colosse")
+        case .tower: tr("The Spire", "La Flèche")
+        case .trials: tr("Faction trials", "Les épreuves de faction")
+        case .arena: tr("The Arena", "L'Arène")
+        case .shards: tr("Shards", "Les éclats")
+        case .pity: tr("The guarantee", "La garantie")
+        case .fusion: tr("Fusion", "La fusion")
+        case .quests: tr("Quests", "Les quêtes")
+        case .missions: tr("Missions", "Les missions")
+        case .event: tr("The week's tournament", "Le tournoi de la semaine")
+        case .market: tr("The market", "Le marché")
         case .training: tr("Training", "L'entraînement")
-        case .awakening: tr("Awakening", "L'éveil")
-        case .prismatic: tr("Prismatic heroes", "Les héros prismatiques")
-        case .items: tr("Items", "Les objets")
-        case .relic: tr("Relics", "Les reliques")
-        case .blessing: tr("Blessings", "Les bénédictions")
-        case .path: tr("Paths", "Les chemins")
-        case .effects: tr("Current effects", "Les effets en cours")
-        case .missions: tr("Daily missions", "Les missions du jour")
-        case .creatures: tr("Bestiary", "Le bestiaire")
-        case .rift: tr("The Rift", "La Faille")
-        case .rebirth: tr("Rebirth", "La renaissance")
-        case .autopilot: tr("Autopilot", "Le pilote automatique")
-        }
-    }
-
-    /// A picture of the game, or a symbol.
-    var picture: String? {
-        switch self {
-        case .potion: "icon/flask"
-        case .gold: "icon/gold"
-        case .crest: "icon/crest"
-        case .essence: "icon/essence"
-        case .items: "item/sword2"
-        case .relic: "relic/whetstone"
-        case .blessing: "altar/light"
-        case .path: "route/garden"
-        case .rebirth: "icon/ember"
-        case .creatures: "icon/bestiary"
-        default: nil
+        case .crystals: tr("Crystals", "Les cristaux")
+        case .gold: tr("Gold", "L'or")
+        case .medals: tr("Medals", "Les médailles")
         }
     }
 
     var symbol: String {
         switch self {
         case .tokens: "terminal.fill"
-        case .boss: "map.fill"
-        case .revenge: "arrow.counterclockwise"
-        case .flame: "flame.fill"
-        case .power: "bolt.fill"
-        case .teamBonus: "person.2.fill"
+        case .energy: "bolt.fill"
+        case .steward: "gearshape.2.fill"
+        case .affinity: "circle.hexagonpath.fill"
+        case .rarity: "star.fill"
+        case .role: "person.crop.square.fill"
+        case .faction: "flag.fill"
+        case .stars: "star.circle.fill"
+        case .levels: "arrow.up.circle.fill"
+        case .ascension: "flask.fill"
+        case .skills: "book.closed.fill"
+        case .masteries: "scroll.fill"
+        case .leader: "crown.fill"
+        case .gear: "shield.fill"
+        case .sets: "square.grid.2x2.fill"
+        case .upgrade: "hammer.fill"
+        case .hall: "building.columns.fill"
+        case .index: "books.vertical.fill"
+        case .campaign: "map.fill"
+        case .dungeons: "door.left.hand.closed"
+        case .keeps: "flask.fill"
+        case .colossus: "figure.stand"
+        case .tower: "building.2.fill"
+        case .trials: "flag.2.crossed.fill"
+        case .arena: "trophy.fill"
+        case .shards: "seal.fill"
+        case .pity: "checkmark.seal.fill"
+        case .fusion: "atom"
+        case .quests: "checklist"
+        case .missions: "list.number"
+        case .event: "calendar.badge.clock"
+        case .market: "cart.fill"
         case .training: "figure.martial.arts"
-        case .awakening: "flame.fill"
-        case .prismatic: "sparkles"
-        case .effects: "wand.and.stars"
-        case .missions: "checklist"
-        case .rift: "hurricane"
-        case .autopilot: "gearshape.2.fill"
-        default: "questionmark"
+        case .crystals: "suit.diamond.fill"
+        case .gold: "circle.hexagongrid.fill"
+        case .medals: "medal.fill"
         }
     }
 
     /// What it is, and what for.
     var what: String {
         switch self {
-        case .tokens: tr("Your coding tools burn tokens when you work. Each one makes your team move forward: no work, no walk.", "Tes outils de code consomment des tokens quand tu travailles. Chacun fait avancer ton équipe : sans travail, elle attend.")
-        case .boss: tr("Thirteen regions to conquer, one after the other. A region is ten steps, and a boss holds the last one. Beat it: the region is yours, with a bonus for good, and the next one opens. After the thirteenth, the campaign starts again, harder.", "Treize régions à conquérir, l'une après l'autre. Une région, c'est dix étapes, et un boss tient la dernière. Bats-le : la région est à toi, avec un bonus pour toujours, et la suivante s'ouvre. Après la treizième, la campagne recommence, en plus dur.")
-        case .revenge: tr("When your team loses, it goes back to the camp and starts again, angrier: more damage and more resistance, until the boss of the region falls. So a boss that is too strong ends up falling.", "Quand ton équipe perd, elle retourne au camp et repart plus remontée : plus de dégâts et plus de résistance, jusqu'à ce que le boss de la région tombe. Un boss trop fort finit donc toujours par tomber.")
-        case .potion: tr("Heroes drink them on their own when a fight goes badly.", "Les héros les boivent tout seuls quand un combat tourne mal.")
-        case .gold: tr("It improves the buildings of your citadel, and their bonuses never go away.", "Il améliore les bâtiments de ta citadelle, dont les bonus restent pour toujours.")
-        case .flame: tr("One flame summons one hero. Silver and golden flames bring rarer ones.", "Une flamme invoque un héros. Les flammes d'argent et d'or en amènent de plus rares.")
-        case .crest: tr("They awaken a hero you have, or buy one you do not have yet.", "Ils éveillent un héros que tu as, ou achètent un héros que tu n'as pas encore.")
-        case .essence: tr("It makes an item stronger, or changes one of its properties. You spend it on the item's page.", "Elle renforce un objet, ou change une de ses propriétés. Tu la dépenses sur la page de l'objet.")
-        case .power: tr("One number for how strong your four heroes are together, with their levels and items. The higher it is, the better their chances.", "Un seul chiffre pour dire à quel point tes quatre héros sont forts ensemble, avec leurs niveaux et leurs objets. Plus il est haut, meilleures sont leurs chances.")
-        case .teamBonus: tr("Every hero has an origin. With two heroes of the same origin in the team, everyone gets a bonus. With three or four, it grows.", "Chaque héros a une origine. Avec deux héros de la même origine dans l'équipe, tout le monde gagne un bonus. Avec trois ou quatre, il grandit.")
-        case .training: tr("Heroes in reserve learn nothing. The one you send there gets a part of the experience your team earns, more with a better Library, but never as much as those who fight.", "Les héros en réserve n'apprennent rien. Celui que tu y envoies gagne une partie de l'expérience de ton équipe, plus avec une meilleure Bibliothèque, mais jamais autant que ceux qui combattent.")
-        case .awakening: tr("A hero can awaken six times. Each time, all their stats and personal strengths go up for good.", "Un héros peut s'éveiller six fois. À chaque fois, toutes ses stats et ses points forts augmentent pour de bon.")
-        case .prismatic: tr("A hero whose colors never stay still. It is very rare, and all their stats are \(Hero.prismaticBonus)% higher, for good.", "Un héros dont les couleurs changent sans arrêt. C'est très rare, et toutes ses stats sont \(Hero.prismaticBonus) % plus hautes, pour toujours.")
-        case .items: tr("Weapons, armor and charms make heroes stronger. They put on what is best by themselves: you only step in if you feel like it.", "Armes, armures et talismans rendent les héros plus forts. Ils mettent le meilleur tout seuls : tu n'interviens que si tu en as envie.")
-        case .relic: tr("A relic gives a bonus to the whole team, for as long as it is carried.", "Une relique donne un bonus à toute l'équipe, tant qu'elle est portée.")
-        case .blessing: tr("A bonus for the whole team that lasts until the boss of the region falls, or until the team loses. You pick one out of several at the start of each region and after each defeat.", "Un bonus pour toute l'équipe, qui dure jusqu'à ce que le boss de la région tombe, ou que l'équipe perde. Tu en choisis un parmi plusieurs au début de chaque région et après chaque défaite.")
-        case .path: tr("Every five steps the way splits. The path you choose changes the enemies, the loot and the rooms of the next five steps.", "Toutes les cinq étapes, la route se sépare. Le chemin choisi change les ennemis, le butin et les salles des cinq étapes suivantes.")
-        case .effects: tr("Everything that helps or hinders your team right now, where it comes from and when it ends.", "Tout ce qui aide ou gêne ton équipe en ce moment, d'où ça vient et quand ça s'arrête.")
-        case .missions: tr("Three small goals each day. Your team fulfils them just by moving forward.", "Trois petits objectifs par jour. Ton équipe les remplit simplement en avançant.")
-        case .creatures: tr("Each creature beaten goes in the book. The better you know one, the more damage you deal to it. Some are very rare, and any of them can show up strange, gilded or prismatic.", "Chaque créature battue entre dans le livre. Mieux tu la connais, plus tu lui fais de dégâts. Certaines sont très rares, et chacune peut apparaître étrange, dorée ou prismatique.")
-        case .rift: tr("A challenge apart: fights in a row, harder and harder, until the team falls. Nothing is lost. One try a day, and rewards every five steps.", "Un défi à part : des combats à la suite, de plus en plus durs, jusqu'à ce que l'équipe tombe. Rien n'est perdu. Un essai par jour, et des récompenses tous les cinq paliers.")
-        case .rebirth: tr("You start the campaign again from the first region, at level 1, in exchange for embers. Embers buy bonuses that last forever, so each time you go further. Heroes, awakenings, relics, buildings and bestiary stay.", "Tu recommences la campagne à la première région, niveau 1, en échange de braises. Elles achètent des bonus qui durent toujours : à chaque fois, tu vas plus loin. Héros, éveils, reliques, bâtiments et bestiaire restent.")
-        case .autopilot: tr("The game never waits for you. If you leave a choice open too long, it picks what it would advise. Flames are the exception: summoning is yours. You set how long in the settings.", "Le jeu ne t'attend jamais. Si tu laisses un choix ouvert trop longtemps, il prend ce qu'il t'aurait conseillé. Sauf les flammes : invoquer, c'est pour toi. Le délai se règle dans les réglages.")
+        case .tokens: tr("Your coding tools burn tokens when you work. They become energy, and energy is what your heroes fight with. No work, no battles: the team waits.", "Tes outils de code consomment des tokens quand tu travailles. Ils deviennent de l'énergie, et c'est avec l'énergie que tes héros combattent. Sans travail, pas de combats : l'équipe attend.")
+        case .energy: tr("Every battle of the campaign, the dungeons and the keeps costs energy. It comes only from your tokens, and never overflows: nothing is lost.", "Chaque combat de la campagne, des donjons et des sanctuaires coûte de l'énergie. Elle ne vient que de tes tokens, et ne déborde jamais : rien n'est perdu.")
+        case .steward: tr("While you work, the steward spends the energy as your programme says, uses the keys before they are lost, ranks up fodder, equips your teams and claims what is won. Summons always wait for you.", "Pendant que tu travailles, l'intendant dépense l'énergie comme le dit ton programme, utilise les clés avant qu'elles ne soient perdues, fait monter le fourrage, équipe tes équipes et récupère ce qui est gagné. Les invocations t'attendent toujours.")
+        case .affinity: tr("Tide beats ember, ember beats grove, grove beats tide. A strong blow crits more often and may land harder; a weak one may land softer, never crits and its debuffs miss. Void beats nobody and fears nobody.", "La marée bat la braise, la braise bat le bosquet, le bosquet bat la marée. Un coup fort tape plus souvent en critique et peut frapper plus fort ; un coup faible peut frapper moins fort, ne fait jamais de critique et ses malus ratent. Le néant ne bat personne et ne craint personne.")
+        case .rarity: tr("From common to mythic. The rarer a hero, the higher its stats, the more skills it has and the better they are; it also arrives with more stars.", "De commun à mythique. Plus un héros est rare, plus ses stats sont hautes, plus il a de compétences et meilleures elles sont ; il arrive aussi avec plus d'étoiles.")
+        case .role: tr("Attack heroes hit hard. Defense heroes protect and strike with their defense. Health heroes heal and last. Support heroes speed the team up and weaken the foes.", "Les héros d'attaque frappent fort. Ceux de défense protègent et frappent avec leur défense. Ceux de vie soignent et tiennent. Ceux de soutien accélèrent l'équipe et affaiblissent l'ennemi.")
+        case .faction: tr("Thirteen peoples. Each has its own trial, where only its heroes may go, and its own trinkets. The index makes a whole faction stronger as you gather its heroes.", "Treize peuples. Chacun a son épreuve, où seuls ses héros peuvent aller, et ses propres bijoux. L'index rend toute une faction plus forte à mesure que tu réunis ses héros.")
+        case .stars: tr("A hero's rank, from 1 to 6. Each star raises the level cap by ten and the stats a lot. A hero at its cap gains a star by taking as many heroes of the same stars as it has stars, or spirits.", "Le rang d'un héros, de 1 à 6. Chaque étoile monte le niveau maximum de dix et les stats de beaucoup. Un héros à son maximum gagne une étoile en absorbant autant de héros du même nombre d'étoiles qu'il en a, ou des esprits.")
+        case .levels: tr("Heroes learn by fighting. Those in no team learn a fifth of what the campaign teaches, those in training all of it.", "Les héros apprennent en combattant. Ceux qui ne sont dans aucune équipe apprennent un cinquième de ce qu'enseigne la campagne, ceux à l'entraînement tout.")
+        case .ascension: tr("Six steps, each a little more of every stat, paid in potions of the hero's affinity. A hero cannot ascend more times than it has stars.", "Six paliers, chacun un peu plus de toutes les stats, payés en potions de l'affinité du héros. Un héros ne peut pas faire plus d'ascensions qu'il n'a d'étoiles.")
+        case .skills: tr("A basic attack, then skills that come back after a few turns, and for the rarest a passive. Skill books make a skill hit harder, land more often or come back sooner.", "Une attaque de base, puis des compétences qui reviennent après quelques tours, et pour les plus rares un passif. Les grimoires font frapper une compétence plus fort, réussir plus souvent ou revenir plus vite.")
+        case .masteries: tr("Three trees, offense, defense and support, six tiers each. A point every five levels, scrolls to learn. The sixth tier holds the strongest.", "Trois arbres, attaque, défense et soutien, six paliers chacun. Un point tous les cinq niveaux, des parchemins pour apprendre. Le sixième palier garde les plus fortes.")
+        case .leader: tr("The first hero of a team leads it: a rare one or better gives a bonus to everyone, in some places or everywhere.", "Le premier héros d'une équipe la mène : à partir de rare, il donne un bonus à tous, dans certains endroits ou partout.")
+        case .gear: tr("Six pieces of armor and three trinkets. Each has a main stat and sub-stats; trinkets belong to a faction.", "Six pièces d'armure et trois bijoux. Chacun a une stat principale et des sous-stats ; les bijoux appartiennent à une faction.")
+        case .sets: tr("Two or four pieces of the same set give a bonus: stats, or a power in battle such as healing on each blow or an extra turn.", "Deux ou quatre pièces du même set donnent un bonus : des stats, ou un pouvoir en combat comme se soigner à chaque coup ou rejouer.")
+        case .upgrade: tr("Gold raises a piece from +0 to +16. The higher it is, the more often a try fails. At +4, +8, +12 and +16 a sub-stat is added or raised.", "L'or monte une pièce de +0 à +16. Plus elle est haute, plus un essai échoue souvent. À +4, +8, +12 et +16, une sous-stat s'ajoute ou grandit.")
+        case .hall: tr("Medals from the Arena raise, for good, a stat of every hero of an affinity.", "Les médailles de l'Arène montent, pour toujours, une stat de tous les héros d'une affinité.")
+        case .index: tr("Every hero you have ever owned stays in the index. Three, six, ten, fifteen and twenty-five of a faction make all its heroes stronger.", "Chaque héros que tu as possédé reste dans l'index. Trois, six, dix, quinze et vingt-cinq d'une faction rendent tous ses héros plus forts.")
+        case .campaign: tr("Twelve chapters of seven stages, at four difficulties. Three waves each; a boss ends each chapter. It teaches your heroes and gives gold, gear and spirits.", "Douze chapitres de sept étapes, en quatre difficultés. Trois vagues à chaque fois ; un boss termine chaque chapitre. Elle fait apprendre tes héros et donne de l'or, de l'équipement et des esprits.")
+        case .dungeons: tr("Four places of twenty-five stages, a boss at the end of each. Each gives the gear of its own sets, and each boss asks for another team.", "Quatre lieux de vingt-cinq étapes, un boss au bout de chacune. Chacun donne l'équipement de ses sets, et chaque boss demande une autre équipe.")
+        case .keeps: tr("One keep for each affinity: their potions make the heroes of that affinity ascend.", "Un sanctuaire par affinité : ses potions font faire leurs ascensions aux héros de cette affinité.")
+        case .colossus: tr("A huge boss that never falls. Strike it with a key: the more damage, the better the chest. Trinkets, books and shards come from here.", "Un boss immense qui ne tombe jamais. Frappe-le avec une clé : plus de dégâts, meilleur coffre. Les bijoux, les grimoires et les éclats viennent d'ici.")
+        case .tower: tr("A hundred and twenty floors, one at a time with a key, a boss every ten. Its bosses change every month.", "Cent vingt étages, un à la fois avec une clé, un boss tous les dix. Ses boss changent chaque mois.")
+        case .trials: tr("Twenty-one stages for each faction, where only its heroes may enter. The seventh gives an epic hero, the twenty-first a legendary one.", "Vingt et une étapes par faction, où seuls ses héros peuvent entrer. La septième donne un héros épique, la vingt et unième un légendaire.")
+        case .arena: tr("Other guilds' defenses, chosen by you or the steward. Wins raise your rating and give medals; the week's league gives crystals and shards.", "Les défenses d'autres guildes, choisies par toi ou l'intendant. Les victoires montent ta cote et donnent des médailles ; la ligue de la semaine donne des cristaux et des éclats.")
+        case .shards: tr("A shard calls a hero. Quartz brings common ones, ancient ones rare to legendary, void ones only heroes of the void, sacred ones epic or better, primal ones legendary or mythic.", "Un éclat appelle un héros. Le quartz amène des héros communs, l'ancien du rare au légendaire, celui du néant seulement des héros du néant, le sacré de l'épique ou mieux, le primordial du légendaire ou du mythique.")
+        case .pity: tr("After a dry spell, the rarer heroes get likelier with every shard, until one comes: an epic after twenty ancient shards, a legendary after two hundred, a legendary after twelve sacred ones.", "Après une période sans, les héros rares deviennent plus probables à chaque éclat, jusqu'à ce qu'il en vienne un : un épique après vingt éclats anciens, un légendaire après deux cents, un légendaire après douze éclats sacrés.")
+        case .fusion: tr("Each month, four epic heroes of a faction can be fused into one legendary that cannot be summoned. The week's tournaments give them.", "Chaque mois, quatre héros épiques d'une faction peuvent fusionner en un légendaire qu'on ne peut pas invoquer. Les tournois de la semaine les donnent.")
+        case .quests: tr("Five goals a day, four a week, three a month. Three and five of the day open a chest.", "Cinq objectifs par jour, quatre par semaine, trois par mois. Trois et cinq du jour ouvrent un coffre.")
+        case .missions: tr("The long list of everything there is to do, each done once, each with its reward.", "La longue liste de tout ce qu'il y a à faire, chacun une fois, chacun avec sa récompense.")
+        case .event: tr("Each week, a theme: points for one kind of deed, prizes on the way, and parts of the month's fusion.", "Chaque semaine, un thème : des points pour un genre d'action, des prix en chemin, et des morceaux de la fusion du mois.")
+        case .market: tr("Six offers a day, for gold or crystals: spirits, shards, books, potions, scrolls, tickets.", "Six offres par jour, contre de l'or ou des cristaux : esprits, éclats, grimoires, potions, parchemins, tickets.")
+        case .training: tr("Two seats where heroes in no team learn all that the campaign teaches, instead of a fifth: the way to bring a new hero level with the team.", "Deux places où des héros hors équipe apprennent tout ce qu'enseigne la campagne, au lieu d'un cinquième : le moyen d'amener un nouveau héros au niveau de l'équipe.")
+        case .crystals: tr("The rare currency: the market's best offers.", "La monnaie rare : les meilleures offres du marché.")
+        case .gold: tr("Upgrades gear, builds the hall, buys at the market.", "Améliore l'équipement, construit le hall, achète au marché.")
+        case .medals: tr("Won in every arena fight, more for a win; spent in the hall, where they make an affinity stronger for good.", "Gagnées à chaque combat d'Arène, plus pour une victoire ; dépensées au hall, où elles rendent une affinité plus forte pour toujours.")
         }
     }
 
-    /// Where more of it comes from.
+    /// Where to get some, or how to raise it.
     var how: [String] {
         switch self {
-        case .tokens: [tr("Claude Code, Codex, Cursor and the others are read by themselves", "Claude Code, Codex, Cursor et les autres sont lus tout seuls")]
-        case .potion: [tr("Filled up again at each camp", "Remplies à chaque camp"), tr("Some blessings give more of them", "Certaines bénédictions en donnent plus")]
-        case .gold: [tr("In every room of the dungeon", "Dans toutes les salles du donjon"), tr("With each daily mission", "Avec chaque mission du jour")]
-        case .crest: [tr("Deeds, in the Collection", "Les exploits, dans la Collection"), tr("Rare creatures and their variants", "Les créatures rares et leurs variantes"), tr("Rival teams and bosses already beaten", "Les équipes rivales et les boss déjà battus")]
-        case .essence: [tr("In the dungeon, with elites and bosses", "Dans le donjon, avec les élites et les boss"), tr("By recycling items nobody needs", "En recyclant les objets qui ne servent à personne")]
-        case .power: [tr("Level up: every fight counts", "Les niveaux : chaque combat compte"), tr("Better items", "De meilleurs objets"), tr("Rarer or awakened heroes", "Des héros plus rares, ou éveillés")]
-        case .training: [tr("Nothing to do: they learn while your team fights", "Rien à faire : il apprend pendant que ton équipe se bat"), tr("A second place opens with the Library at level \(Training.secondPlace)", "Une deuxième place s'ouvre avec la Bibliothèque au niveau \(Training.secondPlace)")]
-        case .awakening: [tr("Summon the same hero again", "Invoque encore le même héros"), tr("Or pay with crests, on the hero's page", "Ou paie en écussons, sur la page du héros")]
-        case .prismatic: [tr("One chance in \(Int(1 / Calling.prismaticOdds)), each time you summon", "Une chance sur \(Int(1 / Calling.prismaticOdds)), à chaque invocation"), tr("A hero you already have can become prismatic when they answer again", "Un héros que tu as déjà peut le devenir en répondant une nouvelle fois")]
-        case .items: [tr("Chests, elites and bosses", "Les coffres, les élites et les boss")]
-        case .relic: [tr("Each new boss offers three: you keep one", "Chaque nouveau boss en propose trois : tu en gardes une"), tr("The same one again makes it stronger", "La même une deuxième fois la renforce")]
-        case .blessing: [tr("Starting a region, after a defeat, or at a shrine", "Au début d'une région, après une défaite, ou sur un autel")]
-        case .missions: [tr("Each one gives gold", "Chacune donne de l'or"), tr("All three give a flame, so a hero", "Les trois donnent une flamme, donc un héros")]
-        case .creatures: [tr("Complete a page to earn flames, crests and damage", "Complète une page pour gagner flammes, écussons et dégâts"), tr("Hunt in a place to find what you miss there", "Chasse dans un lieu pour trouver ce qui t'y manque")]
-        case .rift: [tr("Opens once the first region is conquered", "S'ouvre une fois la première région conquise")]
-        case .rebirth: [tr("Opens once the fifth region is conquered", "S'ouvre une fois la cinquième région conquise"), tr("The further you were, the more embers", "Plus tu étais loin, plus tu as de braises")]
-        case .boss: [tr("A guardian holds the fifth step: behind it, a camp shortens the way back", "Un gardien tient la cinquième étape : derrière lui, un camp raccourcit le retour"), tr("Not in campaign II and after: the whole region in one go", "Sauf à partir de la campagne II : toute la région d'une traite")]
-        case .revenge: [tr("+\(Int(Campaign.revengeDamage))% damage and \(Int(Campaign.revengeToughness))% less damage taken, for each defeat", "+\(Int(Campaign.revengeDamage)) % de dégâts et \(Int(Campaign.revengeToughness)) % de dégâts subis en moins, par défaite")]
-        case .flame, .teamBonus, .path, .effects, .autopilot: []
+        case .energy: [tr("Work with your coding tools: every prompt brings some", "Travaille avec tes outils de code : chaque prompt en apporte"), tr("A heavy day brings more battles, never proportionally more", "Une grosse journée apporte plus de combats, jamais proportionnellement plus")]
+        case .shards: [tr("Campaign chapters, missions and quests", "Chapitres de campagne, missions et quêtes"), tr("The Colossus, the Spire, the Arena's week", "Le Colosse, la Flèche, la semaine d'Arène"), tr("The market and the login calendar", "Le marché et le calendrier de connexion")]
+        case .stars: [tr("Heroes of the same stars from summons and the bench", "Des héros du même nombre d'étoiles, des invocations et du banc"), tr("Spirits from the campaign and the market", "Des esprits de la campagne et du marché")]
+        case .gear: [tr("Campaign stages: any piece", "Étapes de campagne : n'importe quelle pièce"), tr("Dungeons: the pieces of their sets", "Donjons : les pièces de leurs sets"), tr("The Colossus and the trials: trinkets", "Le Colosse et les épreuves : les bijoux")]
+        case .ascension: [tr("Keeps, by affinity", "Les sanctuaires, par affinité"), tr("The Colossus's chests", "Les coffres du Colosse")]
+        case .masteries: [tr("Scrolls from the labyrinth and the market", "Parchemins du labyrinthe et du marché")]
+        case .skills: [tr("Books from the Colossus, the Spire and the tournaments", "Grimoires du Colosse, de la Flèche et des tournois")]
+        case .crystals: [tr("First wins of stages, missions, quests, the Arena's week", "Premières victoires d'étapes, missions, quêtes, semaine d'Arène")]
+        case .gold: [tr("Every battle, quests, selling gear", "Chaque combat, les quêtes, la vente d'équipement")]
+        case .medals: [tr("Every arena fight, more for wins", "Chaque combat d'Arène, plus pour les victoires")]
+        default: []
         }
     }
 }
 
+/// A topic's symbol in a circle.
 struct TopicIcon: View {
     let topic: Topic
-    var size: CGFloat = 40
+    var size: CGFloat = 34
 
     var body: some View {
-        ZStack {
-            Circle().fill(Ink.ledge)
-            if let picture = topic.picture { Pixels(picture, size: size * 0.66) } else { Image(systemName: topic.symbol).font(.system(size: size * 0.42)).foregroundStyle(Ink.lantern) }
-        }
-        .frame(width: size, height: size)
+        Image(systemName: topic.symbol).font(.system(size: size * 0.44, weight: .semibold)).foregroundStyle(Ink.lantern)
+            .frame(width: size, height: size).background(Ink.ledge, in: Circle())
     }
 }
 
-/// The small "i" beside a title: what is this?
+/// The "i" next to a word.
 struct InfoButton: View {
     let topic: Topic
     @Environment(Navigator.self) private var navigator
@@ -156,7 +178,7 @@ struct InfoButton: View {
 /// The explanation, over whatever page asked for it.
 struct TopicSheet: View {
     let topic: Topic
-    let store: GameStore
+    let store: AccountStore
     let close: () -> Void
 
     var body: some View {
@@ -170,9 +192,9 @@ struct TopicSheet: View {
                     if let owned { Text(owned).font(Letters.heading).foregroundStyle(Ink.lantern) }
                 }
                 Text(topic.what).font(.system(size: 13.5)).lineSpacing(2.5).fixedSize(horizontal: false, vertical: true)
-                if topic == .flame { FlameGuide(store: store) } else if !topic.how.isEmpty {
+                if !topic.how.isEmpty {
                     VStack(alignment: .leading, spacing: 7) {
-                        Text(heading).font(Letters.display).foregroundStyle(Ink.lantern)
+                        Text(tr("Where to get it", "Où en avoir")).font(Letters.display).foregroundStyle(Ink.lantern)
                         ForEach(topic.how, id: \.self) { line in
                             HStack(alignment: .firstTextBaseline, spacing: 8) { Circle().fill(Ink.lantern).frame(width: 4, height: 4).offset(y: -3); Text(line).foregroundStyle(Ink.bone.opacity(0.9)).fixedSize(horizontal: false, vertical: true) }
                         }
@@ -186,110 +208,16 @@ struct TopicSheet: View {
         .accessibilityAddTraits(.isModal)
     }
 
-    private var heading: String {
-        switch topic {
-        case .tokens: tr("Good to know", "Bon à savoir")
-        case .rift, .rebirth: tr("When", "Quand")
-        case .missions, .creatures: tr("What you win", "Ce que tu gagnes")
-        case .power, .awakening: tr("How to raise it", "Comment l'augmenter")
-        default: tr("How to get some", "Comment en avoir")
-        }
-    }
-
     /// How much of it there is.
     private var owned: String? {
-        let guild = store.guild
+        let wallet = store.account.wallet
         switch topic {
-        case .gold: return Numbers.short(guild.gold)
-        case .essence: return Numbers.short(guild.essence)
-        case .crest: return Numbers.short(Double(guild.crests))
-        case .flame: return "\(guild.flameTotal)"
-        case .potion: return "\(max(0, guild.delve.flasks))"
-        case .rebirth: return guild.embers > 0 ? "\(guild.embers)" : nil
+        case .energy: return Numbers.short(store.account.energy)
+        case .gold: return Numbers.short(wallet[.gold])
+        case .crystals: return Numbers.short(wallet[.crystals])
+        case .medals: return Numbers.short(wallet[.medals])
+        case .index: return "\(store.account.index.count)/\(Roster.all.count)"
         default: return nil
-        }
-    }
-}
-
-/// The three flames: what each one brings, every way to get it, and how far the guild is.
-struct FlameGuide: View {
-    let store: GameStore
-    @State private var grade: Flame
-
-    init(store: GameStore, grade: Flame = .silver) {
-        self.store = store
-        _grade = State(initialValue: grade)
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 11) {
-            Choice(options: [(Flame.plain, tr("Plain", "Normale")), (.silver, tr("Silver", "Argent")), (.gold, tr("Gold", "Or"))], selection: $grade)
-            HStack(spacing: 10) {
-                FlameIcon(grade: grade, size: 42)
-                FlameOdds(grade: grade, tavern: store.guild.level(.tavern))
-                Spacer(minLength: 0)
-                VStack(alignment: .trailing, spacing: 1) { Text(tr("You have", "Tu en as")).font(Letters.figure(13)).foregroundStyle(Ink.ash); Text("\(store.guild.count(grade))").font(Letters.display) }
-            }
-            FlameSources(store: store, grade: grade)
-        }
-    }
-}
-
-/// The chance of each rank, for one flame.
-struct FlameOdds: View {
-    let grade: Flame
-    let tavern: Int
-
-    var body: some View {
-        HStack(spacing: 16) {
-            ForEach(Calling.odds(grade, tavern: tavern).filter { $0.1 > 0 }, id: \.0) { rarity, share in
-                VStack(alignment: .leading, spacing: 1) { Text(rarity.name.text).font(Letters.figure(13)).foregroundStyle(Ink.ash); Text(Numbers.percent(share, digits: share < 1 ? 2 : share < 10 ? 1 : 0)).font(Letters.display).foregroundStyle(rarity.color) }
-            }
-        }
-    }
-}
-
-/// Every way to a flame, the closest first. A touch goes there.
-struct FlameSources: View {
-    let store: GameStore
-    let grade: Flame
-    @Environment(Navigator.self) private var navigator
-
-    var body: some View {
-        let sources = FlameSource.of(grade, store.guild)
-        VStack(alignment: .leading, spacing: 9) {
-            ForEach(Array(sources.enumerated()), id: \.element.id) { i, source in
-                let isNext = i == 0 && source.share != nil
-                Button { go(source.place) } label: {
-                    HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: symbol(source.place)).font(.system(size: 13)).foregroundStyle(isNext ? Ink.lantern : Ink.ash).frame(width: 18, height: 17)
-                        VStack(alignment: .leading, spacing: 3) {
-                            if isNext { Text(tr("The closest", "La plus proche")).font(Letters.figure(13)).foregroundStyle(Ink.lantern) }
-                            HStack(alignment: .firstTextBaseline, spacing: 8) { Text(source.text).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true); Spacer(minLength: 4); Text(source.count).font(Letters.figure(14)).foregroundStyle(Ink.ash).fixedSize() }
-                            if let share = source.share { Gauge(value: share, color: isNext ? Ink.lantern : Ink.ash, height: 3) }
-                        }
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
-        }
-    }
-
-    private func symbol(_ place: FlameSource.Place) -> String {
-        switch place {
-        case .missions: "checklist"
-        case .map: "map.fill"
-        case .rift: "hurricane"
-        case .bestiary: "book.closed.fill"
-        }
-    }
-
-    private func go(_ place: FlameSource.Place) {
-        switch place {
-        case .missions, .rift: navigator.go(.descent)
-        case .map: navigator.go(.descent, .map)
-        case .bestiary(let biome): navigator.go(.collection, .bestiary(biome))
         }
     }
 }
@@ -299,30 +227,34 @@ struct HelpPage: View {
     @Environment(Navigator.self) private var navigator
 
     var body: some View {
-        PageFrame(title: tr("How it works", "Comment ça marche"), scene: "book") {
-            Text(tr("Tap a word to have it explained.", "Touche un mot pour avoir son explication.")).foregroundStyle(Ink.ash)
+        PageFrame(title: tr("How it works", "Comment ça marche"), purpose: tr("Every word of the game: touch one to have it explained.", "Tous les mots du jeu : touches-en un pour son explication.")) {
             ForEach(sections, id: \.0) { title, topics in
-                Heading(title)
+                KitSection(text: title).padding(.top, 4)
                 VStack(spacing: 0) {
-                    ForEach(topics) { topic in
+                    ForEach(Array(topics.enumerated()), id: \.element) { k, topic in
+                        if k > 0 { Divider().opacity(0.5).padding(.leading, 54).padding(.trailing, Kit.padding) }
                         Button { navigator.topic = topic } label: {
-                            HStack(spacing: 11) { TopicIcon(topic: topic, size: 34); Text(topic.title).font(Letters.display); Spacer(); Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Ink.dust) }
-                                .padding(.horizontal, 12).padding(.vertical, 7).contentShape(Rectangle())
+                            KitRow(title: topic.title, detail: nil) { KitIcon(symbol: topic.symbol, size: 32) } trail: {
+                                Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.tertiary)
+                            }
+                            .padding(.horizontal, Kit.padding).padding(.vertical, 8).contentShape(Rectangle())
                         }
-                        .buttonStyle(.block)
+                        .buttonStyle(.plain)
                     }
                 }
-                .background(Ink.slab, in: Block())
+                .kitCard(padding: 0)
             }
         }
     }
 
     private var sections: [(String, [Topic])] {
         [
-            (tr("The adventure", "L'aventure"), [.tokens, .boss, .revenge, .path, .blessing, .effects, .missions, .rift]),
-            (tr("Your heroes", "Tes héros"), [.flame, .power, .teamBonus, .training, .awakening, .prismatic, .items, .relic]),
-            (tr("What you collect", "Ce que tu ramasses"), [.gold, .essence, .crest, .potion, .creatures]),
-            (tr("The long run", "Sur la durée"), [.rebirth, .autopilot]),
+            (tr("The basics", "Les bases"), [.tokens, .energy, .steward, .quests, .missions, .event]),
+            (tr("Your heroes", "Tes héros"), [.rarity, .affinity, .role, .faction, .stars, .levels, .training, .ascension, .skills, .masteries, .leader, .index]),
+            (tr("Gear", "L'équipement"), [.gear, .sets, .upgrade]),
+            (tr("Where to fight", "Où combattre"), [.campaign, .dungeons, .keeps, .colossus, .tower, .trials, .arena]),
+            (tr("Summons", "Les invocations"), [.shards, .pity, .fusion]),
+            (tr("What you collect", "Ce que tu ramasses"), [.gold, .crystals, .medals, .market, .hall]),
         ]
     }
 }

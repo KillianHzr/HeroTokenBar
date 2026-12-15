@@ -1,8 +1,9 @@
+import HeroRules
 import SwiftUI
 
 /// Every token, by week, month or year: how many, through what, at what price, and what the team made of them.
 struct TokensPage: View {
-    let store: GameStore
+    let store: AccountStore
     let meter: TokenMeter
     let limits: LimitKeeper
     let settings: AppSettings
@@ -10,7 +11,7 @@ struct TokensPage: View {
     @State private var back = 0
     @State private var picked: String?
 
-    init(store: GameStore, meter: TokenMeter, limits: LimitKeeper, settings: AppSettings, span: TokenReport.Span = .month) {
+    init(store: AccountStore, meter: TokenMeter, limits: LimitKeeper, settings: AppSettings, span: TokenReport.Span = .month) {
         self.store = store
         self.meter = meter
         self.limits = limits
@@ -20,10 +21,13 @@ struct TokensPage: View {
 
     var body: some View {
         let report = TokenReport(meter.book, deeds: store.save.deeds, span: span, back: back, today: Date()), colors = ToolInk.colors(meter)
-        PageFrame(title: tr("My statistics", "Mes statistiques"), scene: "call", topic: .tokens) {
+        PageFrame(title: tr("My statistics", "Mes statistiques"), topic: .tokens) {
             Choice(options: [(TokenReport.Span.week, tr("Week", "Semaine")), (.month, tr("Month", "Mois")), (.year, tr("Year", "Année"))], selection: Binding { span } set: { span = $0; back = 0; picked = nil })
             if meter.book.days.isEmpty {
-                EmptyState(symbol: "flame", title: tr("Nothing burnt yet", "Rien de brûlé pour l'instant"), line: tr("Claude Code, Codex, Gemini, Cursor, Copilot and others are read on their own, from their local logs. Work as usual.", "Claude Code, Codex, Gemini, Cursor, Copilot et d'autres sont lus tout seuls, dans leurs journaux locaux. Travaille comme d'habitude."))
+                KitRow(title: tr("Nothing burnt yet", "Rien de brûlé pour l'instant"), detail: tr("Claude Code, Codex, Gemini, Cursor, Copilot and others are read on their own, from their local logs. Work as usual.", "Claude Code, Codex, Gemini, Cursor, Copilot et d'autres sont lus tout seuls, dans leurs journaux locaux. Travaille comme d'habitude.")) {
+                    KitIcon(symbol: "flame", color: .secondary)
+                } trail: { EmptyView() }
+                .kitCard()
             } else {
                 summary(report, colors)
                 LimitCard(limits: limits, settings: settings, meter: meter)
@@ -36,9 +40,30 @@ struct TokensPage: View {
                 history
             }
             Text(tr("Everything is read on this Mac and stays on it. Cursor alone keeps its counts on its own server: it is asked there, with your session.",
-                    "Tout est lu sur ce Mac et y reste. Seul Cursor garde ses comptes sur son propre serveur : on l'interroge là-bas, avec ta session."))
-                .font(Letters.small).foregroundStyle(Ink.dust).fixedSize(horizontal: false, vertical: true)
+                    "Tout est lu sur ce Mac et y reste. Seul Cursor garde ses décomptes sur son propre serveur : on l'interroge là-bas, avec ta session."))
+                .font(Kit.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// Why nothing is told for a period: before the guild was founded, the game was not there; since, nothing was recorded.
+    static func nothing(_ report: TokenReport, founded: Date, calendar: Foundation.Calendar) -> String {
+        let day = Moment.of(founded, calendar: calendar).day
+        // A save without its founding date (the reference date) counts as founded long ago.
+        let isBefore = founded > Date(timeIntervalSinceReferenceDate: 86_400) && report.last < day
+        return isBefore ? tr("Nothing for this period: the guild was founded later.", "Rien sur cette période : la guilde a été fondée après.")
+                        : tr("Nothing recorded for this period yet.", "Rien d'enregistré sur cette période pour l'instant.")
+    }
+
+    /// A model's name as people write it: "GPT-5.5 Codex", "Composer 2", "Opus 4.5".
+    static func readable(_ name: String) -> String {
+        guard name == name.lowercased(), name.contains("-") else { return name }
+        var parts = name.split(separator: "-").map(String.init)
+        if parts.first == "gpt", parts.count > 1 {
+            let head = "GPT-" + parts[1]
+            parts.removeFirst(2)
+            return ([head] + parts.map { $0.prefix(1).uppercased() + $0.dropFirst() }).joined(separator: " ")
+        }
+        return parts.map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
     }
 
     /// What is there is never told to be nothing.
@@ -63,18 +88,18 @@ struct TokensPage: View {
             HStack {
                 RoundButton(symbol: "chevron.left", label: tr("Before", "Avant"), size: 26) { back += 1; picked = nil }.disabled(report.first <= oldest).opacity(report.first <= oldest ? 0.3 : 1)
                 Spacer()
-                Text(bar.map { DayText.full($0.id) } ?? title(report)).font(Letters.display)
+                Text(bar.map { DayText.full($0.id) } ?? title(report)).font(Kit.title(15)).lineLimit(1)
                 Spacer()
                 RoundButton(symbol: "chevron.right", label: tr("After", "Après"), size: 26) { back -= 1; picked = nil }.disabled(back == 0).opacity(back == 0 ? 0.3 : 1)
             }
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(Numbers.short(use.total)).font(Letters.depth).monospacedDigit().frame(height: 56)
-                    Text(Numbers.full(use.total) + " tokens").font(.system(size: 12)).foregroundStyle(Ink.ash)
+                    Text(Numbers.short(use.total)).font(Kit.figure(40)).lineLimit(1).frame(height: 50)
+                    Text(Numbers.full(use.total) + " tokens").font(Kit.small).foregroundStyle(.secondary)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 3) {
-                    if let cost = use.cost { Text(DayText.money(cost)).font(Letters.figure(26)); Text(tr("at list price", "au tarif public")).font(Letters.small).foregroundStyle(Ink.ash) }
+                    if let cost = use.cost { Text(DayText.money(cost)).font(Kit.figure(22)); Text(tr("at list price", "au tarif public")).font(Kit.small).foregroundStyle(.secondary) }
                     if bar == nil, let change = report.change { ChangeChip(change: change, span: span) }
                 }
             }
@@ -83,27 +108,27 @@ struct TokensPage: View {
                 DeedsRow(deeds: bar.deeds)
             } else if let forecast = report.forecast {
                 HStack(spacing: 6) {
-                    Image(systemName: "arrow.right.to.line").font(.system(size: 10)).foregroundStyle(Ink.dust)
+                    Image(systemName: "arrow.right.to.line").font(.system(size: 10)).foregroundStyle(.secondary)
                     Text(span == .week ? tr("At this pace: \(Numbers.short(forecast)) by the end of the week", "À ce rythme : \(Numbers.short(forecast)) à la fin de la semaine") : span == .month ? tr("At this pace: \(Numbers.short(forecast)) by the end of the month", "À ce rythme : \(Numbers.short(forecast)) à la fin du mois") : tr("At this pace: \(Numbers.short(forecast)) by the end of the year", "À ce rythme : \(Numbers.short(forecast)) à la fin de l'année"))
                 }
-                .font(.system(size: 12)).foregroundStyle(Ink.ash)
+                .font(Kit.small).foregroundStyle(.secondary)
             }
         }
-        .slab(padding: 14)
+        .kitCard()
     }
 
     private func deeds(_ report: TokenReport) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Heading(tr("What your team made of them", "Ce que ton équipe en a fait"))
+            KitSection(text: tr("What your team made of them", "Ce que ton équipe en a fait"))
             VStack(alignment: .leading, spacing: 10) {
-                DeedsRow(deeds: report.deeds, isEmpty: tr("Nothing told for this period: the game was not there yet.", "Rien de noté sur cette période : le jeu n'était pas encore là."))
+                DeedsRow(deeds: report.deeds, isEmpty: TokensPage.nothing(report, founded: store.account.founded, calendar: store.calendar))
                 HStack(spacing: 8) {
-                    Image(systemName: "flame.fill").font(.system(size: 12)).foregroundStyle(Ink.lantern)
-                    Text(tr("\(Numbers.short(store.guild.delve.cost)) tokens open a room. The more you usually burn, the more a room costs, but a big day always goes further.", "\(Numbers.short(store.guild.delve.cost)) tokens ouvrent une salle. Plus tu brûles d'habitude, plus elle coûte, mais une grosse journée mène toujours plus loin."))
-                        .font(.system(size: 12)).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
+                    Image(systemName: "bolt.fill").font(.system(size: 11)).foregroundStyle(.secondary)
+                    Text(tr("\(Numbers.short(store.tokensPerEnergy)) tokens make a unit of energy. The more you usually burn, the more it costs, but a big day always goes further.", "\(Numbers.short(store.tokensPerEnergy)) tokens font une unité d'énergie. Plus tu brûles d'habitude, plus elle coûte, mais une grosse journée mène toujours plus loin."))
+                        .font(Kit.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .slab(padding: 14)
+            .kitCard()
         }
     }
 
@@ -111,13 +136,13 @@ struct TokensPage: View {
 
     private func tools(_ report: TokenReport, _ colors: [String: Color]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Heading(tr("Tools", "Outils"))
+            KitSection(text: tr("Tools", "Outils"))
             VStack(spacing: 11) {
                 ForEach(report.tools, id: \.id) { tool in
                     ShareRow(name: meter.names[tool.id] ?? tool.id, share: Double(tool.use.total) / Double(max(1, report.use.total)), tokens: tool.use.total, cost: tool.use.cost, color: colors[tool.id] ?? Ink.lantern)
                 }
             }
-            .slab(padding: 14)
+            .kitCard()
         }
     }
 
@@ -130,7 +155,7 @@ struct TokensPage: View {
         ]
         let known = max(1, parts.reduce(0) { $0 + $1.1 })
         return VStack(alignment: .leading, spacing: 8) {
-            Heading(tr("What they are made of", "De quoi ils sont faits"))
+            KitSection(text: tr("What they are made of", "De quoi ils sont faits"))
             VStack(alignment: .leading, spacing: 10) {
                 GeometryReader { space in
                     HStack(spacing: 2) { ForEach(parts, id: \.0) { part in if part.1 > 0 { Rectangle().fill(part.2).frame(width: max(3, (space.size.width - 6) * CGFloat(part.1) / CGFloat(known))) } } }
@@ -139,24 +164,24 @@ struct TokensPage: View {
                 ForEach(parts, id: \.0) { part in
                     HStack(spacing: 8) {
                         RoundedRectangle(cornerRadius: 3).fill(part.2).frame(width: 11, height: 11)
-                        Text(part.0).font(Letters.display)
-                        Text(part.3).font(.system(size: 11.5)).foregroundStyle(Ink.dust).lineLimit(1)
+                        Text(part.0).font(Kit.strong).lineLimit(1).fixedSize()
+                        Text(part.3).font(Kit.small).foregroundStyle(.secondary).lineLimit(1)
                         Spacer(minLength: 4)
-                        Text(TokensPage.percent(Double(part.1) / Double(known), digits: 1)).font(.system(size: 12)).foregroundStyle(Ink.ash)
-                        Text(Numbers.short(part.1)).font(Letters.display).frame(width: 56, alignment: .trailing)
+                        Text(TokensPage.percent(Double(part.1) / Double(known), digits: 1)).font(Kit.small).foregroundStyle(.secondary).fixedSize()
+                        Text(Numbers.short(part.1)).font(Kit.figure(13)).frame(width: 52, alignment: .trailing)
                     }
                 }
             }
-            .slab(padding: 14)
+            .kitCard()
         }
     }
 
     @ViewBuilder private func models(_ use: TokenBook.Use) -> some View {
-        let named = Dictionary(use.models.map { (ModelName.short($0.key), $0.value) }, uniquingKeysWith: +).sorted { ($0.value, $1.key) > ($1.value, $0.key) }, known = max(1, named.reduce(0) { $0 + $1.value })
+        let named = Dictionary(use.models.map { (TokensPage.readable(ModelName.short($0.key)), $0.value) }, uniquingKeysWith: +).sorted { ($0.value, $1.key) > ($1.value, $0.key) }, known = max(1, named.reduce(0) { $0 + $1.value })
         if !named.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Heading(tr("Models", "Modèles"))
-                VStack(spacing: 11) { ForEach(named.prefix(6), id: \.key) { ShareRow(name: $0.key, share: Double($0.value) / Double(known), tokens: $0.value, color: Ink.essence) } }.slab(padding: 14)
+                KitSection(text: tr("Models", "Modèles"))
+                VStack(spacing: 11) { ForEach(named.prefix(6), id: \.key) { ShareRow(name: $0.key, share: Double($0.value) / Double(known), tokens: $0.value, color: Ink.essence) } }.kitCard()
             }
         }
     }
@@ -166,7 +191,7 @@ struct TokensPage: View {
     private var history: some View {
         let records = meter.book.records(today: LocalUsageReader.todayKey())
         return VStack(alignment: .leading, spacing: 8) {
-            Heading(tr("The last six months", "Les six derniers mois")) { Text(tr("\(Numbers.short(records.total)) known in all", "\(Numbers.short(records.total)) connus en tout")).font(Letters.figure(14)).foregroundStyle(Ink.ash) }
+            KitSection(text: tr("The last six months", "Les six derniers mois"), trailing: tr("\(Numbers.short(records.total)) known in all", "\(Numbers.short(records.total)) connus en tout"))
             VStack(alignment: .leading, spacing: 12) {
                 HeatMap(book: meter.book)
                 HStack(alignment: .top, spacing: 0) {
@@ -176,12 +201,12 @@ struct TokensPage: View {
                     fact("\(records.activeDays)", tr("days of work", "jours de travail"))
                 }
             }
-            .slab(padding: 14)
+            .kitCard()
         }
     }
 
     private func fact(_ value: String, _ name: String) -> some View {
-        VStack(spacing: 0) { Text(value).font(Letters.figure(20)); Text(name).font(Letters.figure(12)).foregroundStyle(Ink.ash).multilineTextAlignment(.center) }.frame(maxWidth: .infinity)
+        VStack(spacing: 1) { Text(value).font(Kit.figure(17)).lineLimit(1); Text(name).font(Kit.small).foregroundStyle(.secondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true) }.frame(maxWidth: .infinity, alignment: .top)
     }
 }
 
@@ -194,9 +219,9 @@ private struct ChangeChip: View {
         let isMore = change >= 1
         HStack(spacing: 4) {
             Image(systemName: isMore ? "arrowtriangle.up.fill" : "arrowtriangle.down.fill").font(.system(size: 8))
-            Text(change >= 10 ? "×\(Numbers.short(change))" : Numbers.signedPercent((change - 1) * 100, digits: 0)).font(Letters.display)
+            Text(change >= 10 ? "×\(Numbers.short(change))" : Numbers.signedPercent((change - 1) * 100, digits: 0)).font(Kit.figure(13))
         }
-        .foregroundStyle(isMore ? Ink.tide : Ink.coal).padding(.horizontal, 9).frame(height: 23).background(Ink.slab, in: Capsule())
+        .foregroundStyle(isMore ? Kit.better : Kit.worse).padding(.horizontal, 9).frame(height: 23).background(Kit.raised, in: Capsule())
         .help(span == .week ? tr("Against the same days of the week before", "Par rapport aux mêmes jours de la semaine d'avant") : span == .month ? tr("Against the same days of the month before", "Par rapport aux mêmes jours du mois d'avant") : tr("Against the same days of the year before", "Par rapport aux mêmes jours de l'année d'avant"))
     }
 }
@@ -212,13 +237,13 @@ private struct ShareRow: View {
     var body: some View {
         VStack(spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(name).font(Letters.display).lineLimit(1)
-                Text(TokensPage.percent(share)).font(.system(size: 12)).foregroundStyle(Ink.ash)
+                Text(name).font(Kit.strong).lineLimit(1)
+                Text(TokensPage.percent(share)).font(Kit.small).foregroundStyle(.secondary)
                 Spacer(minLength: 4)
-                if let cost, cost > 0 { Text(DayText.money(cost)).font(.system(size: 12)).foregroundStyle(Ink.ash) }
-                Text(Numbers.short(tokens)).font(Letters.display)
+                if let cost, cost > 0 { Text(DayText.money(cost)).font(Kit.small).foregroundStyle(.secondary) }
+                Text(Numbers.short(tokens)).font(Kit.figure(13))
             }
-            Gauge(value: share, color: color, height: 7)
+            KitBar(share: share, color: color, height: 5)
         }
     }
 }
@@ -240,17 +265,24 @@ struct HeatMap: View {
                     VStack(spacing: 3) {
                         ForEach(0..<7, id: \.self) { day in
                             let key = days[week * 7 + day], total = book.use(key).total
-                            RoundedRectangle(cornerRadius: 2.5).fill(total > 0 ? Ink.lantern.opacity(0.22 + 0.78 * min(1, Double(total) / top)) : Ink.ledge.opacity(key > today ? 0.25 : 0.7))
-                                .aspectRatio(1, contentMode: .fit).overlay { if key == today { RoundedRectangle(cornerRadius: 2.5).strokeBorder(Ink.bone, lineWidth: 1.2) } }
+                            RoundedRectangle(cornerRadius: 2.5).fill(total > 0 ? Kit.action.opacity(0.22 + 0.78 * min(1, Double(total) / top)) : Color.white.opacity(key > today ? 0.03 : 0.07))
+                                .aspectRatio(1, contentMode: .fit).overlay { if key == today { RoundedRectangle(cornerRadius: 2.5).strokeBorder(Color.white, lineWidth: 1.2) } }
                                 .help(key > today ? "" : "\(DayText.full(key)): \(Numbers.short(total))")
                         }
                     }
                 }
             }
-            HStack(spacing: 0) {
+            // Each month named under the week that holds its first day; the last column's name ends at the right edge.
+            HStack(spacing: 3) {
                 ForEach(0..<HeatMap.weeks, id: \.self) { week in
-                    let key = days[week * 7], isFirst = week == 0 || key.prefix(7) != days[(week - 1) * 7].prefix(7)
-                    Text(isFirst && week < HeatMap.weeks - 1 ? DayText.text(key, "MMM") : "").font(Letters.figure(11)).foregroundStyle(Ink.dust).fixedSize().frame(maxWidth: .infinity, alignment: .leading).frame(width: nil, height: 12)
+                    // The first column names its own month too, when the next month starts far enough away.
+                    let first = days[(week * 7)..<(week * 7 + 7)].first { $0.hasSuffix("-01") }
+                        ?? (week == 0 && !days[7..<21].contains { $0.hasSuffix("-01") } ? days[0] : nil)
+                    // In an overlay, a name wider than its column starts at the column (or ends at it, for the last).
+                    Color.clear.frame(maxWidth: .infinity).frame(height: 14)
+                        .overlay(alignment: week == HeatMap.weeks - 1 ? .trailing : .leading) {
+                            Text(first.map { DayText.text($0, "MMM") } ?? "").font(Kit.small).foregroundStyle(.secondary).lineLimit(1).fixedSize()
+                        }
                 }
             }
         }

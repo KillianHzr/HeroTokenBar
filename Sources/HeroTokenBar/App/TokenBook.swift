@@ -83,7 +83,7 @@ struct TokenBook: Codable, Sendable, Equatable {
     }
 }
 
-/// What the team did with a day's tokens.
+/// What the heroes did with a day's tokens: battles fought and won, levels gained, heroes summoned.
 struct Deeds: Codable, Sendable, Equatable {
     var rooms = 0, kills = 0, bosses = 0, heroes = 0
 
@@ -91,10 +91,13 @@ struct Deeds: Codable, Sendable, Equatable {
 
     static func + (a: Deeds, b: Deeds) -> Deeds { Deeds(rooms: a.rooms + b.rooms, kills: a.kills + b.kills, bosses: a.bosses + b.bosses, heroes: a.heroes + b.heroes) }
 
-    /// What changed between two moments of a game. Somebody else's game, a save put back: nothing was done.
-    init(from before: Tally, to after: Tally) {
-        func grown(_ key: String) -> Int { max(0, Int(after[key] - before[key])) }
-        (rooms, kills, bosses, heroes) = (grown("rooms"), grown("kills"), grown("bosses"), grown("heroes"))
+    /// What changed between two moments of an account: battles (`rooms`), wins (`kills`), levels (`bosses`), summons (`heroes`).
+    init(from before: [String: Double], to after: [String: Double]) {
+        func grown(_ keys: [String]) -> Int { max(0, Int(keys.reduce(0) { $0 + (after[$1] ?? 0) - (before[$1] ?? 0) })) }
+        rooms = grown(["battles.campaign", "battles.dungeon", "battles.arena", "hits.colossus"])
+        kills = grown(["wins.campaign", "wins.dungeon", "wins.arena", "wins.tower"])
+        bosses = grown(["levels"])
+        heroes = grown(["summons"])
     }
 
     init(rooms: Int = 0, kills: Int = 0, bosses: Int = 0, heroes: Int = 0) { (self.rooms, self.kills, self.bosses, self.heroes) = (rooms, kills, bosses, heroes) }

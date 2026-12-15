@@ -1,11 +1,12 @@
 import AppKit
+import HeroRules
 import Observation
 
 /// The company's first hero in the menu bar, walking while the lantern burns.
 @MainActor
 final class StatusItem {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    private let store: GameStore
+    private let store: AccountStore
     private let meter: TokenMeter
     private let settings: AppSettings
     private let limits: LimitKeeper
@@ -18,7 +19,7 @@ final class StatusItem {
     var isLit = false { didSet { item.button?.highlight(isLit) } }
     var isMoving = false { didSet { if isMoving != oldValue { animate() } } }
 
-    init(store: GameStore, meter: TokenMeter, limits: LimitKeeper, settings: AppSettings) {
+    init(store: AccountStore, meter: TokenMeter, limits: LimitKeeper, settings: AppSettings) {
         self.limits = limits
         self.store = store
         self.meter = meter
@@ -40,12 +41,22 @@ final class StatusItem {
 
     var button: NSView? { item.button }
 
-    @objc private func clicked() { onClick?() }
+    /// A left click opens the panel; a right click offers to quit.
+    @objc private func clicked() {
+        guard NSApp.currentEvent?.type == .rightMouseDown, let button = item.button else { return onClick?() ?? () }
+        let menu = NSMenu()
+        menu.addItem(withTitle: tr("Open HeroTokenBar", "Ouvrir HeroTokenBar"), action: #selector(open), keyEquivalent: "").target = self
+        menu.addItem(.separator())
+        menu.addItem(withTitle: tr("Quit HeroTokenBar", "Quitter HeroTokenBar"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 4), in: button)
+    }
+
+    @objc private func open() { onClick?() }
 
     private func observe() {
         withObservationTracking {
-            _ = store.save.guild.delve.floor
-            _ = store.save.guild.company
+            _ = store.account.frontier
+            _ = store.account.teams
             _ = meter.tools
             _ = settings.menuText
             _ = settings.showsLimitInMenu
@@ -53,7 +64,7 @@ final class StatusItem {
             _ = meter.claudeShares
             _ = settings.animatesMenu
             _ = settings.language
-            _ = store.choices
+            _ = store.account.wallet
         } onChange: { [weak self] in
             Task { @MainActor in
                 self?.refresh()
@@ -99,13 +110,13 @@ final class StatusItem {
     /// The hero alone: all that changes while they run.
     private func draw() {
         guard let button = item.button else { return }
-        let hero = store.guild.marching.first, unit = hero.flatMap { Art.unit($0.figure.art) }, run = unit?.frames(.run) ?? []
-        let frame = timer == nil || run.isEmpty ? -1 : step * 2 % run.count, key = "\(hero?.cast ?? ""):\(hero?.isPrismatic == true):\(frame)"
+        let hero = store.account.team(.campaign(.first)).first, unit = hero.flatMap { Art.unit("u/\($0.kind)") }, run = unit?.frames(.run) ?? []
+        let frame = timer == nil || run.isEmpty ? -1 : step * 2 % run.count, key = "\(hero?.kind ?? ""):\(frame)"
         if key != drawn {
             drawn = key
             if pictures[key] == nil {
                 if pictures.count > 60 { pictures = [:] }
-                pictures[key] = unit.flatMap { StatusItem.picture($0, frame < 0 ? $0.frames(.stand).first : run[frame], dye: hero?.isPrismatic == true ? .hue(frame < 0 ? 160 : frame * 360 / run.count) : nil) } ?? StatusItem.lantern
+                pictures[key] = unit.flatMap { StatusItem.picture($0, frame < 0 ? $0.frames(.stand).first : run[frame]) } ?? StatusItem.lantern
             }
             button.image = pictures[key]
         }
@@ -113,14 +124,14 @@ final class StatusItem {
 
     private var title: String {
         guard store.isFounded else { return "" }
-        let place = store.guild.position, tokens = Numbers.short(meter.todayTotal)
+        let place = "\(store.account.frontier.label)", tokens = Numbers.short(meter.todayTotal)
         let body: String = switch settings.menuText {
         case .depth: " \(place)"
         case .tokens: " \(tokens)"
         case .both: " \(place)  \(tokens)"
         case .none: ""
         }
-        return body + limit + (store.choices > 0 && settings.menuText != .none ? " •" : "")
+        return body + limit + (waiting > 0 && settings.menuText != .none ? " •" : "")
     }
 
     /// The 5-hour window of the account worked with last, as Tokedex follows it; else the fullest.
@@ -132,8 +143,12 @@ final class StatusItem {
 
     private var tip: String {
         guard store.isFounded else { return tr("A citadel to found", "Une citadelle à fonder") }
-        let choices = store.choices > 0 ? tr(". \(store.choices) waiting for you", ". \(store.choices) choix en attente") : ""
-        return store.guild.whereabouts + choices
+        let choices = waiting > 0 ? tr(". \(waiting) waiting for you", ". \(waiting) en attente") : ""
+        return tr("Campaign \(store.account.frontier.label), \(Numbers.short(store.account.energy)) energy", "Campagne \(store.account.frontier.label), \(Numbers.short(store.account.energy)) points d'énergie") + choices
+    }
+
+    /// Shards to open and the like.
+    private var waiting: Int { Decision.open(store).count
     }
 
     /// The hero cut to the body, as tall as the bar allows.

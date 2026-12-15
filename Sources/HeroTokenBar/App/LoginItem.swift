@@ -1,7 +1,7 @@
 import Foundation
 
-/// Opens the app at login, through a launch agent written in the user's own folder: started at login, and again after a
-/// crash, never after a plain quit.
+/// Opens the app at login, through a launch agent written in the user's own folder: started once at login, never again
+/// after a quit or a crash (the owner's choice).
 enum LoginItem {
     static let label = "io.github.killianhzr.herotokenbar.login"
 
@@ -11,8 +11,7 @@ enum LoginItem {
     static func isEnabled(in folder: URL) -> Bool { FileManager.default.fileExists(atPath: file(in: folder).path) }
 
     static func agent(executable: String) -> [String: Any] {
-        ["Label": label, "ProgramArguments": [executable], "RunAtLoad": true, "KeepAlive": ["SuccessfulExit": false], "ThrottleInterval": 10,
-         "LimitLoadToSessionType": "Aqua", "ProcessType": "Interactive"]
+        ["Label": label, "ProgramArguments": [executable], "RunAtLoad": true, "LimitLoadToSessionType": "Aqua", "ProcessType": "Interactive"]
     }
 
     static func setEnabled(_ on: Bool, in folder: URL = LoginItem.folder, executable: String? = Bundle.main.executablePath) throws {

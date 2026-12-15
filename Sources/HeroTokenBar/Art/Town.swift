@@ -1,5 +1,10 @@
 import AppKit
 
+/// The eight buildings of the painted citadel, as its layers name them.
+enum Building: String, CaseIterable {
+    case tavern, library, watchtower, vault, chapel, reliquary, forge, infirmary
+}
+
 /// The guild's citadel, put together from its layers (`art/town`): the walls, then each building at its look, then their light.
 /// Everything is measured in points of a 440 by 720 picture.
 @MainActor

@@ -1,411 +1,253 @@
+import HeroRules
 import SwiftUI
 
-/// One of the cast. Those who came are shown in full; the others are a black shape and a way to get them.
+/// A hero the player owns: who it is and what it is worth, in a card washed with its rarity; then its stats, skills, gear,
+/// masteries and growth, each in its card. The steward grows it: the player decides only whether it is built first, and
+/// may lock it.
 struct HeroPage: View {
-    let store: GameStore
-    /// Their id in the cast.
+    let store: AccountStore
     let id: String
     @Environment(Navigator.self) private var navigator
+
+    var body: some View {
+        if let hero = store.hero(id) {
+            let sheet = store.sheet(hero)
+            PageFrame(title: "", trailing: AnyView(controls(hero))) {
+                ScrollViewReader { proxy in
+                    VStack(alignment: .leading, spacing: Kit.gap) {
+                        HeroHead(store: store, hero: hero, sheet: sheet)
+                        HeroStatsPart(sheet: sheet)
+                        HeroSkillsPart(store: store, hero: hero).id(Navigator.HeroPart.skills)
+                        HeroGearPart(store: store, hero: hero, sheet: sheet).id(Navigator.HeroPart.gear)
+                        HeroMasteriesPart(store: store, hero: hero).id(Navigator.HeroPart.masteries)
+                        HeroGrowthPart(store: store, hero: hero).id(Navigator.HeroPart.growth)
+                    }
+                    .onAppear {
+                        // Opened for one part (a decision on Home): that part comes into view, once.
+                        guard navigator.heroPart != .summary else { return }
+                        proxy.scrollTo(navigator.heroPart, anchor: .top)
+                        navigator.heroPart = .summary
+                    }
+                }
+            }
+        } else {
+            PageFrame(title: tr("Gone", "Parti")) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(tr("This hero has left", "Ce héros est parti")).font(Kit.title(15))
+                    Text(tr("Given as fodder or fused. It stays in the index.", "Donné en fourrage ou fusionné. Il reste dans l'index.")).font(Kit.small).foregroundStyle(.secondary)
+                    Button(tr("Back", "Retour")) { navigator.back() }.buttonStyle(.kit)
+                }
+                .kitCard()
+            }
+        }
+    }
+
+    /// Top right: the hero before and after in the list's order, and its place in the index.
+    private func controls(_ hero: Hero) -> some View {
+        let list = neighbours(hero)
+        return HStack(spacing: 6) {
+            if let list, let k = list.firstIndex(where: { $0.id == hero.id }) {
+                round("chevron.up", tr("Previous hero", "Héros précédent")) { step(list, k - 1) }
+                Text("\(k + 1) / \(list.count)").font(.system(size: 11.5, weight: .semibold, design: .rounded).monospacedDigit()).foregroundStyle(.secondary).fixedSize()
+                round("chevron.down", tr("Next hero", "Héros suivant")) { step(list, k + 1) }
+            }
+            round("books.vertical.fill", tr("In the index", "Dans l'index")) { navigator.open(.index(hero.kind)) }
+                .padding(.leading, 4)
+        }
+    }
+
+    private func round(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.system(size: 11.5, weight: .semibold)).frame(width: 28, height: 28)
+                .background(Circle().fill(Kit.card)).contentShape(Circle())
+        }
+        .buttonStyle(.plain).help(label).accessibilityLabel(label)
+    }
+
+    /// The list the hero was opened from, in its order; nil when it is alone.
+    private func neighbours(_ hero: Hero) -> [Hero]? {
+        var list = HeroesSieve.shared.shown(store.account)
+        if !list.contains(where: { $0.id == hero.id }) { list = store.account.heroes }
+        return list.count > 1 ? list : nil
+    }
+
+    private func step(_ list: [Hero], _ k: Int) {
+        let next = list[(k + list.count) % list.count]
+        if !navigator.path.isEmpty { navigator.path[navigator.path.count - 1] = .hero(next.id) }
+    }
+}
+
+// MARK: The head
+
+/// Who the hero is, in the card washed with its rarity: itself moving, its name and title, rarity, affinity, role,
+/// faction; its level, stars and power; whether it is built first, and its lock.
+struct HeroHead: View {
+    let store: AccountStore
+    let hero: Hero
+    let sheet: Sheet
     @Environment(\.frozen) private var frozen
     @State private var strikes = 0
 
-    private var guild: GuildState { store.guild }
-
     var body: some View {
-        @Bindable var navigator = navigator
-        if let figure = Cast.byID[id] {
-            let hero = guild.heroes.first { $0.cast == id }
-            ScrollView(.vertical) {
-                VStack(spacing: 16) {
-                    portrait(figure, hero)
-                    VStack(alignment: .leading, spacing: 16) {
-                        if let hero {
-                            Choice(options: [(Navigator.HeroPart.summary, tr("Summary", "Résumé")), (.gear, tr("Items", "Objets")), (.skills, tr("Skills", "Sorts")), (.talents, hero.openTiers.isEmpty ? "Talents" : "Talents (!)")], selection: $navigator.heroPart)
-                            switch navigator.heroPart {
-                            case .summary: SummaryPart(store: store, hero: hero, sheet: sheet(hero))
-                            case .gear: GearPart(store: store, hero: hero, sheet: sheet(hero))
-                            case .skills: SkillsPart(figure: figure)
-                            case .talents: TalentsPart(store: store, hero: hero)
-                            }
-                        } else {
-                            StrangerPart(store: store, figure: figure)
-                        }
-                    }
-                    .frame(width: PanelView.size.width - 32, alignment: .leading)
-                }
-                .padding(.bottom, TabBar.height + 24)
-            }
-            .scrollIndicators(.never)
-            .overlay(alignment: .top) { bar(hero) }
-            .onAppear { if let hero, hero.isNew { store.see(hero: hero.id) } }
-        } else {
-            Color.clear.onAppear { navigator.back() }
-        }
-    }
-
-    private func sheet(_ hero: Hero) -> Sheet {
-        let company = Company(guild, at: store.now)
-        return company.heroes.firstIndex { $0.id == hero.id }.map { company.sheets[$0] } ?? Sheet(hero)
-    }
-
-    private func bar(_ hero: Hero?) -> some View {
-        HStack(spacing: 8) {
-            RoundButton(symbol: "chevron.left", label: tr("Back", "Retour")) { navigator.back() }.keyboardShortcut(.cancelAction)
-            Spacer()
-            if let hero { Button { store.replay(hero) } label: { HStack(spacing: 5) { Image(systemName: "play.fill").font(.system(size: 9)); Text(tr("See the arrival", "Revoir l'arrivée")) } }.buttonStyle(.stone) }
-            if let hero {
-                if guild.company.contains(hero.id) {
-                    Button(tr("Take out of the team", "Retirer de l'équipe")) { store.rest(hero.id) }.buttonStyle(.stone).disabled(guild.company.count <= 1)
-                } else if guild.company.count < GuildState.companySize {
-                    Button(tr("Put in the team", "Mettre dans l'équipe")) { store.march(hero.id) }.buttonStyle(.stone(.main))
-                }
-            }
-        }
-        .padding(.horizontal, 16).padding(.top, 12)
-    }
-
-    private func portrait(_ figure: Figure, _ hero: Hero?) -> some View {
-        ZStack(alignment: .bottomLeading) {
-            if hero == nil { figure.rarity.backdrop } else { Scene(figure.origin.scene) }
-            LinearGradient(stops: [.init(color: Ink.cave.opacity(0.4), location: 0), .init(color: .clear, location: 0.3), .init(color: Ink.cave.opacity(0.5), location: 0.66), .init(color: Ink.cave, location: 1)], startPoint: .top, endPoint: .bottom)
-            Circle().fill(RadialGradient(colors: [figure.rarity.color.opacity(0.75), figure.rarity.color.opacity(0.14), .clear], center: .center, startRadius: 0, endRadius: 170)).frame(width: 340, height: 340).offset(x: 130, y: -50)
-            Button { strikes += 1 } label: {
-                ZStack(alignment: .bottom) {
-                    GroundShadow(width: 190)
-                    Performer(name: figure.art, scale: 3.5, sheen: hero.map(Sheen.of) ?? .shadow, cue: strikes, frozen: frozen, isStill: hero == nil)
-                }
-                .frame(width: 300, height: 300, alignment: .bottom)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain).allowsHitTesting(hero != nil)
-            .frame(maxWidth: .infinity, alignment: .trailing).offset(x: 26, y: -96)
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 8) { Stars(rarity: figure.rarity, size: 13); Text(figure.rarity.name.text).font(Letters.display).foregroundStyle(figure.rarity.color) }
-                if hero?.isPrismatic == true { HStack(spacing: 3) { PrismBadge(); InfoButton(.prismatic) } }
-                Text(hero == nil ? "???" : figure.name.text).font(Letters.title(38)).lineLimit(1).minimumScaleFactor(0.6)
-                if hero != nil { Text("\"\(figure.line.text)\"").font(Letters.title(14)).foregroundStyle(Ink.bone.opacity(0.85)).lineLimit(2).frame(maxWidth: 330, alignment: .leading).fixedSize(horizontal: false, vertical: true) }
-                if let hero {
-                    HStack(spacing: 8) {
-                        Text(tr("Level \(hero.level)", "Niveau \(hero.level)")).font(Letters.display).foregroundStyle(Ink.gold)
-                        Gauge(value: hero.levelProgress, color: Ink.gold, height: 5)
-                        Text(tr("\(Numbers.percent(hero.levelProgress * 100)) to the next", "\(Numbers.percent(hero.levelProgress * 100)) du suivant")).font(Letters.figure(13)).foregroundStyle(Ink.ash).fixedSize()
-                    }
-                    .padding(.top, 3)
-                }
-            }
-            .shadow(color: .black.opacity(0.6), radius: 5, y: 1)
-            .padding(.horizontal, 16)
-        }
-        .frame(width: PanelView.size.width, height: hero == nil ? 350 : 390)
-        .clipped()
-    }
-}
-
-/// Not met yet: nothing of who it is, all the ways to find out.
-struct StrangerPart: View {
-    let store: GameStore
-    let figure: Figure
-    @Environment(Navigator.self) private var navigator
-
-    var body: some View {
-        let cost = Calling.pactCost(figure.rarity), crests = store.guild.crests, isWished = store.guild.calls.wish == figure.id, rank = figure.rarity.name
-        VStack(alignment: .leading, spacing: 4) {
-            Text(tr("You do not have this hero yet", "Tu n'as pas encore ce héros")).font(Letters.heading)
-            HStack(spacing: 6) { Glyph(figure.heroClass.rawValue, size: 16, color: Ink.lantern); Text("\(figure.heroClass.name.text). \(figure.heroClass.role.job.text)").foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true) }
-        }
-        Heading(tr("How to get them", "Comment l'obtenir"))
-        way("flame.fill", tr("Summon", "Invoquer"), tr("Any flame can bring them, with some luck.", "N'importe quelle flamme peut l'amener, avec de la chance.")) { Button(tr("Summon", "Invoquer")) { navigator.go(.call) }.buttonStyle(.stone) }
-        if figure.rarity >= .legendary {
-            way("star.circle.fill", tr("Make a wish", "Faire un vœu"), isWished ? tr("This is your wish: the next \(rank.en.lowercased()) hero is them one time in two, and surely the time after.", "C'est ton vœu : le prochain héros \(rank.fr.lowercased()) sera lui une fois sur deux, et à coup sûr la fois d'après.")
-                : tr("One \(rank.en.lowercased()) hero in two will then be them, and surely the second one.", "Un héros \(rank.fr.lowercased()) sur deux sera alors lui, et à coup sûr le deuxième.")) {
-                Button(isWished ? tr("Drop it", "Retirer") : tr("Wish", "Faire le vœu")) { store.wish(isWished ? nil : figure.id) }.buttonStyle(.stone(isWished ? .plain : .main))
-            }
-        }
-        way("cart.fill", tr("Buy with crests", "L'acheter en écussons"), tr("No luck involved: it costs \(Numbers.full(cost)), you have \(Numbers.full(crests)).", "Sans hasard : il coûte \(Numbers.full(cost)), tu en as \(Numbers.full(crests)).")) {
-            Button { store.makePact(figure.id) } label: { HStack(spacing: 4) { Pixels("icon/crest", size: 15); Text(Numbers.full(cost)) } }.buttonStyle(.stone(.main)).disabled(crests < cost)
-        }
-        HStack(spacing: 2) { Text(tr("Where do crests come from?", "D'où viennent les écussons ?")).font(Letters.small).foregroundStyle(Ink.dust); InfoButton(.crest) }
-    }
-
-    private func way(_ symbol: String, _ title: String, _ line: String, @ViewBuilder action: () -> some View) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: symbol).font(.system(size: 15)).foregroundStyle(Ink.lantern).frame(width: 24)
-            VStack(alignment: .leading, spacing: 2) { Text(title).font(Letters.display); Text(line).font(.system(size: 12)).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true) }
-            Spacer(minLength: 6)
-            action().fixedSize()
-        }
-        .slab()
-    }
-}
-
-/// What they do, how strong they are, what is theirs alone, and how to make them better.
-struct SummaryPart: View {
-    let store: GameStore
-    let hero: Hero
-    let sheet: Sheet
-
-    private var figure: Figure { hero.figure }
-
-    /// Someone at home: whether they are worth training, and the way to do it.
-    private var training: some View {
-        let guild = store.guild, isTraining = guild.training.contains(hero.id), weaker = StewardMind.outgrown(by: hero, guild.marching), isLevel = hero.level >= guild.trainingGoal
-        return HStack(spacing: 12) {
-            Image(systemName: "figure.martial.arts").font(.system(size: 17, weight: .semibold)).foregroundStyle(Ink.tide).frame(width: 42)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 2) { Text(isTraining ? tr("In training", "À l'entraînement") : weaker.isEmpty ? tr("In reserve", "En réserve") : tr("Worth training", "Vaut le coup d'être entraîné")).font(Letters.display); InfoButton(.training) }
-                Text(weaker.isEmpty ? tr("At the same level, not stronger than your four.", "À niveau égal, pas plus fort que tes quatre.") : tr("At the same level, stronger than \(TeamPage.names(weaker)).", "À niveau égal, plus fort que \(TeamPage.names(weaker)).")).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 4)
-            if isTraining { Button(tr("Stop", "Arrêter")) { store.stopTraining(hero.id) }.buttonStyle(.stone).fixedSize() } else if isLevel { Text(tr("Level with the team", "Au niveau de l'équipe")).font(Letters.figure(13)).foregroundStyle(Ink.tide) } else { Button(tr("Train", "Entraîner")) { store.train(hero.id) }.buttonStyle(.stone(weaker.isEmpty ? .plain : .main)).fixedSize() }
-        }
-        .slab()
-    }
-
-    var body: some View {
-        let factor = Hero.giftFactor(stars: hero.stars), kit = figure.heroClass.kit
-        HStack(spacing: 12) {
-            Glyph(figure.heroClass.rawValue, size: 24, color: Ink.lantern).frame(width: 42, height: 42).background(Ink.ledge, in: Circle())
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(figure.heroClass.name.text) (\(Perk.lowered(figure.heroClass.role.name.text)))").font(Letters.display)
-                Text(figure.heroClass.role.job.text + " " + (figure.heroClass.row == .front ? tr("Fights in front.", "Se bat devant.") : tr("Stays behind.", "Reste derrière."))).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .slab()
-        if !store.guild.company.contains(hero.id) { training }
-        HStack(spacing: 8) {
-            stat("heart.fill", .health)
-            stat("burst.fill", .power)
-            stat("shield.fill", .armor)
-            stat("sparkles", .ward)
-        }
+        let data = hero.data
         VStack(alignment: .leading, spacing: 12) {
-            Heading(tr("Personal strengths", "Ses points forts"))
-            if let signature = figure.signature {
-                strength(tr("Unique power", "Pouvoir unique"), signature.name.text, signature.perks.map { $0.scaled(factor) }, kit, color: figure.rarity.color)
+            HeroIdentity(data: data, frozen: frozen, strikes: strikes) { strikes += 1 }
+            HStack(spacing: 6) {
+                KitTile(label: tr("Level", "Niveau"), value: "\(hero.level) / \(hero.cap)")
+                KitTile(label: tr("Stars", "Étoiles"), value: String(repeating: "★", count: max(1, hero.stars)), tone: Kit.gold)
+                    .help(hero.ascension > 0 ? "\(tr("Ascension", "Ascension")) \(hero.ascension) / 6" : tr("\(hero.stars) stars", "\(hero.stars) étoiles"))
+                KitTile(label: tr("Power", "Puissance"), value: Numbers.full(Int(sheet.power)))
             }
-            ForEach(figure.traitData) { strength(tr("Gift", "Don"), $0.name.text, $0.perks.map { $0.scaled(factor) }, kit) }
-            strength(tr("Origin", "Origine"), figure.origin.name.text, [figure.origin.gift.scaled(factor)], kit)
-            let mates = store.guild.heroes.filter { $0.figure.origin == figure.origin && $0.id != hero.id }
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(mates.isEmpty ? tr("With another hero of this origin in the team, everyone gets a bonus.", "Avec un autre héros de cette origine dans l'équipe, tout le monde gagne un bonus.") : tr("Goes well with: \(mates.map(\.name).joined(separator: ", ")) (same origin).", "Va bien avec : \(mates.map(\.name).joined(separator: ", ")) (même origine)."))
-                    .font(.system(size: 12)).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-                InfoButton(.teamBonus)
-            }
+            actions
         }
-        .slab(padding: 14)
-        awakening
+        .kitTinted(Kit.rarity(data.rarity))
     }
 
-    private func stat(_ symbol: String, _ stat: Stat) -> some View {
-        VStack(spacing: 2) {
-            Image(systemName: symbol).font(.system(size: 13)).foregroundStyle(Ink.lantern).frame(height: 16)
-            Text(Numbers.short(sheet.stats[stat])).font(Letters.figure(20))
-            Text(stat.name.text).font(Letters.figure(12)).foregroundStyle(Ink.ash).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8).frame(height: 26, alignment: .top)
-        }
-        .frame(maxWidth: .infinity).padding(.top, 9).padding(.bottom, 3).background(Ink.slab, in: Block()).help(stat.explanation.text)
-    }
-
-    private func strength(_ kind: String, _ name: String, _ perks: [Perk], _ kit: [Skill], color: Color = Ink.bone) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) { Text(name).font(Letters.display).foregroundStyle(color); Text(kind).font(Letters.figure(13)).foregroundStyle(Ink.dust) }
-            ForEach(Array(perks.enumerated()), id: \.offset) { PerkLine(perk: $1, kit: kit) }
+    /// Built first or not, and why the button is as it is; the lock.
+    private var actions: some View {
+        let chosen = store.account.focus.filter { store.hero($0) != nil }, isChosen = chosen.contains(hero.id)
+        let isPick = chosen.isEmpty && store.play().focusHeroes.contains { $0.id == hero.id }
+        let line: String? = isChosen ? tr("Heroes built first: \(chosen.count) / 3", "Héros construits en premier : \(chosen.count) / 3")
+            : chosen.count >= 3 ? tr("Three heroes are built first already: remove one on the Heroes page.", "Trois héros sont déjà construits en premier : retires-en un sur la page Héros.")
+            : isPick ? tr("The steward builds it first for now: the strongest of the campaign team below six stars.", "L'intendant le construit en premier pour l'instant : le plus fort de l'équipe de campagne sous six étoiles.")
+            : nil
+        return VStack(alignment: .leading, spacing: 8) {
+            buttons(chosen: chosen, isChosen: isChosen)
+            if let line { Text(line).font(Kit.small).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
         }
     }
 
-    private var awakening: some View {
-        let cost = Calling.awakeningCost(hero), crests = store.guild.crests, isFull = hero.stars >= Hero.starCap
-        return VStack(alignment: .leading, spacing: 11) {
-            HStack(spacing: 2) {
-                Text(tr("Awakening", "Éveil")).font(Letters.heading)
-                InfoButton(.awakening)
-                Spacer()
-                HStack(spacing: 3) { ForEach(0..<Hero.starCap, id: \.self) { i in Image(systemName: i < hero.stars ? "flame.fill" : "flame").font(.system(size: 14)).foregroundStyle(i < hero.stars ? Ink.lantern : Ink.dust) } }
-                Text("\(hero.stars) / \(Hero.starCap)").font(Letters.display).foregroundStyle(Ink.ash).padding(.leading, 6)
+    private func buttons(chosen: [String], isChosen: Bool) -> some View {
+        HStack(spacing: 10) {
+            if isChosen {
+                Button { store.setFocus(chosen.filter { $0 != hero.id }) } label: { Label(tr("Built first", "Construit en premier"), systemImage: "checkmark") }
+                    .buttonStyle(.kitQuiet).help(tr("Tap to stop building it first", "Touche pour ne plus le construire en premier"))
+            } else {
+                Button { store.setFocus(chosen + [hero.id]) } label: { Label(tr("Build first", "Construire en premier"), systemImage: "arrow.up.circle.fill") }
+                    .buttonStyle(.kit).disabled(chosen.count >= 3)
+                    .help(tr("The steward gives it books, potions, masteries and training before the others", "L'intendant lui donne grimoires, potions, maîtrises et entraînement avant les autres"))
             }
-            if isFull { Text(tr("\(hero.name) is fully awakened.", "\(hero.name) est entièrement éveillé.")).foregroundStyle(Ink.lantern) } else {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(tr("The next one gives:", "Le prochain donne :")).foregroundStyle(Ink.ash)
-                    HStack(spacing: 6) { Mark(isGood: true); Text(tr("\(Numbers.signedPercent(Hero.starStep * 100, digits: 0)) to all stats", "\(Numbers.signedPercent(Hero.starStep * 100, digits: 0)) à toutes ses stats")) }
-                    HStack(spacing: 6) { Mark(isGood: true); Text(tr("\(Numbers.signedPercent(Hero.giftStep * 100, digits: 0)) to personal strengths", "\(Numbers.signedPercent(Hero.giftStep * 100, digits: 0)) à ses points forts")) }
-                }
-                Text(tr("It happens when you summon \(hero.name) again. You can also pay:", "Il arrive quand tu invoques \(hero.name) une nouvelle fois. Tu peux aussi payer :")).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 10) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(crests >= cost ? tr("You have \(Numbers.full(crests)) crests", "Tu as \(Numbers.full(crests)) écussons") : tr("\(Numbers.full(crests)) crests out of \(Numbers.full(cost))", "\(Numbers.full(crests)) écussons sur \(Numbers.full(cost))")).font(Letters.figure(14))
-                        Gauge(value: Double(crests) / Double(cost), color: Ink.tide, height: 4)
-                    }
-                    Button { store.awaken(hero.id) } label: { HStack(spacing: 5) { Text(tr("Awaken", "Éveiller")); Pixels("icon/crest", size: 16); Text(Numbers.full(cost)) } }.buttonStyle(.stone(.main)).disabled(crests < cost).fixedSize()
-                }
+            Spacer(minLength: 6)
+            Button { store.lock(hero.id, !hero.isLocked) } label: {
+                Label(hero.isLocked ? tr("Locked", "Verrouillé") : tr("Lock", "Verrouiller"), systemImage: hero.isLocked ? "lock.fill" : "lock.open")
             }
-        }
-        .slab(padding: 14)
-    }
-}
-
-struct GearPart: View {
-    let store: GameStore
-    let hero: Hero
-    let sheet: Sheet
-    @Environment(Navigator.self) private var navigator
-    @State private var slot: Slot?
-
-    var body: some View {
-        HStack(spacing: 6) {
-            ForEach(Slot.allCases, id: \.self) { slot in
-                Button { withAnimation(.easeOut(duration: 0.15)) { self.slot = self.slot == slot ? nil : slot } } label: {
-                    VStack(spacing: 4) {
-                        if let item = hero[slot] { ItemTile(item: item, size: 56, isSelected: self.slot == slot) } else { EmptyTile(glyph: slot.rawValue, size: 56) }
-                        Text(slot.name.text).font(Letters.figure(13)).foregroundStyle(self.slot == slot ? Ink.bone : Ink.ash).lineLimit(1).minimumScaleFactor(0.8)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.block)
-                .help(hero[slot]?.name ?? slot.name.text)
-            }
-        }
-        if let slot { choices(slot) } else {
-            Text(store.guild.steward.equips ? tr("\(hero.name) puts on better finds without being told. Tap an item to see it or change it.", "\(hero.name) met tout seul ce qu'on trouve de mieux. Touche un objet pour le voir ou le changer.") : tr("Automatic gear is off: tap an item to change it.", "L'équipement automatique est coupé : touche un objet pour le changer."))
-                .font(.system(size: 12.5)).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-            Button(tr("Give them the best I have", "Lui donner le meilleur que j'ai")) { store.equipBest(hero.id) }.buttonStyle(.stone(.plain, wide: true))
-        }
-        ForEach(hero.sets, id: \.set.id) { set, pieces in
-            VStack(alignment: .leading, spacing: 3) {
-                Text(tr("Set: \(set.name.en), \(pieces) of 4 pieces", "Ensemble : \(set.name.fr), \(pieces) pièces sur 4")).font(Letters.display).foregroundStyle(Rarity.epic.color)
-                Text(tr("Bonuses at 2 pieces, then at 4", "Des bonus à 2 pièces, puis à 4")).font(Letters.small).foregroundStyle(Ink.ash)
-                ForEach(Array(set.two.enumerated()), id: \.offset) { PerkLine(perk: $1, kit: hero.heroClass.kit).opacity(pieces >= 2 ? 1 : 0.4) }
-                ForEach(Array(set.four.enumerated()), id: \.offset) { PerkLine(perk: $1, kit: hero.heroClass.kit).opacity(pieces >= 4 ? 1 : 0.4) }
-            }
-            .slab()
-        }
-        numbers
-    }
-
-    private func choices(_ slot: Slot) -> some View {
-        let options = store.guild.stash.filter { $0.slot == slot && $0.kind.fits(hero.heroClass) }
-            .map { ($0, StewardMind.improvement($0, on: hero)) }.sorted { ($0.1, $0.0.id) > ($1.1, $1.0.id) }
-        return VStack(alignment: .leading, spacing: 6) {
-            if let worn = hero[slot] { Button { navigator.open(.item(worn.id)) } label: { ItemRow(item: worn, note: tr("Worn", "Porté")) }.buttonStyle(.block) }
-            ForEach(options.prefix(8), id: \.0.id) { item, gain in
-                HStack(spacing: 6) {
-                    Button { navigator.open(.item(item.id)) } label: { ItemRow(item: item, gain: gain) }.buttonStyle(.block)
-                    Button(tr("Wear", "Porter")) { store.equip(item.id, on: hero.id) }.buttonStyle(.stone(gain > 0.001 ? .main : .plain))
-                }
-            }
-            if options.isEmpty { Text(tr("Nothing else fits here.", "Rien d'autre ne va ici.")).foregroundStyle(Ink.dust) }
-        }
-    }
-
-    private var numbers: some View {
-        let s = sheet.stats, scale = BattleRules.guardScale * Curve.power(hero.level)
-        func guardShare(_ v: Double) -> String { Numbers.percent(v / (v + scale) * 100) }
-        var rows: [(Stat, String)] = [
-            (.health, Numbers.short(s[.health])), (.power, Numbers.short(s[.power])),
-            (.armor, Numbers.short(s[.armor])), (.ward, Numbers.short(s[.ward])),
-            (.haste, Numbers.signedPercent(s[.haste])), (.crit, Numbers.percent(s[.crit], digits: 1)), (.critDamage, Numbers.signedPercent(50 + s[.critDamage])),
-        ]
-        for stat in Stat.allCases.dropFirst(7) where abs(s[stat]) >= 0.05 && !stat.isShared { rows.append((stat, Numbers.signedPercent(s[stat]))) }
-        return VStack(alignment: .leading, spacing: 9) {
-            Heading(tr("All their stats", "Toutes ses stats"))
-            ForEach(rows, id: \.0) { stat, value in
-                HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(stat.name.text.prefix(1).uppercased() + stat.name.text.dropFirst()).font(Letters.figure(15))
-                        Text(stat == .armor ? tr("Physical damage taken is cut by \(guardShare(s[.armor])).", "Réduit de \(guardShare(s[.armor])) les dégâts physiques subis.") : stat == .ward ? tr("All other damage taken is cut by \(guardShare(s[.ward])).", "Réduit de \(guardShare(s[.ward])) tous les autres dégâts subis.") : stat.explanation.text).font(Letters.small).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: 10)
-                    Text(value).font(Letters.display).fixedSize()
-                }
-            }
-        }
-        .slab(padding: 14)
-    }
-}
-
-struct SkillsPart: View {
-    let figure: Figure
-
-    var body: some View {
-        Text(tr("Used on their own in battle, as soon as they are ready.", "Utilisés tout seuls en combat, dès qu'ils sont prêts.")).foregroundStyle(Ink.ash)
-        ForEach(Array(figure.heroClass.kit.enumerated()), id: \.offset) { i, skill in
-            HStack(alignment: .top, spacing: 12) {
-                Pixels(skill.icon, size: 48)
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(alignment: .firstTextBaseline, spacing: 7) {
-                        Text(skill.name.text).font(Letters.display)
-                        Text(SkillSlot(rawValue: i)!.name.text).font(Letters.figure(13)).foregroundStyle(i == 3 ? Ink.lantern : Ink.dust)
-                        Spacer(minLength: 0)
-                        if skill.cooldown > 0 { Text(tr("Every \(Numbers.decimal(skill.cooldown, 1)) s", "Toutes les \(Numbers.decimal(skill.cooldown, 1)) s")).font(Letters.figure(13)).foregroundStyle(Ink.ash) }
-                        Glyph(skill.element.rawValue, size: 14, color: skill.element.color).help(skill.element.name.text)
-                    }
-                    Text(skill.summary).font(Letters.small).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .slab()
+            .buttonStyle(.kitQuiet)
+            .help(hero.isLocked ? tr("Never given as fodder. Tap to unlock.", "Jamais donné en fourrage. Touche pour déverrouiller.") : tr("Lock it: never given as fodder", "Le verrouiller : jamais donné en fourrage"))
         }
     }
 }
 
-struct TalentsPart: View {
-    let store: GameStore
-    let hero: Hero
+/// Someone of the roster: itself moving (a still black shape when never owned), its name, title, rarity in pips and word,
+/// affinity and role, faction, each with its symbol and its word.
+struct HeroIdentity: View {
+    let data: HeroData
+    var isUnknown = false
+    let frozen: Date?
+    var strikes = 0
+    var strike: () -> Void = {}
+
+    static let box: CGFloat = 132
 
     var body: some View {
-        Text(tr("At levels \(HeroClass.talentLevels.map(String.init).joined(separator: ", ")), choose one strength out of three. You can change your mind at any time, for free.", "Aux niveaux \(HeroClass.talentLevels.map(String.init).joined(separator: ", ")), choisis un atout parmi trois. Tu peux changer d'avis à tout moment, gratuitement.")).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-        ForEach(HeroClass.talentLevels.indices, id: \.self) { tier in
-            let isOpen = hero.level >= HeroClass.talentLevels[tier], chosen = hero.talents[tier]
+        HStack(alignment: .center, spacing: 14) {
+            Button(action: strike) {
+                HeroFigure(kind: data.id, box: HeroIdentity.box, isUnknown: isUnknown, cue: strikes, frozen: frozen)
+                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.black.opacity(0.18)))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).disabled(isUnknown)
+            .accessibilityLabel(isUnknown ? tr("Unknown hero", "Héros inconnu") : tr("Make it strike", "Le faire frapper"))
             VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text(tr("Level \(HeroClass.talentLevels[tier])", "Niveau \(HeroClass.talentLevels[tier])")).font(Letters.display).foregroundStyle(isOpen ? (chosen == nil ? Ink.lantern : Ink.bone) : Ink.dust)
-                    if isOpen, chosen == nil { Text(tr("Choose one", "Choisis-en un")).font(Letters.figure(14)).foregroundStyle(Ink.lantern) }
-                    if !isOpen { Image(systemName: "lock.fill").font(.system(size: 9)).foregroundStyle(Ink.dust); Text(tr("\(HeroClass.talentLevels[tier] - hero.level) levels to go", "encore \(HeroClass.talentLevels[tier] - hero.level) niveaux")).font(Letters.figure(14)).foregroundStyle(Ink.dust) }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(isUnknown ? tr("Unknown hero", "Héros inconnu") : data.name.text).font(Kit.title(20)).foregroundStyle(isUnknown ? Color.secondary : Color.primary)
+                        .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    if !isUnknown { Text(data.title.text).font(Kit.small).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true) }
                 }
-                HStack(alignment: .top, spacing: 6) {
-                    ForEach(hero.heroClass.data.talents[tier].indices, id: \.self) { pick in card(tier, pick, isOpen: isOpen, isOn: isOpen && chosen == pick) }
+                HStack(spacing: 5) {
+                    HStack(spacing: 2) { ForEach(0..<data.rarity.pips, id: \.self) { _ in Image(systemName: "diamond.fill").font(.system(size: 7)) } }
+                    Text(data.rarity.name.text).font(.system(size: 12, weight: .semibold))
                 }
-                .fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(Kit.rarity(data.rarity)).lineLimit(1)
+                if !isUnknown {
+                    HStack(spacing: 12) {
+                        fact(data.affinity.symbol, data.affinity.color, data.affinity.name.text)
+                        fact(data.role.symbol, .secondary, data.role.name.text)
+                    }
+                }
+                if let faction = Faction.byID[data.faction] { fact(faction.symbol, faction.color, faction.name.text) }
             }
+            Spacer(minLength: 0)
         }
-        if hero.level >= HeroClass.talentLevels[3] { masteries }
     }
 
-    private func card(_ tier: Int, _ pick: Int, isOpen: Bool, isOn: Bool) -> some View {
-        let talent = hero.heroClass.data.talents[tier][pick]
-        return Button { store.chooseTalent(pick, tier: tier, hero: hero.id) } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(talent.name.text).font(Letters.display).fixedSize(horizontal: false, vertical: true)
-                if isOpen, hero.talents[tier] == nil, StewardMind.talent(hero, tier: tier) == pick { AdviceTag() }
-                ForEach(Array(talent.perks.enumerated()), id: \.offset) { _, perk in
-                    Text(perk.text(kit: hero.heroClass.kit)).font(Letters.small).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .slab(isOn ? Ink.ledge : Ink.slab, edge: isOn ? Ink.lantern : .clear, padding: 10)
-            .opacity(isOpen ? 1 : 0.4)
+    private func fact(_ symbol: String, _ color: Color, _ word: String) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: symbol).font(.system(size: 10, weight: .bold)).foregroundStyle(color).frame(width: 13)
+            Text(word).font(Kit.small).lineLimit(1)
         }
-        .buttonStyle(.block)
-        .disabled(!isOpen)
-        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}
+
+/// A hero moving at a whole scale (its pixels kept square), its drawing centered in a square box.
+struct HeroFigure: View {
+    let kind: String
+    var box: CGFloat = 116
+    var isUnknown = false
+    var cue = 0
+    let frozen: Date?
+
+    var body: some View {
+        let unit = Art.unit("u/\(kind)")
+        let canvas = unit?.size ?? CGSize(width: 64, height: 64), drawn = unit?.bounds ?? CGRect(x: 0, y: 0, width: 64, height: 64)
+        let scale = max(1, min(4, ((box - 4) / max(1, drawn.width, drawn.height)).rounded(.down)))
+        let width = canvas.width * scale, height = (canvas.height - Unit.ground + 4) * scale
+        Performer(name: "u/\(kind)", scale: scale, sheen: isUnknown ? .shadow : .plain, cue: cue, frozen: frozen, isStill: isUnknown)
+            .offset(x: width / 2 - drawn.midX * scale, y: height / 2 - drawn.midY * scale)
+            .frame(width: box, height: box)
+            .clipped()
+    }
+}
+
+// MARK: Stats
+
+/// Its stats as they count in the campaign, gear and bonuses in.
+struct HeroStatsPart: View {
+    let sheet: Sheet
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            KitSection(text: tr("Stats", "Stats"), trailing: tr("in the campaign, gear counted", "en campagne, équipement compris"))
+            HeroStatTable(stats: sheet.stats)
+        }
+        .kitCard()
+    }
+}
+
+/// Stats two by two: the name on the left, the figure on the right.
+struct HeroStatTable: View {
+    let stats: Stats
+
+    var body: some View {
+        let all = Stat.allCases
+        VStack(spacing: 0) {
+            ForEach(Array(stride(from: 0, to: all.count, by: 2)), id: \.self) { i in
+                if i > 0 { Divider().opacity(0.5) }
+                HStack(spacing: 20) {
+                    cell(all[i])
+                    if i + 1 < all.count { cell(all[i + 1]) } else { Color.clear.frame(maxWidth: .infinity) }
+                }
+                .frame(height: 28)
+            }
+        }
     }
 
-    private var masteries: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            Heading(tr("Mastery", "Maîtrise")) {
-                Text(tr("\(hero.masteryLeft) to place", "\(hero.masteryLeft) à placer")).font(Letters.figure(14)).foregroundStyle(hero.masteryLeft > 0 ? Ink.lantern : Ink.ash)
-                Button(tr("Reset", "Reprendre")) { store.resetMasteries(hero: hero.id) }.buttonStyle(.stone(.quiet)).disabled(hero.masteryUsed == 0)
-            }
-            ForEach(Mastery.allCases, id: \.self) { mastery in
-                let points = hero.masteries[mastery.rawValue] ?? 0
-                HStack {
-                    Text(mastery.name.text).font(Letters.display).frame(width: 78, alignment: .leading)
-                    Text(mastery.perks.map { $0.scaled(Double(max(1, points))).text() }.joined(separator: ", ")).font(Letters.small).foregroundStyle(points > 0 ? Ink.ash : Ink.dust).lineLimit(1).minimumScaleFactor(0.8)
-                    Spacer()
-                    Text("\(points)").font(Letters.number)
-                    Button("+") { store.addMastery(mastery, hero: hero.id) }.buttonStyle(.stone).disabled(hero.masteryLeft == 0)
-                }
-            }
-            Text(tr("One point every ten levels, without end. Those you leave are placed for you.", "Un point tous les dix niveaux, sans fin. Ceux que tu laisses sont placés pour toi.")).font(Letters.small).foregroundStyle(Ink.dust)
+    private func cell(_ stat: Stat) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: HeroWords.symbol(stat)).font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary).frame(width: 14)
+            Text(stat.name.text).font(Kit.small).foregroundStyle(.secondary).lineLimit(1)
+            Spacer(minLength: 6)
+            Text(stat.isPercent ? Numbers.percent(stats[stat]) : Numbers.plain(stats[stat])).font(Kit.figure(13)).lineLimit(1).fixedSize()
         }
-        .slab(padding: 14)
+        .frame(maxWidth: .infinity)
     }
 }

@@ -115,6 +115,23 @@ def main() -> int:
         target.with_suffix(".json").write_text(json.dumps({"width": width, "height": height, **more, "poses": layout}, separators=(",", ":")))
 
     done, names = 0, set()
+    # Every unit of the pack becomes a hero (art/pack-inventory.json), but for the characters of other brands.
+    inventory = json.loads((ROOT / "art/pack-inventory.json").read_text())
+    excluded = set(manifest.get("excluded", []))
+    for unit in inventory:
+        name = unit["unit"]
+        if name in excluded or not unit.get("has_idle"):
+            continue
+        key = f"u/{name}"
+        names.add(key)
+        if args.all or not (OUT / f"{key}.json").exists():
+            found = drawn(f"units/{name}")
+            still = next(found[n] for n in ("breathing", "idle") if found.get(n))
+            poses = {pose: next((found[n] for n in some if found.get(n)), still) for pose, some in POSES.items()}
+            keep(key, poses, blow=blow(poses["attack"], poses["stand"][0]))
+            done += 1
+            if done % 50 == 0:
+                print(done, "made", flush=True)
     for key, unit in manifest["units"].items():
         names.add(key)
         if args.all or not (OUT / f"{key}.json").exists():
