@@ -1,36 +1,35 @@
+import HeroRules
 import SwiftUI
 
-/// Someone answers. The light takes its time: each color it goes through could be the last.
+/// Someone answers. The light climbs through the rarities it could stop at; the rarest break out of a hush or out of the
+/// picture itself (`Splendor`), then the hero stands there with all that is said of them.
 struct Ceremony: View {
-    let called: Called
+    let hero: Hero
     /// Others still waiting to be greeted.
     let left: Int
-    /// For pictures: a fixed moment after the start.
-    var moment: Double?
+    /// For pictures: the scene is shown at a fixed moment, once everything is in place.
     var frozen: Date?
-    /// A picture to share: no button on it.
-    var isPicture = false
     let next: () -> Void
     let skip: () -> Void
 
     @State private var start = Date()
 
-    private var figure: Figure { called.who }
+    private var data: HeroData { hero.data }
     /// Everyone has their own sparks, the same each time the scene is seen.
-    private var sparks: UInt64 { Dice.hash(called.figure) }
-    /// The ranks the light climbs through before it settles.
-    private var climb: [Rarity] { Cast.rarities.filter { $0 <= figure.rarity } }
-    private static let step = 0.72
+    private var sparks: UInt64 { Dice.hash(hero.id) }
+    /// The ranks the light climbs through before it settles: from rare up, the commonest show their own light at once.
+    private var climb: [Rarity] { data.rarity <= .rare ? [data.rarity] : Rarity.allCases.filter { $0 >= .rare && $0 <= data.rarity } }
+    private static let step = 0.62
     /// The rarest do not just appear.
-    private var splendor: Splendor? { Splendor(called) }
+    private var splendor: Splendor? { Splendor(rarity: data.rarity, id: hero.id) }
     /// When the light has shown how rare they are.
-    var summit: Double { 0.9 + Double(climb.count) * Ceremony.step }
+    private var summit: Double { 0.7 + Double(climb.count) * Ceremony.step }
     /// When they are seen.
-    var reveal: Double { summit + (splendor?.length ?? 0) }
+    private var reveal: Double { summit + (splendor?.length ?? 0) }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: moment != nil)) { timeline in
-            let time = moment ?? max(0, timeline.date.timeIntervalSince(start))
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: frozen != nil)) { timeline in
+            let time = frozen != nil ? reveal + 3 : max(0, timeline.date.timeIntervalSince(start))
             ZStack {
                 Color.black
                 if let splendor, time >= summit, time < reveal { marvel(splendor, time) } else if time < reveal { gathering(time) } else { arrival(time - reveal) }
@@ -43,20 +42,21 @@ struct Ceremony: View {
         .frame(width: PanelView.size.width, height: PanelView.size.height)
         .clipped()
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(tr("\(figure.name.en) answers, \(figure.rarity.name.en)", "\(figure.name.fr) répond, \(figure.rarity.name.fr)"))
+        .accessibilityLabel(tr("\(data.name.en) answers, \(data.rarity.name.en)", "\(data.name.fr) répond, \(data.rarity.name.fr)"))
     }
 
     /// A touch goes to the next moment worth seeing.
     private func hurry(_ time: Double) {
+        guard frozen == nil else { return }
         if time < summit, splendor != nil { start = Date().addingTimeInterval(-summit) } else if time < reveal { start = Date().addingTimeInterval(-reveal + 0.05) } else if time > reveal + 0.8 { next() }
     }
 
     // MARK: The light
 
-    private func rank(_ time: Double) -> Rarity { climb[min(climb.count - 1, max(0, Int((time - 0.5) / Ceremony.step)))] }
+    private func rank(_ time: Double) -> Rarity { climb[min(climb.count - 1, max(0, Int((time - 0.4) / Ceremony.step)))] }
 
     private func gathering(_ time: Double) -> some View {
-        let rank = rank(time), since = (time - 0.5).truncatingRemainder(dividingBy: Ceremony.step), surge = time > 0.5 ? max(0, 1 - since / 0.3) : 0
+        let rank = rank(time), since = (time - 0.4).truncatingRemainder(dividingBy: Ceremony.step), surge = time > 0.4 ? max(0, 1 - since / 0.3) : 0
         return Canvas { context, size in paintLight(context, size, time, rank, surge) }
             .offset(x: surge * 3 * sin(time * 90), y: surge * 3 * cos(time * 77))
     }
@@ -82,10 +82,10 @@ struct Ceremony: View {
             let color = i % 3 == 0 ? Color.white : rank.color
             context.fill(Path(ellipseIn: CGRect(x: middle.x + cos(angle) * distance, y: middle.y + sin(angle) * distance, width: side, height: side)), with: .color(color.opacity(life)))
         }
-        if let orb = Art.unit("fx/orb/" + name(rank)) {
+        if let orb = Art.unit("fx/orb/" + Ceremony.orb(rank)) {
             // The orb turns whole; it only breaks at the end.
             let frames = orb.frames(.play), whole = max(1, frames.count * 6 / 10)
-            context.effect(frames[Int(time / 0.07) % whole], of: orb, at: middle, scale: 1.3 + 0.9 * grow + 0.35 * surge)
+            if !frames.isEmpty { context.effect(frames[Int(time / 0.07) % whole], of: orb, at: middle, scale: 1.3 + 0.9 * grow + 0.35 * surge) }
         }
     }
 
@@ -98,7 +98,7 @@ struct Ceremony: View {
         return ray
     }
 
-    private func name(_ rarity: Rarity) -> String { [.rare: "rare", .epic: "epic", .legendary: "legendary", .mythic: "mythic"][rarity] ?? "rare" }
+    private static func orb(_ rarity: Rarity) -> String { [.epic: "epic", .legendary: "legendary", .mythic: "mythic"][rarity] ?? "rare" }
 
     // MARK: The marvel
 
@@ -108,11 +108,11 @@ struct Ceremony: View {
         // Shaken a little larger than the panel: no border shows.
         return ZStack {
             if since < 0 {
-                if splendor.kind == .glass { Canvas { context, size in paintLight(context, size, time, figure.rarity, 0) } }
+                if splendor.kind == .glass { Canvas { context, size in paintLight(context, size, time, data.rarity, 0) } }
                 Canvas { context, size in splendor.kind == .glass ? splendor.paintCracks(context, size, age) : splendor.paintHush(context, size, age) }
             } else {
                 Canvas { context, size in splendor.paintLight(context, size, since) }
-                layout(-1) { body(-1, sheen: .shadow).scaleEffect(0.8 + 0.2 * min(1, since / (splendor.length - splendor.burst)), anchor: .bottom).opacity(min(1, since / 0.25)) }
+                layout(-1) { figure(-1, sheen: .shadow).scaleEffect(0.8 + 0.2 * min(1, since / (splendor.length - splendor.burst)), anchor: .bottom).opacity(min(1, since / 0.25)) }
                 Canvas { context, size in splendor.paintDebris(context, size, since) }
             }
         }
@@ -123,8 +123,9 @@ struct Ceremony: View {
     // MARK: The hero
 
     private func paintAfterglow(_ context: GraphicsContext, _ size: CGSize, _ time: Double) {
-        if let splendor { return splendor.paintAfterglow(context, size, time) }
-        let middle = CGPoint(x: size.width / 2, y: size.height * 0.4), rarity = figure.rarity
+        // The splendor centres its light at 40 % of the height it is given: give it the height that puts it on the hero.
+        if let splendor { return splendor.paintAfterglow(context, CGSize(width: size.width, height: (Ceremony.feet - 95) / 0.4), time) }
+        let middle = CGPoint(x: size.width / 2, y: size.height * Ceremony.heart), rarity = data.rarity
         var light = context
         light.blendMode = .plusLighter
         light.fill(Path(ellipseIn: CGRect(x: middle.x - 230, y: middle.y - 230, width: 460, height: 460)), with: .radialGradient(Gradient(colors: [rarity.color.opacity(0.8), rarity.color.opacity(0.18), .clear]), center: middle, startRadius: 0, endRadius: 230))
@@ -137,23 +138,20 @@ struct Ceremony: View {
         }
     }
 
-    /// They strike a pose once everything is in place.
-    private var posing: Date { (isPicture ? Ceremony.epoch : start).addingTimeInterval(reveal + 1.5) }
-
     /// The hero, their feet always at the same height, with what is said of them underneath.
     private func layout(_ time: Double, @ViewBuilder hero: () -> some View) -> some View {
         VStack(spacing: 0) {
             Spacer(minLength: 0)
-            hero().frame(height: 400, alignment: .bottom)
-            words(time)
-            if isPicture { Text("HeroTokenBar").font(Letters.title(15)).foregroundStyle(Ink.bone.opacity(0.55)).frame(height: 96).opacity(time < 0 ? 0 : 1) } else { buttons.opacity(come(time, 1.3)) }
+            hero().frame(height: 330, alignment: .bottom)
+            words(time).opacity(time < 0 ? 0 : come(time, 0.15, 0.4))
+            buttons.opacity(time < 0 ? 0 : come(time, 1.3))
         }
     }
 
-    private func body(_ time: Double, sheen: Sheen) -> some View {
+    private func figure(_ time: Double, sheen: Sheen) -> some View {
         ZStack(alignment: .bottom) {
-            GroundShadow(width: 240)
-            Performer(name: figure.art, scale: 4, sheen: sheen, frozen: frozen, cuedAt: posing)
+            GroundShadow(width: 220)
+            Performer(name: "u/\(data.id)", scale: 3.6, sheen: sheen, frozen: frozen, cuedAt: frozen == nil ? start.addingTimeInterval(reveal + 1.5) : nil)
                 .brightness(time < 0 ? 0 : max(0, 1 - time / 0.45))
                 .scaleEffect(splendor == nil ? 1.25 - 0.25 * come(time, 0, 0.4) : 1 + 0.12 * (1 - come(time, 0, 0.5)), anchor: .bottom)
         }
@@ -161,64 +159,82 @@ struct Ceremony: View {
 
     private func come(_ time: Double, _ after: Double, _ length: Double = 0.35) -> Double { let x = min(1, max(0, (time - after) / length)); return x * x * (3 - 2 * x) }
 
+    /// The hero on its rarity's color, the light coming down; under it, what is said of them, then the buttons.
     private func arrival(_ time: Double) -> some View {
-        ZStack(alignment: .bottom) {
-            Scene(figure.origin.scene).scaleEffect(1.12 - 0.12 * come(time, 0, 1.6))
-            LinearGradient(stops: [.init(color: Ink.pit.opacity(splendor == nil ? 0.3 : 0.6), location: 0), .init(color: Ink.pit.opacity(splendor == nil ? 0 : 0.2), location: 0.3), .init(color: Ink.pit.opacity(0.55), location: 0.62), .init(color: Ink.pit, location: 0.9)], startPoint: .top, endPoint: .bottom)
+        let color = Kit.rarity(data.rarity)
+        return ZStack(alignment: .bottom) {
+            Kit.ground
+            RadialGradient(colors: [color.opacity(0.42), color.opacity(0.12), .clear], center: UnitPoint(x: 0.5, y: Ceremony.heart), startRadius: 0, endRadius: 330)
+                .opacity(come(time, 0, 0.8))
+            // The light and what falls from it stay off the hero: nothing is drawn through the sprite.
             Canvas { context, size in paintAfterglow(context, size, time) }
-            layout(time) { body(time, sheen: called.isPrismatic ? .prismatic : .plain) }
-            if splendor != nil { banner(time).frame(maxHeight: .infinity, alignment: .top) }
+                .mask {
+                    ZStack {
+                        Rectangle()
+                        Circle().fill(RadialGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.7), .init(color: .clear, location: 1)], center: .center, startRadius: 0, endRadius: 190))
+                            .frame(width: 380, height: 380)
+                            .position(x: PanelView.size.width / 2, y: Ceremony.feet - 95)
+                            .blendMode(.destinationOut)
+                    }
+                    .compositingGroup()
+                }
+            layout(time) { figure(time, sheen: .plain) }
         }
     }
 
-    /// What makes this one worth telling, in large letters over their head.
-    private func banner(_ time: Double) -> some View {
-        let pop = come(time, 0.25, 0.3)
-        return VStack(spacing: 2) {
-            if figure.rarity >= .legendary { SplendidText(text: figure.rarity.name.text, size: called.isPrismatic ? 24 : 38, rarity: figure.rarity, time: time) }
-            if called.isPrismatic {
-                SplendidText(text: tr("Prismatic", "Prismatique"), size: 42, time: time)
-                Text(tr("One hero in \(Int(1 / Calling.prismaticOdds)), and \(Hero.prismaticBonus)% stronger", "Un héros sur \(Int(1 / Calling.prismaticOdds)), et \(Hero.prismaticBonus) % plus fort")).font(Letters.display).foregroundStyle(Ink.bone)
-            }
-        }
-        .shadow(color: .black.opacity(0.8), radius: 8, y: 1)
-        .scaleEffect(1 + 1.1 * (1 - pop)).opacity(pop).padding(.top, 26).padding(.horizontal, 20)
-    }
+    /// Where the hero's feet stand, from the top of the panel.
+    private static var feet: Double { Double(PanelView.size.height) - Ceremony.below }
 
+    /// Where the hero stands, as a share of the panel's height: the light is centred on it.
+    private static var heart: Double { 1 - (Ceremony.below + 95) / Double(PanelView.size.height) }
+    /// What lies under the hero's feet: the words and the buttons.
+    private static let below: Double = 236
+
+    /// The name, the rarity in its stars and word, who they are: on a card, never on the light.
     private func words(_ time: Double) -> some View {
-        let rarity = figure.rarity
-        return VStack(spacing: 7) {
+        let rarity = data.rarity, faction = Faction.byID[data.faction], color = Kit.rarity(rarity)
+        return VStack(spacing: 8) {
             HStack(spacing: 4) {
                 ForEach(0..<rarity.pips, id: \.self) { i in
                     let pop = come(time, 0.35 + Double(i) * 0.11, 0.2)
-                    Image(systemName: "star.fill").font(.system(size: 19)).foregroundStyle(rarity.color).scaleEffect(0.2 + 0.8 * pop + 0.5 * sin(pop * .pi)).opacity(pop).shadow(color: rarity.color, radius: 8 * pop)
+                    Image(systemName: "diamond.fill").font(.system(size: 11)).foregroundStyle(color).scaleEffect(0.2 + 0.8 * pop + 0.4 * sin(pop * .pi)).opacity(pop)
                 }
+                Text(rarity.name.text).font(Kit.strong).foregroundStyle(color).padding(.leading, 4).opacity(come(time, 0.4))
             }
-            Text(figure.name.text).font(Letters.title(48)).lineLimit(1).minimumScaleFactor(0.6).opacity(come(time, 0.5)).offset(y: 16 * (1 - come(time, 0.5)))
-            Text(figure.title.text.prefix(1).uppercased() + figure.title.text.dropFirst()).font(Letters.title(18)).foregroundStyle(Ink.bone.opacity(0.85)).opacity(come(time, 0.7))
-            HStack(spacing: 7) {
-                Chip { Glyph(figure.heroClass.rawValue, size: 14); Text(figure.heroClass.name.text) }
-                Chip { Image(systemName: figure.origin.symbol).font(.system(size: 10)).foregroundStyle(figure.origin.color); Text(figure.origin.name.text) }
+            .accessibilityElement().accessibilityLabel(rarity.name.text)
+            Text(data.name.text).font(Kit.title(26)).lineLimit(1).minimumScaleFactor(0.6).opacity(come(time, 0.5)).offset(y: 10 * (1 - come(time, 0.5)))
+            Text(data.title.text.prefix(1).uppercased() + data.title.text.dropFirst()).font(Kit.body).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8).opacity(come(time, 0.7))
+            HStack(spacing: 6) {
+                tag(data.affinity.symbol, data.affinity.color, data.affinity.name.text)
+                tag(data.role.symbol, .secondary, data.role.name.text)
+                tag(faction?.symbol ?? "flag.fill", faction?.color ?? .secondary, faction?.name.text ?? data.faction)
             }
             .opacity(come(time, 0.85))
-            Text("\"\(figure.line.text)\"").font(.system(size: 13).italic()).foregroundStyle(Ink.ash).multilineTextAlignment(.center).padding(.top, 4).opacity(come(time, 1.05))
-            Text(called.isNew ? tr("A new hero joins you", "Un nouveau héros te rejoint") : (called.crests > 0 ? tr("Fully awakened: \(called.crests) crests instead", "Éveil complet : \(called.crests) écussons à la place") : tr("Awakening \(called.stars): stronger than before", "Éveil \(called.stars) : plus fort qu'avant")))
-                .font(Letters.heading).foregroundStyle(called.isNew ? Ink.tide : Ink.lantern).padding(.top, 5).opacity(come(time, 1.2))
+            Text(tr("Level \(hero.level) · \(hero.stars) stars", "Niveau \(hero.level) · \(hero.stars) étoiles")).font(Kit.small).foregroundStyle(.secondary).opacity(come(time, 1.0))
         }
-        .shadow(color: .black.opacity(0.7), radius: 6, y: 1)
+        .padding(.vertical, 14).padding(.horizontal, 12)
+        .frame(maxWidth: .infinity)
+        .background(RoundedRectangle(cornerRadius: Kit.radius, style: .continuous).fill(Kit.ground))
+        .overlay(RoundedRectangle(cornerRadius: Kit.radius, style: .continuous).strokeBorder(color.opacity(0.35)))
+        .padding(.horizontal, 16)
     }
 
-    /// The clock of the pictures starts here.
-    static let epoch = Date(timeIntervalSinceReferenceDate: 800_000_000)
+    private func tag(_ symbol: String, _ color: Color, _ text: String) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: symbol).font(.system(size: 10, weight: .bold)).foregroundStyle(color)
+            Text(text).lineLimit(1)
+        }
+        .font(.system(size: 11.5, weight: .semibold))
+        .padding(.horizontal, 9).frame(height: 22)
+        .background(Capsule().fill(Kit.raised))
+        .fixedSize()
+    }
 
     private var buttons: some View {
-        VStack(spacing: 9) {
-            HStack(spacing: 10) {
-                Button(left > 0 ? tr("Next (\(left))", "Suivant (\(left))") : tr("Welcome", "Bienvenue"), action: next).buttonStyle(.stone(.main, wide: true)).keyboardShortcut(.defaultAction)
-                if left > 0 { Button(tr("Skip", "Passer"), action: skip).buttonStyle(.stone(.plain, wide: true)).frame(width: 96) }
-            }
-            HStack(spacing: 10) { CaptureButton(called: called, kind: .film); CaptureButton(called: called, kind: .picture) }
+        HStack(spacing: 8) {
+            Button(left > 0 ? tr("Next · \(left) more", "Suivant · encore \(left)") : tr("Welcome", "Bienvenue"), action: next).buttonStyle(.stone(.main, wide: true)).keyboardShortcut(.defaultAction)
+            if left > 0 { Button(tr("Skip all", "Tout passer"), action: skip).buttonStyle(.stone(.plain, wide: true)).frame(width: 132) }
         }
-        .padding(.horizontal, 40).padding(.top, 14).padding(.bottom, 18)
+        .padding(.horizontal, 16).padding(.top, 10).padding(.bottom, 18)
     }
 }

@@ -1,3 +1,4 @@
+import HeroRules
 import SwiftUI
 
 /// A fire in pixels, as high as the day's work: an ember in the morning, a blaze past a usual day.

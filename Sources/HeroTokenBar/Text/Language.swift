@@ -1,4 +1,5 @@
 import Foundation
+import HeroRules
 
 /// The languages the game speaks.
 enum Language: String, Codable, CaseIterable, Sendable {
@@ -71,4 +72,9 @@ func count(_ n: Int, _ one: String, _ many: String, _ un: String, _ des: String)
     case .en: "\(Numbers.short(n)) \(n == 1 ? one : many)"
     case .fr: "\(Numbers.short(n)) \(abs(n) < 2 ? un : des)"
     }
+}
+
+extension HeroRules.Phrase {
+    /// The text in the language in use.
+    var text: String { Lang.current == .en ? en : fr }
 }

@@ -1,18 +1,20 @@
+import HeroRules
 import SwiftUI
 
 /// What a color does to someone: the same drawing, seen through another light.
 enum Sheen: Equatable {
     case plain
-    case variant(Variant, seed: String)
-    /// A prismatic hero: every hue, one after the other.
+    /// Another hue, the same for the same seed.
+    case strange(String)
+    /// Massive gold with a light running over it.
+    case gilded(String)
+    /// Every hue, one after the other.
     case prismatic
     /// Black: someone not known yet.
     case shadow
     /// The same, seen on a dark ground.
     case dusk
 
-    static func of(_ variant: Variant?, _ id: String) -> Sheen { variant.map { .variant($0, seed: id) } ?? .plain }
-    static func of(_ hero: Hero) -> Sheen { hero.isPrismatic ? .prismatic : .plain }
 
     /// The moment shown where nothing moves: a prismatic one must not look plain there.
     static let still = 0.85
@@ -22,9 +24,9 @@ enum Sheen: Equatable {
     func dye(_ clock: Double) -> Dye? {
         switch self {
         case .plain: nil
-        case .variant(.strange, let seed): .hue(Int(100 + Dice.hash(seed) % 160))
-        case .variant(.gilded, _): .gold
-        case .variant(.prismatic, _), .prismatic: .hue((Int(clock * 10) % 18 + 18) % 18 * 20)
+        case .strange(let seed): .hue(Int(100 + Dice.hash(seed) % 160))
+        case .gilded: .gold
+        case .prismatic: .hue((Int(clock * 10) % 18 + 18) % 18 * 20)
         case .shadow: .shadow
         case .dusk: .dusk
         }
@@ -33,8 +35,8 @@ enum Sheen: Equatable {
     /// The glints around them.
     var sparkle: Color? {
         switch self {
-        case .variant(.gilded, _): Color(hex: 0xFFE9A0)
-        case .variant(.prismatic, _), .prismatic: .white
+        case .gilded: Color(hex: 0xFFE9A0)
+        case .prismatic: .white
         default: nil
         }
     }
@@ -51,7 +53,7 @@ extension GraphicsContext {
         if flash > 0 { layer.addFilter(.brightness(0.55 * flash)) }
         let corner = CGPoint(x: (frame.place.minX - unit.size.width / 2) * scale, y: (frame.place.minY - unit.size.height + Unit.ground) * scale)
         let image = Image(decorative: sheen.dye(clock).map { Art.dyed(frame.image, $0, tone: unit.tone) } ?? frame.image, scale: 1).interpolation(.none), box = CGRect(x: corner.x, y: corner.y, width: frame.place.width * scale, height: frame.place.height * scale)
-        guard case .variant(.gilded, let seed) = sheen else { return layer.draw(image, in: box) }
+        guard case .gilded(let seed) = sheen else { return layer.draw(image, in: box) }
         // A light runs over the metal, a row of pixels after the other.
         layer.drawLayer { metal in
             metal.draw(image, in: box)

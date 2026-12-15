@@ -127,7 +127,7 @@ enum Art {
         return nil
     }
 
-    static func isUnit(_ name: String) -> Bool { name.hasPrefix("hero/") || name.hasPrefix("monster/") || name.hasPrefix("fx/") }
+    static func isUnit(_ name: String) -> Bool { name.hasPrefix("u/") || name.hasPrefix("hero/") || name.hasPrefix("monster/") || name.hasPrefix("fx/") }
 
     static func unit(_ name: String) -> Unit? {
         if let unit = units[name] { return unit }
@@ -170,6 +170,30 @@ enum Art {
     // MARK: Sizes
 
     /// On a square, feet at the bottom.
+    private static var busts: [String: CGImage] = [:]
+
+    /// Someone as a portrait, as the games frame them: the top of a standing figure, the whole of a beast wider than tall
+    /// (its head on the side it faces).
+    static func bust(_ name: String) -> CGImage? {
+        if let done = busts[name] { return done }
+        guard let still = unit(name)?.frames(.stand).first?.image else { return nil }
+        let w = still.width, h = still.height
+        let rect: CGRect
+        if h >= w {
+            let side = min(h, Int(Double(w) * 1.1))
+            rect = CGRect(x: (w - side) / 2, y: 0, width: side, height: side)
+        } else {
+            rect = CGRect(x: Int(Double(w - h) * 0.7), y: 0, width: h, height: h)
+        }
+        // A square canvas: whatever falls outside the picture stays clear.
+        let side = Int(rect.width)
+        guard side > 0, let canvas = canvas(side, side) else { return still }
+        canvas.draw(still, in: CGRect(x: -rect.minX, y: CGFloat(side) - CGFloat(h) + rect.minY, width: CGFloat(w), height: CGFloat(h)))
+        let made = canvas.makeImage() ?? still
+        busts[name] = made
+        return made
+    }
+
     private static func squared(_ image: CGImage) -> CGImage {
         let side = max(image.width, image.height) + 2
         guard let canvas = canvas(side, side) else { return image }

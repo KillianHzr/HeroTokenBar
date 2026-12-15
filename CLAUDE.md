@@ -1,58 +1,62 @@
 # HeroTokenBar
 
-A token tracker for the macOS menu bar with a dungeon crawler in it, fed by the tokens coding tools burn. Swift 6, SwiftPM, SwiftUI, macOS 14+.
-Words: `GLOSSARY.md`. Use them in code, texts and PRs.
+A token tracker for the macOS menu bar with a hero collector in it, in the spirit of RAID: Shadow Legends but idle for the most
+part: the tokens coding tools burn become the heroes' energy. Swift 6, SwiftPM, SwiftUI, macOS 14+.
+Words: `GLOSSARY.md`. Use them in code, texts and PRs. The game's design: `docs/design/3.0.md`; how screens are written:
+`docs/design/3.0-ui.md`; what Raid does, with its numbers: `docs/research/raid-mechanics.md`.
 
 ## Where things are
 
 | Folder | What |
 |---|---|
 | `Sources/HeroTokenBar/Usage` | Reads the tools' local logs, and `Limits` their official limits. Knows nothing of the game. |
-| `Sources/HeroTokenBar/Game` | The rules, pure and deterministic: no UI, no clock, no global state. |
-| `Sources/HeroTokenBar/Game/Content` | What the game is made of: the cast, classes, creatures, layers, relics, routes. Data, not code. |
-| `Sources/HeroTokenBar/Art` | Pictures by the game's own names, from any source. `Unit` is someone who moves, pose by pose. `Town` is the citadel, in layers made by `art/town/layers.sh` (Blender). |
-| `Sources/HeroTokenBar/UI` | SwiftUI. `Stage` is the animated scene, `Pages` the rest, `Parts` the shared pieces. |
-| `Sources/HeroTokenBar/App` | Menu bar item, panel, saving, notifications, the token ledger. |
-| `Sources/HeroTokenBar/Lab` | Tools for us: balance, pictures, films, the app visiting itself. |
-| `art/readme` | The README's films, made by `make.sh` from the sprites and from the game (`--reel`). |
+| `Sources/HeroRules` | The rules, a module of their own, pure and deterministic: no UI, no clock, no global state. `Battle` (turn meter, skills, effects), `Roster` (693 heroes, `Kit`, `Sheet`), `Gear`, `Progress`, `Modes`, `Summon`, `Meta` (quests, missions, events, market, hall, index), `Account` (`Play` changes an account, `Steward` spends energy). |
+| `Sources/HeroRules/Data/roster.json` | Who every hero is, made by `scripts/make-roster.py` from `art/pack-inventory.json` and `art/roster-names.json`. |
+| `Sources/HeroSim` | Months of play in seconds: `swift run -c release HeroSim <days> [tokens a day in millions] [seed]`. |
+| `Sources/HeroTokenBar/Art` | Pictures by the game's own names. `Unit` is someone who moves, pose by pose (`u/<unit>` for every hero, made by `scripts/fetch-units.py`). `Town` is the citadel, in layers made by `art/town/layers.sh` (Blender). |
+| `Sources/HeroTokenBar/UI` | SwiftUI. `Stage` is the battle as it is watched, `Pages` the rest, `Parts` the shared pieces. |
+| `Sources/HeroTokenBar/App` | Menu bar item, panel, `AccountStore` and its save, notifications, the token ledger. |
+| `Sources/HeroTokenBar/Lab` | Tools for us: pictures of every page (`--shots`), the panel check. |
 
 ## Rules of the code
 
-- `Delver` is the only thing that changes a guild during the descent. Same guild, same tokens, same result: every draw
-  comes from `Dice`, never from a dictionary's order nor the system's randomness.
-- Every bonus is a `Perk`. A new idea is a new list of perks before it is a new mechanism.
+- `Play` is the only thing that changes an account. Same account, same tokens, same moment, same result: every draw comes
+  from `Dice`, never from a dictionary's order nor the system's randomness.
+- The rules know no clock: the app gives them the moment (`Moment`).
 - The save is read with tolerance (`SaveFile.decode`): a new field needs a default value, never a migration.
 - The tokens come first: today's, the week's and the month's open the first page, in a block kept low. Charts and details are on the
   statistics page (the owner's choice).
 - The limits are off until the player turns them on, and only a press may open the keychain: a read nobody asked for never does.
-- The game must move on without the player. A choice never blocks the descent: it has a deadline and a steward.
+- The game must move on without the player: the steward spends energy and keys on the programme. Summons wait for the player.
 - No meaning rests on red against green: blue for better, orange for worse, always with a sign or a word. A rarity shows
   its pips.
 - A page has one subject and says what it is for. Every block answers three questions on the spot: what is it, what does it
   give me, what can I do. Nothing empty without saying how to fill it, nothing locked without saying when it opens, settings
   only in the settings. A word that needs explaining gets a `Topic` and its "i".
-- A hero not summoned yet is a black shape without a name, everywhere but on the summoning page, whose star is shown in full
-  (the owner's choice: leave that page as it is). What the player owns comes first.
+- A hero never owned is a black shape without a name, everywhere but on the founding screen. What the player owns comes first.
 - Texts exist in every `Language`, in the same place (`Phrase`, `tr`). No em dash, no en dash, straight quotes.
 - All names, creatures and pictures are original or public domain.
-- Gear is for strength only: it never shows on a hero. A creature's variants are dyes of the same drawing (`Sheen`, `Dye`).
+- Gear is for strength only: it never shows on a hero. The rarer a hero, the clearly stronger (the owner's choice).
+- Every unit of the art pack is a hero, but for two drawings of other brands' characters (`art/units.json` `excluded`).
 
 ## Checks
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 CFFIXED_USER_HOME=$(mktemp -d) swift test                             # the suite, away from the real home
-swift run -c release HeroTokenBar --balance 90 100 engaged              # months of play in seconds (or passive, classes)
-swift run HeroTokenBar --shots /tmp/shots 8 fr                          # a picture of every page, 8 days in
-swift run HeroTokenBar --shots /tmp/shots guild.json fr                 # the same, with a save: look at a young guild too
-open -n --env DELVE_STATE_DIR=/tmp/guild --env DELVE_TOUR=/tmp/tour build/HeroTokenBar.app   # the app visits itself
+swift test --filter HeroRulesTests                                   # the rules alone, in seconds
+swift run -c release HeroSim 30 300 7                                 # a month of play: where the account is, day by day
+swift run HeroTokenBar --shots /tmp/shots 6 fr                        # a picture of every page, an account 6 days old
+swift run HeroTokenBar --shots /tmp/shots account.json fr             # the same, with a save
 ```
 
-- A change of numbers: run the balance before and after. The target, at a hundred rooms a day: two regions on the first day or
-  two, nine or so after a week, the first campaign in two weeks, the second in six. `--balance 45 100 walls` shows how each boss
-  resists: won at first sight two times in three at the beginning, one in three around region 7, then after three or four tries.
-  Heroes are rare on purpose: about one call a day, four or five heroes on the first day, the first legendary one after a
-  month or two, a mythic one after half a year.
+- A change of numbers: run `HeroSim 180 300 <seed>` before and after, on a few seeds; it prints the longest stall of each
+  track and the day each chapter is reached. The targets, at 300 M tokens a day (the owner's: "always moving on, never the
+  same thing for days, never too easy either"): the campaign is one road of 72 chapters, chapter 12 in about a week, 24 in
+  about a month, 72 in about six months, a new chapter every two or three days; no track stalls more than two or three days
+  (a wall then shows its cause and a team that passes it); dungeons at stage 10 in two weeks; the first epic on the first
+  day, the first legendary within two weeks (a primal shard on the login calendar's 14th day), a mythic in months; never a
+  dead end.
 - A change of screens: look at the pictures, in both languages.
 - GitHub builds with an older Swift than a recent Xcode: a static member of a `View` called from outside the main actor compiles
   here and fails there.

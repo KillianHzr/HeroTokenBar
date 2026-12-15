@@ -1,3 +1,4 @@
+import HeroRules
 import SwiftUI
 
 /// A picture of the game, its pixels kept sharp.
@@ -43,11 +44,6 @@ struct Glyph: View {
     }
 }
 
-extension Pixels {
-    /// Through another light: a variant's colors, or only the outline.
-    func sheen(_ sheen: Sheen) -> Pixels { sheen.dye(Sheen.still).map { dye in Pixels(image.map { Art.dyed($0, dye) }, size: size) } ?? self }
-}
-
 /// Where the feet are.
 struct GroundShadow: View {
     var width: CGFloat = 120
@@ -89,99 +85,6 @@ struct Stars: View {
     }
 }
 
-/// A hero as a card: the face, the rank, the level.
-struct HeroCard: View {
-    let figure: Figure
-    var hero: Hero?
-    var width: CGFloat = 96
-    var isSelected = false
-    /// Not met yet: a black shape and a rank, nothing more. Who it is stays a surprise.
-    var isUnknown = false
-
-    var body: some View {
-        let height = width * 1.28
-        ZStack(alignment: .bottom) {
-            figure.rarity.backdrop.opacity(isUnknown ? 0.6 : 1)
-            Circle().fill(RadialGradient(colors: [.white.opacity(isUnknown ? 0.2 : 0.34), .clear], center: .center, startRadius: 0, endRadius: width * 0.6)).frame(width: width * 1.2).offset(y: -height * 0.2)
-            Pixels(figure.art, size: width * 0.82)
-                .sheen(isUnknown ? .shadow : hero.map(Sheen.of) ?? .plain)
-                .offset(y: -height * 0.235)
-            VStack(spacing: 1) {
-                Text(isUnknown ? "???" : figure.name.text).font(Letters.figure(width > 90 ? 15 : 13)).foregroundStyle(isUnknown ? Ink.ash : Ink.bone).lineLimit(1).minimumScaleFactor(0.7)
-                Stars(rarity: figure.rarity, size: width > 90 ? 7 : 6)
-            }
-            .padding(.horizontal, 5).padding(.top, 14).padding(.bottom, 6)
-            .frame(maxWidth: .infinity)
-            .background(LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .top, endPoint: .bottom))
-        }
-        .frame(width: width, height: height)
-        .overlay(alignment: .topLeading) {
-            Glyph(figure.heroClass.rawValue, size: 16, color: .white.opacity(isUnknown ? 0.4 : 0.9)).padding(6).help(figure.heroClass.name.text)
-        }
-        .overlay(alignment: .topTrailing) {
-            if let hero {
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text("\(hero.level)").font(Letters.figure(14)).shadow(color: .black, radius: 1)
-                    if hero.stars > 0 { Awakening(stars: hero.stars) }
-                    if hero.isPrismatic { PrismBadge(isShort: true) }
-                }
-                .padding(6)
-            }
-        }
-        .clipShape(Block(radius: width * 0.11))
-        .overlay(Block(radius: width * 0.11).strokeBorder(isSelected ? Ink.bone : figure.rarity.color.opacity(isUnknown ? 0.15 : 0.55), lineWidth: isSelected ? 2 : 1))
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// How many times a hero has awakened.
-struct Awakening: View {
-    let stars: Int
-
-    var body: some View {
-        HStack(spacing: 2) {
-            Image(systemName: "flame.fill").font(.system(size: 8))
-            Text("\(stars)").font(Letters.tiny)
-        }
-        .foregroundStyle(Ink.pit).padding(.horizontal, 4).frame(height: 13).background(Ink.lantern, in: Capsule())
-        .help(tr("Awakened \(stars) times", "Éveillé \(stars) fois"))
-    }
-}
-
-/// An item in its niche.
-struct ItemTile: View {
-    let item: Item
-    var size: CGFloat = 46
-    var isSelected = false
-
-    var body: some View {
-        ZStack(alignment: .bottom) {
-            item.rarity.backdrop
-            Pixels(item.icon, size: size * 0.7).frame(maxHeight: .infinity).padding(.bottom, 4)
-            Stars(rarity: item.rarity, size: 4.5).padding(.bottom, 3)
-        }
-        .frame(width: size, height: size)
-        .overlay(alignment: .topTrailing) { if item.temper > 0 { Text("+\(item.temper)").font(Letters.tiny).shadow(color: .black, radius: 1).padding(3) } }
-        .overlay(alignment: .topLeading) {
-            if item.isLocked { Image(systemName: "lock.fill").font(.system(size: 7)).padding(4) } else if item.isNew { Circle().fill(Ink.lantern).frame(width: 6, height: 6).padding(4) }
-        }
-        .clipShape(Block(radius: 10))
-        .overlay(Block(radius: 10).strokeBorder(isSelected ? Ink.bone : item.rarity.color.opacity(0.45), lineWidth: isSelected ? 2 : 1))
-        .contentShape(Rectangle())
-    }
-}
-
-/// An empty niche.
-struct EmptyTile: View {
-    var glyph: String?
-    var size: CGFloat = 46
-
-    var body: some View {
-        Block(radius: 10).fill(Ink.slab).frame(width: size, height: size).overlay { if let glyph { Glyph(glyph, size: size * 0.5, color: .white.opacity(0.22)) } }
-    }
-}
-
 /// How full something is.
 struct Gauge: View {
     let value: Double
@@ -196,31 +99,6 @@ struct Gauge: View {
         }
         .frame(height: height)
         .accessibilityValue(Numbers.percent(value * 100))
-    }
-}
-
-/// A currency and how much of it. Touched, it says what it is for.
-struct Purse: View {
-    enum Kind: String { case gold, essence, ember, crest, flask }
-    let kind: Kind
-    let amount: Double
-    var isShort = false
-    @Environment(Navigator.self) private var navigator
-
-    private var topic: Topic { [.gold: .gold, .essence: .essence, .ember: .rebirth, .crest: .crest, .flask: .potion][kind]! }
-
-    var body: some View {
-        Button { navigator.topic = topic } label: {
-            HStack(spacing: 3) {
-                Pixels("icon/\(kind.rawValue)", size: 16)
-                Text(Numbers.short(amount)).font(Letters.display).foregroundStyle(isShort ? Ink.coal : Ink.bone).monospacedDigit()
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .fixedSize()
-        .help(topic.title)
-        .accessibilityLabel("\(topic.title): \(Numbers.short(amount))")
     }
 }
 
@@ -251,28 +129,6 @@ struct EmptyState: View {
     }
 }
 
-/// Not open yet: what it is, and when it will be.
-struct LockedRow: View {
-    let title: String
-    let line: String
-    let floor: Int
-    let reached: Int
-    let topic: Topic
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "lock.fill").font(.system(size: 15)).foregroundStyle(Ink.dust).frame(width: 34, height: 34).background(Ink.slab, in: Circle())
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 2) { Text(title).font(Letters.display).foregroundStyle(Ink.bone.opacity(0.85)); InfoButton(topic) }
-                Text(line).font(Letters.small).foregroundStyle(Ink.ash).fixedSize(horizontal: false, vertical: true)
-                Gauge(value: Double(reached) / Double(floor), color: Ink.ash, height: 3)
-            }
-            Text(tr("After region \(Waypoint(floor: floor - 1).region)", "Après la région \(Waypoint(floor: floor - 1).region)")).font(Letters.display).foregroundStyle(Ink.ash).fixedSize()
-        }
-        .slab()
-    }
-}
-
 /// What the game would pick.
 struct AdviceTag: View {
     var body: some View {
@@ -300,34 +156,9 @@ struct Level3: View {
     }
 }
 
-/// A flame for the lantern.
-struct FlameIcon: View {
-    let grade: Flame
-    var size: CGFloat = 32
-
-    private var colors: (Color, Color, Color) {
-        switch grade {
-        case .plain: (Color(hex: 0xFFB35C), Color(hex: 0xF2502E), Color(hex: 0xFFE9B0))
-        case .silver: (Color(hex: 0xE8F6FF), Color(hex: 0x5C9BE0), .white)
-        case .gold: (Color(hex: 0xFFF3B0), Color(hex: 0xE89A12), .white)
-        }
-    }
-
-    var body: some View {
-        let (top, low, heart) = colors
-        ZStack {
-            Circle().fill(RadialGradient(colors: [low.opacity(0.55), .clear], center: .center, startRadius: 0, endRadius: size * 0.55))
-            Image(systemName: "flame.fill").resizable().scaledToFit().frame(height: size * 0.82).foregroundStyle(LinearGradient(colors: [top, low], startPoint: .top, endPoint: .bottom))
-            Image(systemName: "flame.fill").resizable().scaledToFit().frame(height: size * 0.36).foregroundStyle(heart).offset(y: size * 0.17)
-            if grade == .gold { Image(systemName: "sparkle").font(.system(size: size * 0.26)).foregroundStyle(.white).offset(x: size * 0.28, y: -size * 0.26) }
-        }
-        .frame(width: size, height: size)
-        .accessibilityLabel(grade.name.text)
-    }
-}
-
 // MARK: Buttons
 
+/// The games' chunky buttons: gold for what matters, blue for the rest, plain words for the least.
 struct StoneButton: ButtonStyle {
     enum Kind { case main, plain, quiet, danger }
     var kind = Kind.plain
@@ -336,17 +167,21 @@ struct StoneButton: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(Letters.display)
+            .font(.system(size: isWide ? 13.5 : 12.5, weight: .semibold))
             .lineLimit(1)
-            .foregroundStyle(kind == .main ? Ink.pit : kind == .danger ? Ink.coal : kind == .quiet ? Ink.ash : Ink.bone)
-            .padding(.horizontal, kind == .quiet ? 6 : 14)
+            .foregroundStyle(kind == .main || kind == .danger ? Color.white : kind == .quiet ? Kit.action : Color.primary)
+            .padding(.horizontal, kind == .quiet ? 4 : 14)
             .frame(maxWidth: isWide ? .infinity : nil)
-            .frame(height: isWide ? 38 : 30)
-            .background { if kind == .main { Capsule().fill(LinearGradient(colors: [Color(hex: 0xFFE9BD), Ink.lantern], startPoint: .top, endPoint: .bottom)) } else if kind != .quiet { Capsule().fill(Ink.ledge) } }
-            .brightness(configuration.isPressed ? -0.1 : 0)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
-            .opacity(isEnabled ? 1 : 0.38)
+            .frame(height: isWide ? 34 : 28)
+            .background {
+                switch kind {
+                case .main: Capsule().fill(Kit.action)
+                case .plain: Capsule().fill(Kit.raised)
+                case .danger: Capsule().fill(Kit.worse.opacity(0.85))
+                case .quiet: Color.clear
+                }
+            }
+            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.4)
             .contentShape(Capsule())
     }
 }
@@ -380,33 +215,35 @@ struct RoundButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(Ink.bone).frame(width: size, height: size).background(.black.opacity(0.35), in: Circle()).contentShape(Circle())
+            Image(systemName: symbol).font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(Ink.bone).frame(width: size, height: size).background(Kit.card, in: Circle()).contentShape(Circle())
         }
         .buttonStyle(.plain).help(label).accessibilityLabel(label)
     }
 }
 
-/// A few choices side by side, one lit.
+/// A few choices side by side, one lit: tabs, as the games draw them.
 struct Choice<Value: Hashable>: View {
     let options: [(Value, String)]
     @Binding var selection: Value
 
     var body: some View {
-        HStack(spacing: 2) {
+        HStack(spacing: 3) {
             ForEach(options, id: \.0) { value, label in
+                let isOn = selection == value
                 Button { withAnimation(.easeOut(duration: 0.16)) { selection = value } } label: {
-                    Text(label).font(Letters.display).lineLimit(1).minimumScaleFactor(0.75)
-                        .foregroundStyle(selection == value ? Ink.pit : Ink.ash)
-                        .frame(maxWidth: .infinity).frame(height: 28)
-                        .background { if selection == value { Capsule().fill(Ink.bone) } }
-                        .contentShape(Capsule())
+                    Text(label).font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
+                        .foregroundStyle(isOn ? Color.white : Color.secondary)
+                        .frame(maxWidth: .infinity).frame(height: 26)
+                        .background { if isOn { RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Kit.action) } }
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityAddTraits(selection == value ? .isSelected : [])
+                .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
         .padding(3)
-        .background(Ink.slab, in: Capsule())
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Kit.card))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Kit.hairline, lineWidth: 1))
     }
 }
 
@@ -422,10 +259,11 @@ struct Heading<Trailing: View>: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 8) {
-            Text(text).font(Letters.heading).foregroundStyle(Ink.bone).lineLimit(1).minimumScaleFactor(0.7)
-            Spacer(minLength: 4)
+            Text(text.uppercased()).font(Kit.caps).kerning(0.6).foregroundStyle(.secondary).lineLimit(1)
+            Spacer(minLength: 8)
             trailing
         }
+        .padding(.top, 6)
         .accessibilityAddTraits(.isHeader)
     }
 }
@@ -469,13 +307,6 @@ struct FactLine: View {
     }
 }
 
-struct PerkLine: View {
-    let perk: Perk
-    var kit: [Skill]?
-
-    var body: some View { FactLine(isGood: perk.isBoon, text: perk.text(kit: kit)) }
-}
-
 /// A small label in a capsule.
 struct Chip<Content: View>: View {
     var color = Ink.ledge
@@ -483,17 +314,5 @@ struct Chip<Content: View>: View {
 
     var body: some View {
         HStack(spacing: 4) { content }.font(Letters.figure(13)).padding(.horizontal, 9).frame(height: 22).background(color, in: Capsule())
-    }
-}
-
-/// A face in a circle.
-struct Portrait: View {
-    let figure: Figure
-    var size: CGFloat = 38
-    var sheen = Sheen.plain
-
-    var body: some View {
-        ZStack(alignment: .top) { Circle().fill(figure.rarity.backdrop); Pixels(figure.art, size: size * 1.15).sheen(sheen).offset(y: size * 0.02) }
-            .frame(width: size, height: size).clipShape(Circle()).overlay(Circle().strokeBorder(figure.rarity.color.opacity(0.6), lineWidth: 1))
     }
 }

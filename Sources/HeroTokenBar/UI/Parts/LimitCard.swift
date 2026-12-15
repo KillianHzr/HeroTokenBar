@@ -213,7 +213,7 @@ struct LimitCard: View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 8) {
                 Image(systemName: "gauge.with.dots.needle.67percent").font(.system(size: 16)).foregroundStyle(Ink.tide)
-                Text(tr("See your 5-hour and weekly limits", "Voir tes limites 5 heures et semaine")).font(Letters.display)
+                Text(tr("See your limits (5 hours and week)", "Voir tes limites (5 heures et semaine)")).font(Letters.display)
                 Spacer(minLength: 0)
             }
             Text(tr("The game uses the login of your tools, the one in your Mac's keychain for Claude Code, to ask for your limits and nothing else. macOS will ask you to allow it.", "Le jeu se sert de la connexion de tes outils, celle du trousseau du Mac pour Claude Code, pour demander tes limites et rien d'autre. macOS va te demander l'autorisation."))

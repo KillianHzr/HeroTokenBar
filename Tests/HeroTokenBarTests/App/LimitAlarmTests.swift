@@ -39,7 +39,7 @@ final class LimitAlarmTests: XCTestCase {
         Lang.current = .en
         let alert = LimitAlarm.Alert(group: group(82, account: "Corp"), window: group(82).windows[0], isLast: false), news = Messenger.news(alert, tool: "Claude Code", now: now)
         XCTAssertEqual(news.title, "Claude Code, Corp: 82% used")
-        XCTAssertEqual(news.body, "5 hours at 82%. It starts again in 1 h 30.")
+        XCTAssertEqual(news.body, "5 hours at 82%. It starts again in 1h 30m.")
     }
 
     /// A folder added by hand comes first, next to what the shell exports; nothing at all stays nothing.
@@ -74,5 +74,21 @@ final class TrackedAccountTests: XCTestCase {
         XCTAssertEqual(LimitCard.tracked(groups, ClaudeShares(lastPrompt: ["claude_code": now, "claude_code.work": now.addingTimeInterval(-60)]))?.id, "claude_code")
         XCTAssertEqual(LimitCard.tracked(groups, ClaudeShares(lastPrompt: ["claude_code.gone": now]))?.id, "claude_code.work", "an account without limits is not followed")
         XCTAssertNil(LimitCard.tracked([], ClaudeShares()))
+    }
+}
+
+/// Spans as each language writes them: French "1 h 30" with spaces that never break, English "1h 30m".
+final class DurationWordsTests: XCTestCase {
+    @MainActor func testDurations() {
+        let before = Lang.current
+        defer { Lang.current = before }
+        Lang.current = .fr
+        XCTAssertEqual(Numbers.duration(5400), "1\u{00A0}h\u{00A0}30")
+        XCTAssertEqual(Numbers.duration(97_200), "1\u{00A0}j\u{00A0}3\u{00A0}h")
+        XCTAssertEqual(Numbers.percent(81), "81\u{00A0}%")
+        Lang.current = .en
+        XCTAssertEqual(Numbers.duration(5400), "1h 30m")
+        XCTAssertEqual(Numbers.duration(97_200), "1d 3h")
+        XCTAssertEqual(Numbers.duration(1800), "30m")
     }
 }

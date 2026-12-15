@@ -1,3 +1,4 @@
+import HeroRules
 import XCTest
 @testable import HeroTokenBar
 
@@ -61,245 +62,108 @@ final class SaveFileTests: XCTestCase {
 
     private var save: Save {
         var save = Save()
-        save.guild = Sample.walk(Sample.guild(), rooms: 150)
+        save.account = Play.found(name: "Test", starter: Play.starters[0], seed: 7, now: Date(timeIntervalSince1970: 1_796_600_000))
         save.ledger = TokenLedger(since: "2026-12-07")
-        save.savedAt = Sample.now
+        save.savedAt = Date(timeIntervalSince1970: 1_796_600_000)
         return save
     }
 
     func testASaveComesBackWhole() throws {
-        let save = save, file = SaveFile(folder: folder)
-        XCTAssertNil(try file.load())
+        let file = SaveFile(folder: folder)
         try file.write(save)
-        let back = try XCTUnwrap(file.load())
-        XCTAssertEqual(back, save)
-        // And the descent goes on from it exactly as it would have.
-        XCTAssertEqual(Sample.walk(back.guild, rooms: 20).delve, Sample.walk(save.guild, rooms: 20).delve)
+        XCTAssertEqual(try file.load(), save)
     }
 
-    /// A save written before a field existed reads with that field's starting value, at every level.
+    /// A field a newer build added takes its starting value: an older save still opens.
     func testAnOlderSaveStillOpens() throws {
         var json = try XCTUnwrap(JSONSerialization.jsonObject(with: SaveFile.encode(save)) as? [String: Any])
-        var guild = json["guild"] as! [String: Any]
-        for key in ["hunt", "embers", "sky", "steward", "rift", "board"] { guild[key] = nil }
-        guild["heroes"] = (guild["heroes"] as! [[String: Any]]).map { hero in hero.filter { !["stars", "isPrismatic", "masteries", "vitality"].contains($0.key) } }
-        var delve = guild["delve"] as! [String: Any]
-        delve["setbacks"] = nil
-        guild["delve"] = delve
-        guild["somethingFromTheFuture"] = 12
-        json["guild"] = guild
-        json["seen"] = nil
-        let back = try SaveFile.decode(JSONSerialization.data(withJSONObject: json))
-        XCTAssertEqual(back.guild.heroes.count, save.guild.heroes.count)
-        XCTAssertEqual(back.guild.heroes[0].vitality, 1)
-        XCTAssertEqual(back.guild.steward, Steward())
-        XCTAssertEqual(back.guild.delve.floor, save.guild.delve.floor)
-    }
-
-    /// Until 2.1 the gold gained since the last camp was kept apart: nothing of it is lost on the way.
-    func testGoldOnItsWayIsKeptFromTheFirstSaves() throws {
-        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: SaveFile.encode(save)) as? [String: Any]), guild = json["guild"] as! [String: Any], delve = guild["delve"] as! [String: Any]
-        delve["haul"] = ["gold": 763.0, "essence": 11.0]
-        guild["delve"] = delve
-        guild["gold"] = 68.0
-        guild["essence"] = 5.0
-        guild["version"] = 2
-        json["guild"] = guild
-        let back = try SaveFile.decode(JSONSerialization.data(withJSONObject: json)).guild
-        XCTAssertEqual(back.gold, 831)
-        XCTAssertEqual(back.essence, 16)
-        // Once, not at every launch.
-        var save = Save()
-        save.guild = back
-        XCTAssertEqual(try SaveFile.decode(SaveFile.encode(save)).guild.gold, 831)
+        var account = try XCTUnwrap(json["account"] as? [String: Any])
+        account["market"] = nil
+        account["programme"] = nil
+        json["account"] = account
+        let decoded = try SaveFile.decode(JSONSerialization.data(withJSONObject: json))
+        XCTAssertEqual(decoded.account.heroes, save.account.heroes)
+        XCTAssertEqual(decoded.account.programme, Programme())
     }
 
     func testRubbishIsRefused() {
-        XCTAssertThrowsError(try SaveFile.decode(Data("{}".utf8)))
-        XCTAssertThrowsError(try SaveFile.decode(Data("hello".utf8)))
+        XCTAssertThrowsError(try SaveFile.decode(Data("nonsense".utf8)))
+        XCTAssertThrowsError(try SaveFile.decode(Data("{\"guild\": {}}".utf8)), "a 2.x guild is not an account")
     }
 
     func testOneCopyADayAndOnlyTheLastOnes() throws {
         let file = SaveFile(folder: folder)
         try file.write(save)
-        for day in 1...15 { file.backUp(day: String(format: "2026-12-%02d", day)); file.backUp(day: String(format: "2026-12-%02d", day)) }
+        for day in 1...14 { file.backUp(day: String(format: "2026-12-%02d", day)) }
+        file.backUp(day: "2026-12-14")
         XCTAssertEqual(file.copies().count, SaveFile.backupsKept)
-        XCTAssertEqual(file.copies().first?.lastPathComponent, "guild-2026-12-15.json")
-    }
-
-    /// The first versions had other heroes: their guilds are kept aside, and the player is told why.
-    @MainActor
-    func testAGuildFromBeforeIsSetAside() throws {
-        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: SaveFile.encode(save)) as? [String: Any]), guild = json["guild"] as! [String: Any]
-        guild["version"] = 1
-        json["guild"] = guild
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let file = SaveFile(folder: folder), old = try JSONSerialization.data(withJSONObject: json)
-        try old.write(to: file.url)
-        let store = GameStore(file: file)
-        XCTAssertFalse(store.isFounded)
-        XCTAssertTrue(store.isFromBefore)
-        let aside = try XCTUnwrap(FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).first { $0.lastPathComponent.hasPrefix("guild-unreadable") })
-        XCTAssertEqual(try Data(contentsOf: aside), old)
+        XCTAssertEqual(file.copies().first?.lastPathComponent, "account-2026-12-14.json")
     }
 
     @MainActor
     func testAnUnreadableSaveIsSetAside() throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let file = SaveFile(folder: folder)
-        try Data("broken".utf8).write(to: file.url)
-        let store = GameStore(file: file)
+        try Data("broken".utf8).write(to: SaveFile(folder: folder).url)
+        let store = AccountStore(file: SaveFile(folder: folder))
         XCTAssertTrue(store.loadFailed)
         XCTAssertFalse(store.isFounded)
-        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: folder.path).contains { $0.hasPrefix("guild-unreadable") })
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+        XCTAssertTrue(names.contains { $0.hasPrefix("account-unreadable-") })
+    }
+
+    /// The 2.x guild stays as it was; the new game starts from nothing.
+    @MainActor
+    func testTheGameBeforeIsLeftAlone() throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let former = #"{"guild": {"heroes": [{"cast": "pell"}, {"cast": "odwin"}]}}"#
+        try Data(former.utf8).write(to: SaveFile(folder: folder).former)
+        let store = AccountStore(file: SaveFile(folder: folder))
+        XCTAssertFalse(store.isFounded)
+        store.found(name: "Again", starter: Play.starters[1])
+        XCTAssertEqual(store.account.heroes.count, 4, "the starter and three companions, nothing more")
+        XCTAssertEqual(try Data(contentsOf: SaveFile(folder: folder).former), Data(former.utf8), "the old guild is never touched")
     }
 }
 
 @MainActor
-final class GameStoreTests: XCTestCase {
-    private func store() -> GameStore {
-        let store = GameStore(file: nil, clock: { Sample.now })
-        store.found(name: "  Night Owls  ", founders: Founders.all[0], seed: 3)
-        return store
-    }
-
-    private func settle(_ store: GameStore, _ condition: @escaping () -> Bool) async {
-        for _ in 0..<400 where !condition() { try? await Task.sleep(for: .milliseconds(10)) }
-    }
-
+final class AccountStoreTests: XCTestCase {
     func testFounding() {
-        let store = store()
+        let store = AccountStore(file: nil)
+        XCTAssertFalse(store.isFounded)
+        store.found(name: "  ", starter: Play.starters[2])
         XCTAssertTrue(store.isFounded)
-        XCTAssertEqual(store.guild.name, "Night Owls")
-        XCTAssertEqual(store.guild.company.count, 2)
-        XCTAssertEqual(store.guild.flameTotal, 2)
-        XCTAssertNotNil(store.guild.delve.fork)
+        XCTAssertFalse(store.account.name.isEmpty)
+        XCTAssertTrue(store.account.heroes.contains { $0.kind == Play.starters[2] })
+        XCTAssertEqual(store.account.team(.campaign(.first)).count, 4)
     }
 
-    func testBurntTokensCrossRooms() async {
-        let store = store()
-        await settle(store) { store.guild.tally["rooms"] >= 1 && !store.isCatchingUp }
-        let first = store.guild.tally["tokens"], rooms = store.guild.tally["rooms"]
-        XCTAssertGreaterThanOrEqual(rooms, 2, "the first drop of oil sets them off")
-        store.burn(6_000_000)
-        await settle(store) { store.guild.tally["tokens"] >= first + 6_000_000 && !store.isCatchingUp }
-        XCTAssertGreaterThanOrEqual(store.guild.tally["rooms"], rooms + 5)
-        XCTAssertEqual(store.guild.tally["tokens"], first + 6_000_000)
+    /// Tokens become energy, and the steward spends it on battles at once.
+    func testTokensBecomeBattles() {
+        var now = Date(timeIntervalSince1970: 1_796_600_000)
+        let store = AccountStore(file: nil, clock: { now })
+        store.found(name: "Burn", starter: Play.starters[0])
+        let day = LocalUsageReader.todayKey(), before = store.account.tally["battles.campaign"] ?? 0
+        store.take(["codex": [day: 1_000]])
+        now += 60
+        let fresh = store.take(["codex": [day: 60_000_000]])
+        XCTAssertEqual(fresh["codex"], 59_999_000)
+        XCTAssertNotNil(store.lastBurn)
+        XCTAssertGreaterThan(store.account.tally["battles.campaign"] ?? 0, before)
+        XCTAssertFalse(store.battles.isEmpty)
+        XCTAssertFalse(store.save.deeds.isEmpty, "what the tokens did is kept by day")
     }
 
-    func testChoicesReachTheGuild() {
-        let store = store()
-        let option = store.guild.delve.fork!.options[0]
-        XCTAssertGreaterThan(store.choices, 0)
-        store.chooseRoute(option)
-        XCTAssertEqual(store.guild.delve.fork?.choice, option)
-        store.chooseRoute(option)
-        XCTAssertNil(store.guild.delve.fork?.choice, "pressed again, the choice is taken back")
-        store.chooseRoute("nowhere")
-        XCTAssertNil(store.guild.delve.fork?.choice)
-    }
-
-    /// A conquest is shown once, the latest alone when several came while nobody looked.
-    func testAConquestIsShownOnce() {
-        let store = store()
-        XCTAssertNil(store.conquest)
-        for _ in 0..<900 where store.guild.bestEver <= 10 { _ = store.step(max(1, store.guild.delve.cost), rooms: 1) }
-        XCTAssertEqual(store.conquest, 1)
-        store.honor()
-        XCTAssertNil(store.conquest)
-        XCTAssertEqual(store.guild.position, store.guild.waypoint.text)
-        store.hunt(.cellars)
-        XCTAssertEqual(store.guild.position, "1/\(Hunt.length)", "a hunt shows its rooms, not a place on the map")
-    }
-
-    /// Each one called has their moment, one after the other, even when they came while nobody looked.
-    func testEveryoneIsGreeted() {
-        let store = store()
-        XCTAssertNil(store.greeting)
-        store.callAll()
-        XCTAssertEqual(store.guild.calls.unseen.count, 2)
-        let first = store.greeting
-        XCTAssertEqual(first, store.guild.calls.unseen.first)
+    func testSummonsAreGreeted() {
+        let store = AccountStore(file: nil)
+        store.found(name: "Call", starter: Play.starters[0])
+        let shards = Int(store.account.wallet[.shard(.ancient)])
+        let called = store.summon(.ancient, times: shards)
+        XCTAssertEqual(called.count, shards)
+        XCTAssertEqual(store.arrivals.count, shards)
         store.greet()
-        XCTAssertNotNil(store.greeting)
-        XCTAssertNotEqual(store.greeting, first)
-        store.greet()
-        XCTAssertNil(store.greeting)
-        XCTAssertTrue(store.guild.calls.unseen.isEmpty)
-        // An arrival can be seen again: nobody joins twice, and those still waiting keep waiting.
-        let heroes = store.guild.heroes
-        store.replay(heroes[0])
-        XCTAssertTrue(store.isReplaying)
-        XCTAssertEqual(store.greeting?.figure, heroes[0].cast)
-        store.greet()
-        XCTAssertNil(store.greeting)
-        XCTAssertEqual(store.guild.heroes, heroes)
-        store.wish("pell")
-        XCTAssertEqual(store.guild.calls.wish, "pell")
-        store.wish(nil)
-        XCTAssertNil(store.guild.calls.wish)
-    }
-
-    func testPickingTheCompanyByHandKeepsIt() {
-        let store = store()
-        store.callAll()
-        XCTAssertEqual(store.guild.company.count, 4)
-        XCTAssertTrue(store.guild.steward.composes)
-        store.rest("pell")
-        XCTAssertFalse(store.guild.company.contains("pell"))
-        XCTAssertFalse(store.guild.steward.composes)
-        store.composeForMe()
-        XCTAssertEqual(store.guild.company.count, 4)
-        XCTAssertTrue(store.guild.steward.composes)
-    }
-
-    func testReforgingOffersTwoAndKeepsTheOther() {
-        let store = store()
-        for _ in 0..<400 where !store.guild.heroes.contains(where: { $0.gear.values.contains { $0.affixes.count >= 2 } }) { _ = store.step(max(1, store.guild.delve.cost), rooms: 1) }
-        let item = store.guild.heroes.flatMap { $0.gear.values }.first { $0.affixes.count >= 2 }!
-        guard store.guild.essence >= Forge.reforgeCost(item) else { return }
-        let essence = store.guild.essence
-        let options = store.reforge(item.id, affix: 0)
-        XCTAssertEqual(options.count, 2)
-        XCTAssertFalse(options.contains { $0.kind == item.affixes[1].kind }, "no property twice")
-        XCTAssertLessThan(store.guild.essence, essence)
-        store.settle(options[0], at: 0, of: item.id)
-        XCTAssertEqual(store.guild.heroes.flatMap { $0.gear.values }.first { $0.id == item.id }?.affixes[0], options[0])
-    }
-
-    func testTheRecapTellsWhatWasMissed() {
-        let store = store()
-        store.watchOn()
-        store.arrive()
-        XCTAssertNil(store.recap)
-        for _ in 0..<12 { _ = store.step(max(1, store.guild.delve.cost), rooms: 1) }
-        store.arrive()
-        XCTAssertEqual(store.recap?.rooms, 12)
-        store.arrive()
-        XCTAssertNil(store.recap, "told once")
-    }
-
-    func testARestoredSaveNeverPaysTodayTwice() throws {
-        let store = store(), today = LocalUsageReader.todayKey()
-        store.take(["claude": [today: 5_000_000]])
-        let data = try store.exportData()
-        try store.restore(data)
-        let before = store.save.ledger
-        store.take(["claude": [today: 5_000_000]])
-        XCTAssertEqual(store.save.ledger.tools, before.tools)
-        XCTAssertThrowsError(try store.restore(Data("{}".utf8)))
-        XCTAssertTrue(store.isFounded)
-    }
-
-    func testOneRiftADay() {
-        let store = store()
-        XCTAssertFalse(store.canEnterRift, "too early")
-        for _ in 0..<260 where store.guild.bestEver < Rift.opensAt { _ = store.step(max(1, store.guild.delve.cost), rooms: 1) }
-        guard store.guild.bestEver >= Rift.opensAt else { return XCTFail("never got there") }
-        store.enterRift()
-        XCTAssertNotNil(store.guild.rift.run)
-        store.leaveRift()
-        XCTAssertFalse(store.canEnterRift)
+        XCTAssertEqual(store.arrivals.count, shards - 1)
+        store.greetAll()
+        XCTAssertTrue(store.arrivals.isEmpty)
     }
 }
 
@@ -323,20 +187,6 @@ final class WordingTests: XCTestCase {
             XCTAssertFalse(Numbers.short(1e80).isEmpty)
             XCTAssertEqual(Numbers.short(.infinity), "∞")
         }
-        XCTAssertEqual([1, 4, 9, 14, 40].map(Item.roman), ["I", "IV", "IX", "XIV", "XL"])
-    }
-
-    /// Every entry says what happened in its title alone, and its details hold no hole.
-    func testTheJournalReads() {
-        let state = Sample.walk(Sample.guild(2), rooms: 400)
-        each { _ in
-            for entry in state.journal {
-                let title = LogText.title(entry), detail = LogText.detail(entry, guild: state)
-                XCTAssertFalse(title.isEmpty)
-                XCTAssertLessThan(title.count, 32, title)
-                XCTAssertFalse(detail.contains("{hero}") || detail.contains("Optional") || detail.contains("()"), detail)
-            }
-        }
     }
 
     /// Every word that can be asked about has an answer, in every language.
@@ -348,25 +198,16 @@ final class WordingTests: XCTestCase {
                     XCTAssertFalse(text.isEmpty)
                     XCTAssertFalse(text.contains("\u{2014}") || text.contains("\u{2013}") || text.contains("«"), text)
                 }
-                if let picture = topic.picture { XCTAssertNotNil(Art.image(picture), picture) }
-            }
-            for route in Route.all {
-                let facts = route.facts
-                XCTAssertFalse(facts.isEmpty, "\(route.id) changes nothing the player can read")
-                XCTAssertFalse(facts.contains { $0.text.contains("de a") || $0.text.contains("de é") }, "\(facts)")
-                XCTAssertEqual(facts.map(\.isGood), facts.map(\.isGood).sorted { $0 && !$1 }, "what is good comes first")
             }
         }
     }
 
     func testNewsSayWhatHappenedOrNothing() {
-        let guild = Sample.guild()
+        let legend = Roster.of(.legendary)[0].id
         each { _ in
-            XCTAssertNotNil(Messenger.news(.boss("landlord"), guild: guild))
-            XCTAssertNotNil(Messenger.news(.variant("cheeseRat", .gilded), guild: guild))
-            XCTAssertNotNil(Messenger.news(.rareMonster("cheeseRat"), guild: guild))
-            XCTAssertNil(Messenger.news(.fork, guild: guild), "a fork comes every few floors: the panel is enough")
-            XCTAssertNil(Messenger.news(.flame(.plain), guild: guild))
+            XCTAssertNotNil(Messenger.news(Entry(id: 0, date: Date(), kind: .summoned(legend, .ancient))))
+            XCTAssertNotNil(Messenger.news(Entry(id: 1, date: Date(), kind: .ranked(legend, stars: 5))))
+            XCTAssertNil(Messenger.news(Entry(id: 2, date: Date(), kind: .battle(venue: "campaign", won: true, stars: 3))), "battles come every minute: the panel is enough")
         }
     }
 
@@ -377,12 +218,12 @@ final class WordingTests: XCTestCase {
         let old = root.appendingPathComponent("old"), new = root.appendingPathComponent("new"), agents = root.appendingPathComponent("agents")
         XCTAssertFalse(try FormerName.inherit(from: old, to: new), "nothing to take over")
         try files.createDirectory(at: old.appendingPathComponent("Backups"), withIntermediateDirectories: true)
-        let game = Save(guild: Sample.guild())
-        try SaveFile.encode(game).write(to: old.appendingPathComponent("guild.json"))
+        let game = Data(#"{"guild": {"heroes": []}}"#.utf8)
+        try game.write(to: old.appendingPathComponent("guild.json"))
         try Data("{}".utf8).write(to: old.appendingPathComponent("usage-cache.json"))
         try Data("copy".utf8).write(to: old.appendingPathComponent("Backups/guild-1.json"))
         XCTAssertTrue(try FormerName.inherit(from: old, to: new))
-        XCTAssertEqual(try SaveFile.decode(Data(contentsOf: new.appendingPathComponent("guild.json"))).guild, game.guild)
+        XCTAssertEqual(try Data(contentsOf: new.appendingPathComponent("guild.json")), game)
         XCTAssertTrue(files.fileExists(atPath: new.appendingPathComponent("Backups/guild-1.json").path))
         XCTAssertTrue(files.fileExists(atPath: new.appendingPathComponent("usage-cache.json").path))
         XCTAssertTrue(files.fileExists(atPath: old.appendingPathComponent("guild.json").path))
@@ -417,6 +258,7 @@ final class WordingTests: XCTestCase {
         XCTAssertFalse(LoginItem.isEnabled(in: folder))
         try LoginItem.setEnabled(true, in: folder, executable: "/Applications/HeroTokenBar.app/Contents/MacOS/HeroTokenBar")
         XCTAssertTrue(LoginItem.isEnabled(in: folder))
+        XCTAssertNil(LoginItem.agent(executable: "/x")["KeepAlive"], "a quit or a crash never brings it back")
         try LoginItem.setEnabled(false, in: folder)
         XCTAssertFalse(LoginItem.isEnabled(in: folder))
     }
